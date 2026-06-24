@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<section class="hero">
+  <h1>Jevan Howard</h1>
+  <p class="lead">GIS professional with 5+ years' experience, specializing in disaster risk and environmental monitoring across the Caribbean. Currently completing an MSc in Natural Resource Management (Disaster Risk Management).</p>
+  <p>
+    <a class="btn" href="{{ '/projects/' | relative_url }}">View projects</a>
+    <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">About me</a>
+  </p>
+</section>
+
+<section>
+  <h2>Featured projects</h2>
+  <div class="cards">
+    <!-- Copy a whole <article class="card"> block to add another project.
+         Replace the "#" links with your live map URL and GitHub repo. -->
+    <article class="card">
+      <h3>Flood Risk Mapping — Barbados &amp; Jamaica</h3>
+      <p>Mapping community flood exposure using Sentinel-1 SAR, Copernicus DEM, JRC surface water, and OpenStreetMap infrastructure.</p>
+      <p class="card-links"><a href="#">Live map</a> &middot; <a href="#">Code</a></p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Latest writing</h2>
+  <ul class="post-list">
+    {% for post in site.posts limit:3 %}
+      <li>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ '/blog/' | relative_url }}">All posts &rarr;</a></p>
+</section>

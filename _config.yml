@@ -1,0 +1,35 @@
+# ---- Site settings (edit these) ----
+title: Jevan Howard
+tagline: "GIS Professional — Disaster & Environmental Risk"
+description: >-
+  Portfolio and writing of Jevan Howard, a GIS professional specializing in
+  disaster risk and environmental monitoring across the Caribbean.
+author: Jevan Howard
+email: ""                       # add a public email if you want one shown
+url: "https://jevanhoward.com"  # your custom domain, OR https://YOURUSERNAME.github.io
+baseurl: ""                     # leave "" for a user site (USERNAME.github.io)
+
+# ---- Build settings (leave as-is) ----
+markdown: kramdown
+permalink: /blog/:title/
+
+# Header navigation
+nav:
+  - name: Home
+    url: /
+  - name: Projects
+    url: /projects/
+  - name: Blog
+    url: /blog/
+  - name: About
+    url: /about/
+
+# Social links (leave blank to hide)
+social:
+  linkedin: "https://www.linkedin.com/in/jevan-howard-57823a178/"
+  github: ""
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
