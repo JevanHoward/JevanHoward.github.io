@@ -2,26 +2,33 @@
 layout: default
 ---
 <section class="sheet" aria-labelledby="hero-title">
-  <div class="wrap sheet-frame">
-    {% include topo.svg %}
-    <span class="tick tick-tl" aria-hidden="true"></span>
-    <span class="tick tick-tr" aria-hidden="true"></span>
-    <span class="tick tick-bl" aria-hidden="true"></span>
-    <span class="tick tick-br" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="chart">
+      {% include topo.svg %}
 
-    <div class="sheet-body">
-      <h1 id="hero-title" class="title">Jevan Howard</h1>
-      <p class="lead">GIS professional with 5+ years' experience, specializing in disaster risk and environmental monitoring across the Caribbean. Currently completing an MSc in Natural Resource Management (Disaster Risk Management).</p>
-      <p class="actions">
-        <a class="btn" href="{{ '/projects/' | relative_url }}">View projects</a>
-        <a class="btn btn-quiet" href="{{ '/about/' | relative_url }}">About me</a>
-      </p>
+      <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="route-wide" d="M60 20 C 70 8, 84 14, 89 44" />
+        <path class="route-narrow" d="M16 14 C 30 6, 56 12, 66 34" />
+      </svg>
+      <p class="place place-a"><span class="pin" aria-hidden="true"></span>Kingston</p>
+      <p class="place place-b"><span class="pin" aria-hidden="true"></span>Barbados</p>
+
+      {% include compass.svg %}
+
+      <div class="sheet-body">
+        <h1 id="hero-title" class="title">Jevan Howard</h1>
+        <p class="lead">GIS professional with 5+ years' experience, specializing in disaster risk and environmental monitoring across the Caribbean. Currently completing an MSc in Natural Resource Management (Disaster Risk Management).</p>
+        <p class="actions">
+          <a class="btn" href="{{ '/projects/' | relative_url }}">View projects</a>
+          <a class="btn btn-quiet" href="{{ '/about/' | relative_url }}">About me</a>
+        </p>
+      </div>
     </div>
 
-    <p class="sheet-collar">
-      <span>Based in Kingston, Jamaica</span>
-      <span class="num">17.97° N, 76.79° W</span>
-    </p>
+    <ul class="sheet-collar" aria-label="Places">
+      <li>Kingston, Jamaica <span class="num">17°59′ N, 76°48′ W</span></li>
+      <li>Barbados <span class="num">13°12′ N, 59°33′ W</span></li>
+    </ul>
   </div>
 </section>
 
