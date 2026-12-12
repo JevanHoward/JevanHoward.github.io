@@ -35,6 +35,13 @@ social:
   linkedin: "https://www.linkedin.com/in/jevan-howard-57823a178/"
   github: ""
 
+# Posts use the Blog page's look
+defaults:
+  - scope:
+      type: posts
+    values:
+      theme: blog
+
 exclude:
   - README.md
   - Gemfile

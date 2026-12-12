@@ -1,6 +1,7 @@
 """Save your newest public Pixelfed posts to _data/pixelfed.json.
 
-The home page's Photo reel reads that file. A GitHub Action
+The home page's Photos section reads that file, including the caption
+you wrote for each post, so an edited caption shows up on the next run. A GitHub Action
 (.github/workflows/pixelfed.yml) runs this every few hours, so a new
 public post shows up on the site without you touching anything.
 
@@ -24,6 +25,14 @@ MEDIA = "{http://search.yahoo.com/mrss/}"
 
 def text(el):
     return (el.text or "").strip() if el is not None else ""
+
+
+def clean(s):
+    """Turn feed HTML into plain text: decode entities, drop tags, tidy spaces."""
+    s = html.unescape(s)
+    s = re.sub(r"<br\s*/?>", " ", s)
+    s = html.unescape(re.sub(r"<[^>]+>", "", s))
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def parse(feed_xml, limit):
@@ -50,14 +59,15 @@ def parse(feed_xml, limit):
 
         alt_match = re.search(r'<img[^>]+alt="([^"]*)"', content)
         alt = html.unescape(alt_match.group(1)).strip() if alt_match else ""
-        title = re.sub(r"<[^>]+>", "", html.unescape(text(entry.find(f"{ATOM}title"))))
-        title = re.sub(r"\s+", " ", title).strip()
+        # the caption you wrote on Pixelfed: the feed's summary holds it in
+        # full; the title is a fallback
+        caption = clean(text(entry.find(f"{ATOM}summary"))) or clean(text(entry.find(f"{ATOM}title")))
 
         posts.append({
             "url": link,
             "image": image,
-            "alt": alt or title or "Photo from Pixelfed",
-            "title": title,
+            "alt": alt or caption or "Photo from Pixelfed",
+            "caption": caption,
             "date": text(entry.find(f"{ATOM}updated"))[:10],
         })
         if len(posts) >= limit:

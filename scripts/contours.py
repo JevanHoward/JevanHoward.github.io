@@ -1,9 +1,18 @@
-"""Generate a decorative topographic contour SVG (marching squares over a seeded field)."""
+"""Generate a decorative topographic contour SVG (marching squares over a seeded field).
+
+Home page map:  python3 scripts/contours.py > _includes/topo.svg
+Blog banner:    python3 scripts/contours.py 23 1200 320 topo-banner 16 > _includes/topo-blog.svg
+"""
 import math, random, sys
 
-W, H = 1200, 640          # viewBox size
-NX, NY = 150, 80          # grid resolution
-random.seed(1797)         # stable output
+args = sys.argv[1:]
+SEED = int(args[0]) if len(args) > 0 else 1797
+W = int(args[1]) if len(args) > 1 else 1200   # viewBox size
+H = int(args[2]) if len(args) > 2 else 640
+CLS = args[3] if len(args) > 3 else "topo"
+NLEV = int(args[4]) if len(args) > 4 else 26
+NX, NY = 150, max(20, round(150 * H / W))    # grid resolution
+random.seed(SEED)         # stable output
 
 # Field: a few gaussian "hills" + gentle ridges, loosely like a coastal mountain range.
 hills = []
@@ -23,7 +32,7 @@ def field(u, v):
 
 grid = [[field(i / (NX - 1), j / (NY - 1)) for i in range(NX)] for j in range(NY)]
 zmin = min(min(r) for r in grid); zmax = max(max(r) for r in grid)
-levels = [zmin + (zmax - zmin) * k / 26 for k in range(2, 26)]
+levels = [zmin + (zmax - zmin) * k / NLEV for k in range(2, NLEV)]
 
 def interp(p1, p2, z1, z2, t):
     f = 0.5 if z2 == z1 else (t - z1) / (z2 - z1)
@@ -79,7 +88,7 @@ def chain(segs):
 def fmt(p):
     return f"{p[0]*sx:.0f} {p[1]*sy:.0f}"
 
-out = [f'<svg class="topo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">']
+out = [f'<svg class="{CLS}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">']
 for n, t in enumerate(levels):
     lines = [l for l in chain(segments(t)) if len(l) > 3]
     if not lines: continue

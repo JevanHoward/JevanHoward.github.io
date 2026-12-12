@@ -3,9 +3,16 @@ layout: default
 title: Projects
 description: GIS, remote sensing, and disaster-risk projects by Jevan Howard.
 permalink: /projects/
+theme: projects
 ---
 <div class="wrap page">
-  <h1>Projects</h1>
+  <header class="banner banner-projects">
+    {% include circuits.svg %}
+    <div class="banner-text">
+      <p class="kicker" aria-hidden="true">&gt; ls ./projects<span class="cursor"></span></p>
+      <h1>Projects</h1>
+    </div>
+  </header>
   <p class="intro">A selection of GIS, remote sensing, and disaster-risk work. Each links to a live map and the code.</p>
 
   <!-- Copy a whole <article class="project"> block to add another project.

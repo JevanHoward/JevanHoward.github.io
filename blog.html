@@ -3,9 +3,15 @@ layout: default
 title: Blog
 description: Writing on GIS, remote sensing, and disaster risk.
 permalink: /blog/
+theme: blog
 ---
 <div class="wrap page">
-  <h1>Blog</h1>
+  <header class="banner banner-blog">
+    {% include topo-blog.svg %}
+    <div class="banner-text">
+      <h1>Blog</h1>
+    </div>
+  </header>
   <ul class="post-list post-list-full">
     {% for post in site.posts %}
       <li>

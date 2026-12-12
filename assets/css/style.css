@@ -144,7 +144,7 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
 }
 
 /* two trees, silver and gold, rising behind the name */
-.trees {
+.chart .trees {
   position: absolute; left: 1%; bottom: 210px;
   width: min(50%, 580px); height: calc(100% - 222px);
   -webkit-mask-image: linear-gradient(to top, transparent 0, #000 34%);
@@ -255,6 +255,11 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
   .tree-gold .tree-glow { animation-delay: -7s; }
   @keyframes wax { from { opacity: 0.15; } to { opacity: 0.85; } }
 
+  /* the Projects board hums */
+  .circuits .cb-hot { animation: hum 3.2s ease-in-out infinite; }
+  .circuits .cb-hot:nth-of-type(2n) { animation-delay: -1.6s; }
+  @keyframes hum { 50% { opacity: .25; } }
+
   /* the circuits light up last */
   .traces .tr-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: survey 1.4s ease-out 2.4s forwards; }
   .traces .tr-vias { opacity: 0; animation: appear .6s ease-out 3.4s forwards; }
@@ -272,6 +277,37 @@ main { counter-reset: band; }
   font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em;
   color: var(--sea); margin-right: 0.9em; vertical-align: 0.4em;
 }
+
+/* home: about */
+.about-snip { max-width: var(--measure); }
+.about-snip p:first-child { font-size: 1.12rem; line-height: 1.7; margin: 0; }
+
+/* home: what I'm reading. Covers come from Open Library by ISBN; if there
+   isn't one, a plain cloth cover with the title shows instead. */
+.shelf {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 28px 24px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+.cover {
+  position: relative; aspect-ratio: 2 / 3; overflow: hidden;
+  border: 1px solid var(--ink); border-radius: 1px 3px 3px 1px;
+  box-shadow: 4px 4px 0 var(--rule);
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover-fallback {
+  position: absolute; inset: 0; padding: 18px 14px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--accent-dark); color: var(--paper);
+  border-left: 6px solid color-mix(in srgb, #000 22%, var(--accent-dark));
+}
+.cover-fallback span:first-child { font-family: var(--display); font-size: 1.15rem; line-height: 1.2; }
+.cover-fallback span:last-child { font-size: 0.8rem; opacity: 0.85; }
+.book-title { margin: 12px 0 0; font-family: var(--display); font-size: 1.12rem; line-height: 1.25; }
+.book-title a { color: var(--ink); text-decoration: none; }
+.book-title a:hover { color: var(--accent); text-decoration: underline; }
+.book-author { margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
+.book-status { margin: 4px 0 0; color: var(--sea); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* photo reel: each photo a plate with printer's crop marks */
 .reel {
@@ -351,6 +387,95 @@ main { counter-reset: band; }
   transform: rotate(45deg);
 }
 
+/* ---------- Page banners: one theme per page ---------- */
+.banner {
+  position: relative; overflow: hidden;
+  min-height: 250px; margin: 0 0 44px;
+  display: flex; align-items: flex-end;
+  padding: 36px clamp(20px, 4vw, 44px);
+}
+.banner-text { position: relative; }
+.banner h1 { margin: 0; font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1; }
+
+/* Projects: a circuit board after dark */
+.banner-projects {
+  background: #2a2622; color: #f2ede1;
+  border: 1px solid #2a2622;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, .35);
+}
+.banner-projects::after {  /* scanlines */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(242, 237, 225, .035) 0 1px, transparent 1px 3px);
+}
+.circuits {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  filter: drop-shadow(0 0 3px rgba(111, 186, 173, .45));
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.18) 0, rgba(0,0,0,.35) 30%, #000 62%);
+          mask-image: linear-gradient(to right, rgba(0,0,0,.18) 0, rgba(0,0,0,.35) 30%, #000 62%);
+}
+.circuits .cb-trace, .circuits .cb-pin { fill: none; stroke: #6fbaad; stroke-width: 1.4; stroke-linejoin: round; opacity: .8; }
+.circuits .cb-chip { fill: #2a2622; stroke: #6fbaad; stroke-width: 1.4; opacity: .9; }
+.circuits .cb-pad { fill: #6fbaad; opacity: .8; }
+.circuits .cb-via { fill: #2a2622; stroke: #6fbaad; stroke-width: 1.4; }
+.circuits .cb-hot { stroke: #d98a7d; }
+.banner-projects h1 { color: #f2ede1; text-shadow: 0 0 18px rgba(111, 186, 173, .35); }
+.kicker { margin: 0 0 10px; font-family: var(--mono); font-size: 0.9rem; color: #8fcbbf; }
+.kicker .cursor { background: #8fcbbf; }
+.theme-projects main {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cg fill='none' stroke='%233d6b67' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M0 36h60l24 24h60M192 132h-48l-24-24H72l-24 24v60M120 0v24l24 24'/%3E%3Ccircle cx='144' cy='60' r='4'/%3E%3Ccircle cx='48' cy='132' r='4'/%3E%3Ccircle cx='144' cy='48' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+.theme-projects .project { position: relative; padding: 24px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.theme-projects .project::before, .theme-projects .project::after {
+  content: ""; position: absolute; width: 18px; height: 18px; border: 0 solid var(--sea); pointer-events: none;
+}
+.theme-projects .project::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.theme-projects .project::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* Blog: contours at dusk, and pages for slow reading */
+.banner-blog { background: #2f3640; border: 1px solid #2f3640; }
+.topo-banner { position: absolute; inset: 0; width: 100%; height: 100%; }
+.topo-banner path { fill: none; stroke: #f2ede1; stroke-linejoin: round; }
+.topo-banner .topo-line { stroke-width: 1; opacity: .16; }
+.topo-banner .topo-index { stroke-width: 1.6; opacity: .3; }
+.banner-blog::after {  /* a low lamp in the corner */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 88% 110%, rgba(243, 214, 140, .22), transparent 55%);
+}
+.banner-blog h1 { color: #f2ede1; font-style: italic; }
+.theme-blog main {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 33px, color-mix(in srgb, var(--contour) 14%, transparent) 33px 34px);
+  background-position: 0 340px; background-repeat: repeat-x; background-size: 100% 100%;
+}
+.theme-blog .prose { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.16rem; line-height: 1.85; }
+.theme-blog .prose > p:first-of-type::first-letter {
+  float: left; font-family: var(--display); font-size: 3.6em; line-height: 0.82;
+  margin: 0.06em 0.1em 0 0; color: var(--sea);
+}
+.theme-blog .post h1 { font-style: italic; }
+
+/* About: the two trees, a sword, and a line from Proverbs */
+.banner-about {
+  background: radial-gradient(ellipse at 78% 40%, rgba(243, 214, 140, .25), transparent 60%), var(--paper-2);
+  border: 1px solid var(--rule);
+  outline: 1px solid var(--rule); outline-offset: 4px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  align-items: end; gap: 24px; padding-bottom: 0;
+}
+.banner-about .banner-text { padding-bottom: 36px; }
+.verse { margin: 18px 0 0; max-width: 28em; }
+.verse p { margin: 0; font-family: var(--display); font-style: italic; font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.35; color: var(--ink); }
+.verse footer { margin-top: 6px; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.banner-art { position: relative; height: 290px; align-self: end; }
+.banner-art .trees { position: absolute; inset: 0; width: 100%; height: 100%; }
+.banner-art .tree-silver, .banner-art .tree-gold { opacity: 0.62; }
+.banner-art .sword {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  height: 205px; width: auto;
+}
+.sword .sword-shape { fill: var(--ink); }
+.sword .sword-detail { fill: var(--paper-2); stroke: var(--paper-2); stroke-width: 1; }
+.sword .sword-detail path { fill: none; }
+
 /* single post */
 .post-date { color: var(--muted); margin: 0 0 8px; font-size: 0.95rem; }
 .post .back { margin-top: 2.5em; font-weight: 600; }
@@ -377,8 +502,13 @@ main { padding-bottom: 96px; }
   .place { font-size: 1.15rem; }
   .compass { width: 84px; right: 22px; top: 26px; bottom: auto; }
   .traces { display: none; }
-  .trees { left: -4%; width: 92%; bottom: auto; top: 30px; height: 250px; }
+  .chart .trees { left: -4%; width: 92%; bottom: auto; top: 30px; height: 250px; }
   .tree-silver, .tree-gold { opacity: 0.38; }
   .sheet-collar .dec { display: block; margin-left: 0; }
+  .banner { min-height: 200px; }
+  .banner-about { grid-template-columns: 1fr; }
+  .banner-about .banner-art { order: -1; height: 220px; margin-top: 12px; }
+  .banner-art .sword { height: 160px; }
+  .banner-about .banner-text { padding-bottom: 28px; }
   .post-list li { grid-template-columns: 1fr; }
 }
