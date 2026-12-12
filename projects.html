@@ -4,15 +4,28 @@ title: Projects
 description: GIS, remote sensing, and disaster-risk projects by Jevan Howard.
 permalink: /projects/
 ---
-<h1>Projects</h1>
-<p>A selection of GIS, remote sensing, and disaster-risk work. Each links to a live map and the code.</p>
+<div class="wrap page">
+  <h1>Projects</h1>
+  <p class="intro">A selection of GIS, remote sensing, and disaster-risk work. Each links to a live map and the code.</p>
 
-<div class="cards">
-  <article class="card">
-    <h3>Flood Risk Mapping — Barbados &amp; Jamaica</h3>
-    <p>Community flood-exposure mapping using Sentinel-1 SAR, Copernicus DEM, JRC Global Surface Water, and OSM infrastructure. Built in QGIS, with population overlays to quantify who is exposed.</p>
-    <p class="card-links"><a href="#">Live map</a> &middot; <a href="#">Code</a></p>
+  <!-- Copy a whole <article class="project"> block to add another project.
+       List the main datasets as <dd> lines under "Data". -->
+  <article class="project">
+    <div class="project-text">
+      <h2>Flood Risk Mapping, Barbados &amp; Jamaica</h2>
+      <p>Community flood-exposure mapping using Sentinel-1 SAR, Copernicus DEM, JRC Global Surface Water, and OSM infrastructure. Built in QGIS, with population overlays to quantify who is exposed.</p>
+      <p class="project-links"><a href="#">Live map</a> <a href="#">Code</a></p>
+    </div>
+    <dl class="project-meta">
+      <dt>Data</dt>
+      <dd>Sentinel-1 SAR</dd>
+      <dd>Copernicus DEM</dd>
+      <dd>JRC Global Surface Water</dd>
+      <dd>OpenStreetMap</dd>
+      <dt>Tools</dt>
+      <dd>QGIS</dd>
+    </dl>
   </article>
 
-  <!-- Add more <article class="card"> blocks here as you build projects. -->
+  <!-- Add more <article class="project"> blocks here as you build projects. -->
 </div>
