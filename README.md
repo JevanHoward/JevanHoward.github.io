@@ -99,4 +99,4 @@ In `assets/css/style.css`, edit the color variables at the top (`--paper`, `--pa
 
 The contour lines on the home page live in `_includes/topo.svg` and the compass rose in
 `_includes/compass.svg`. Both are decorative, so you can leave them alone. The two places on the
-home page map (Kingston and Barbados) and their coordinates are in `index.html`.
+home page map (Jamaica and Barbados) and their coordinates are in `index.html`.

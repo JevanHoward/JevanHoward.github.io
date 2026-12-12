@@ -3,17 +3,17 @@
    Change the colors here. --accent is the main link/button color.
    ------------------------------------------------------------ */
 :root {
-  --paper:   #ebe1c8;  /* parchment */
-  --paper-2: #dfd2b0;  /* darker parchment, edges and fills */
-  --ink:     #2b2116;  /* sepia-black ink, body text */
-  --muted:   #5c4b36;  /* faded ink, secondary text */
-  --contour: #8a6a42;  /* sepia contour lines */
-  --sea:     #2e5b58;  /* verdigris sea, links and buttons */
-  --seal:    #7c2f2a;  /* sealing-wax red, place markers only */
-  --rule:    #c4b48e;  /* hairlines and borders */
+  --paper:   #f2ede1;  /* soft parchment */
+  --paper-2: #e7dfcc;  /* darker parchment, edges and fills */
+  --ink:     #3a3127;  /* sepia ink, body text */
+  --muted:   #6b5d4b;  /* faded ink, secondary text */
+  --contour: #a08867;  /* sepia contour lines */
+  --sea:     #3d6b67;  /* verdigris sea, links and buttons */
+  --seal:    #94493f;  /* sealing-wax red, place markers only */
+  --rule:    #d8ccb2;  /* hairlines and borders */
 
   --accent: var(--sea);
-  --accent-dark: #1f413f;
+  --accent-dark: #2c4f4c;
 
   --display: "IM Fell English", "Iowan Old Style", Garamond, Georgia, serif;
   --display-sc: "IM Fell English SC", "IM Fell English", Garamond, Georgia, serif;
@@ -34,7 +34,7 @@ body {
   line-height: 1.6;
   background-color: var(--paper);
   /* faint paper grain */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
@@ -87,12 +87,12 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
 .btn {
   display: inline-block;
   font-family: var(--sans); font-weight: 600; font-size: 0.98rem;
-  background: var(--accent); color: #f6efdc;
+  background: var(--accent); color: #f8f4ea;
   padding: 11px 20px; border-radius: 2px;
   text-decoration: none;
   border: 1px solid var(--accent);
 }
-.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #f6efdc; }
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #f8f4ea; }
 .btn-quiet { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn-quiet:hover { background: var(--paper-2); color: var(--ink); border-color: var(--ink); }
 
@@ -104,7 +104,7 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
   display: flex; flex-direction: column; justify-content: flex-end;
   padding: 72px 18px 18px;
   /* darker, worn edges */
-  background: radial-gradient(ellipse at 50% 45%, transparent 55%, color-mix(in srgb, var(--paper-2) 80%, transparent) 100%);
+  background: radial-gradient(ellipse at 50% 45%, transparent 60%, color-mix(in srgb, var(--paper-2) 55%, transparent) 100%);
 }
 /* the border: an outer rule, a band of alternating degree marks, an inner rule */
 .chart::before, .chart::after { content: ""; position: absolute; pointer-events: none; }
@@ -112,10 +112,10 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
   inset: 0;
   border: 1.5px solid var(--ink);
   background:
-    repeating-linear-gradient(90deg, var(--ink) 0 48px, transparent 48px 96px) top / 100% 6px no-repeat,
-    repeating-linear-gradient(90deg, var(--ink) 0 48px, transparent 48px 96px) bottom / 100% 6px no-repeat,
-    repeating-linear-gradient(180deg, var(--ink) 0 48px, transparent 48px 96px) left / 6px 100% no-repeat,
-    repeating-linear-gradient(180deg, var(--ink) 0 48px, transparent 48px 96px) right / 6px 100% no-repeat;
+    repeating-linear-gradient(90deg, var(--muted) 0 48px, transparent 48px 96px) top / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--muted) 0 48px, transparent 48px 96px) bottom / 100% 6px no-repeat,
+    repeating-linear-gradient(180deg, var(--muted) 0 48px, transparent 48px 96px) left / 6px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--muted) 0 48px, transparent 48px 96px) right / 6px 100% no-repeat;
 }
 .chart::after { inset: 7px; border: 1px solid var(--ink); }
 
@@ -126,8 +126,8 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
           mask-image: linear-gradient(100deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.4) 40%, #000 72%);
 }
 .topo path { fill: none; stroke: var(--contour); stroke-linejoin: round; }
-.topo .topo-line { stroke-width: 1; opacity: 0.55; }
-.topo .topo-index { stroke-width: 2; opacity: 0.85; }
+.topo .topo-line { stroke-width: 1; opacity: 0.5; }
+.topo .topo-index { stroke-width: 1.8; opacity: 0.75; }
 
 /* the voyage between the two places */
 .route { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); overflow: visible; }
@@ -211,39 +211,6 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
 /* ---------- Home: bands ---------- */
 .band { padding-top: 80px; }
 .band h2 { padding-bottom: 8px; border-bottom: 3px double var(--rule); }
-
-/* legend: what the work covers, drawn as map symbology */
-.legend-list {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; gap: 20px 40px;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-}
-.legend-list li {
-  display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px;
-  color: var(--muted); font-size: 0.98rem;
-}
-.legend-list strong { color: var(--ink); font-family: var(--display); font-weight: 400; font-size: 1.3rem; display: block; line-height: 1.2; }
-.swatch {
-  grid-row: span 2;
-  width: 44px; height: 30px;
-  border: 1px solid var(--ink);
-  margin-top: 3px;
-}
-.swatch-risk {
-  background:
-    repeating-linear-gradient(135deg, var(--sea) 0 1.5px, transparent 1.5px 6px),
-    color-mix(in srgb, var(--sea) 12%, var(--paper));
-}
-.swatch-rs {
-  background:
-    conic-gradient(from 90deg, #7d7a4a 25%, #b3a870 0 50%, #7d7a4a 0 75%, #cfc394 0)
-    0 0 / 11px 10px;
-}
-.swatch-env {
-  background:
-    repeating-radial-gradient(circle at 70% 110%, transparent 0 5px, var(--contour) 5px 6px),
-    var(--paper-2);
-}
 
 /* project: text with a data-source box, like a chart's source note */
 .project {
