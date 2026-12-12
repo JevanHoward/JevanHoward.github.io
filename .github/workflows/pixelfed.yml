@@ -1,0 +1,51 @@
+# Keeps the home page's Photo reel up to date with your newest public
+# Pixelfed posts. It checks every three hours; you can also run it now from
+# the Actions tab (Refresh Pixelfed photos > Run workflow).
+# To change account, edit PIXELFED_USER and the pixelfed: block in _config.yml.
+name: Refresh Pixelfed photos
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to save the new photo list
+  pages: write      # to ask GitHub Pages to rebuild
+
+concurrency:
+  group: pixelfed
+  cancel-in-progress: false
+
+env:
+  PIXELFED_INSTANCE: pixelfed.social
+  PIXELFED_USER: JustcallmeJev
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the Pixelfed feed
+        run: python3 scripts/pixelfed.py --instance "$PIXELFED_INSTANCE" --user "$PIXELFED_USER" --out _data/pixelfed.json
+
+      - name: Save new photos
+        id: save
+        run: |
+          if git diff --quiet -- _data/pixelfed.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/pixelfed.json
+          git commit -m "Update Pixelfed photos"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild the site
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "GitHub Pages will rebuild from the push instead."

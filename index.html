@@ -5,6 +5,8 @@ layout: default
   <div class="wrap">
     <div class="chart">
       {% include topo.svg %}
+      <div class="grid" aria-hidden="true"></div>
+      {% include trees.svg %}
 
       <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path class="route-wide" d="M60 20 C 70 8, 84 14, 89 44" />
@@ -13,6 +15,7 @@ layout: default
       <p class="place place-a"><span class="pin" aria-hidden="true"></span>Jamaica</p>
       <p class="place place-b"><span class="pin" aria-hidden="true"></span>Barbados</p>
 
+      {% include traces.svg %}
       {% include compass.svg %}
 
       <div class="sheet-body">
@@ -26,10 +29,32 @@ layout: default
     </div>
 
     <ul class="sheet-collar" aria-label="Places">
-      <li>Jamaica <span class="num">18°07′ N, 77°18′ W</span></li>
-      <li>Barbados <span class="num">13°12′ N, 59°33′ W</span></li>
+      <li><span class="code" aria-hidden="true">JAM</span> Jamaica <span class="num">18°07′ N, 77°18′ W</span> <span class="dec num">18.1096, −77.2975</span></li>
+      <li><span class="code" aria-hidden="true">BRB</span> Barbados <span class="num">13°12′ N, 59°33′ W</span> <span class="dec num">13.1939, −59.5432</span><span class="cursor" aria-hidden="true"></span></li>
     </ul>
   </div>
+</section>
+
+<section class="wrap band" aria-labelledby="photos-title">
+  <h2 id="photos-title">Photo reel</h2>
+  <!-- These photos come from _data/pixelfed.json, which a GitHub Action
+       refreshes from Pixelfed every few hours. See README.md. -->
+  {% assign photos = site.data.pixelfed %}
+  {% if photos and photos.size > 0 %}
+  <ul class="reel">
+    {% for photo in photos limit:6 %}
+    <li class="plate">
+      <a class="plate-img" href="{{ photo.url | escape }}"><img src="{{ photo.image | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async" width="600" height="600"></a>
+      <p class="plate-cap num"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span> <time datetime="{{ photo.date | escape }}">{{ photo.date | date: "%b %-d, %Y" }}</time></p>
+      {% if photo.title and photo.title != "" %}<p class="plate-title">{{ photo.title | escape | truncate: 90 }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <ul class="reel reel-empty" aria-hidden="true"><li class="plate"></li><li class="plate"></li><li class="plate"></li></ul>
+  <p class="reel-note">New photos show up here when I post them on Pixelfed.</p>
+  {% endif %}
+  <p><a class="more" href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Follow on Pixelfed</a></p>
 </section>
 
 <section class="wrap band" aria-labelledby="featured-title">

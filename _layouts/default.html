@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f2ede1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
@@ -35,6 +35,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}</p>
+      <p class="build num">Last built {{ site.time | date: '%Y-%m-%d' }}</p>
       <p class="footer-links">
         {% if site.social.linkedin and site.social.linkedin != "" %}<a href="{{ site.social.linkedin }}">LinkedIn</a>{% endif %}
         {% if site.social.github and site.social.github != "" %}<a href="{{ site.social.github }}">GitHub</a>{% endif %}
