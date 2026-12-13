@@ -169,12 +169,10 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
 /* the voyage between the two places */
 .route { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); overflow: visible; }
 .route path {
-  fill: none; stroke: var(--seal); stroke-width: 2;
-  stroke-dasharray: 2 7; stroke-linecap: round;
+  fill: none; stroke: var(--seal); stroke-width: 2.6; stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
 .route-narrow { display: none; }
-.route-reveal { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; }
 
 .place {
   --x: 60%; --y: 20%;
@@ -245,11 +243,12 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
     animation: survey 2.6s cubic-bezier(.3,.1,.2,1) forwards;
   }
   .topo .topo-index { animation-delay: .35s; animation-duration: 2.2s; }
-  @keyframes survey { to { stroke-dashoffset: 0; } }
   /* Barbados first, then the voyage is drawn west to Jamaica */
   .place, .compass { opacity: 0; animation: appear .9s ease-out 1.8s forwards; }
-  .route-reveal { stroke-dasharray: 1; stroke-dashoffset: 1; animation: survey 1.6s ease-in-out 2.3s forwards; }
-  .place-a { animation-delay: 3.6s; }
+  /* each dot carries its own delay, so the line is laid from Barbados to Jamaica */
+  .route path { opacity: 0; animation: appear .25s ease-out both; }
+  .place-a { animation-delay: 3.7s; }
+  @keyframes survey { to { stroke-dashoffset: 0; } }
   @keyframes appear { to { opacity: 1; } }
 
   /* the trees grow in after the land, then their light waxes and wanes in turn */

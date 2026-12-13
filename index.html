@@ -8,20 +8,9 @@ layout: default
       <div class="grid" aria-hidden="true"></div>
       {% include trees.svg %}
 
-      <!-- The voyage runs from Barbados to Jamaica. Each dotted line is revealed
-           by a solid copy of itself in a mask, drawn from the Barbados end. -->
-      <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <defs>
-          <mask id="route-wide-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
-            <path class="route-reveal" pathLength="1" d="M89 44 C 84 14, 70 8, 60 20" />
-          </mask>
-          <mask id="route-narrow-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
-            <path class="route-reveal" pathLength="1" d="M66 34 C 56 12, 30 6, 16 14" />
-          </mask>
-        </defs>
-        <path class="route-wide" mask="url(#route-wide-mask)" d="M89 44 C 84 14, 70 8, 60 20" />
-        <path class="route-narrow" mask="url(#route-narrow-mask)" d="M66 34 C 56 12, 30 6, 16 14" />
-      </svg>
+      <!-- The voyage runs from Barbados to Jamaica: a line of dots laid one by one
+           from the Barbados end (made by scripts/route.py). -->
+      {% include route.svg %}
       <p class="place place-b"><span class="pin" aria-hidden="true"></span>Barbados</p>
       <p class="place place-a"><span class="pin" aria-hidden="true"></span>Jamaica</p>
 
