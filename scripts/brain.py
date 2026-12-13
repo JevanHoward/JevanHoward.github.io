@@ -4,7 +4,12 @@ The brain is seen from above and split down the middle. The western half is
 circuitry: an angular outline, traces inside, and circuit lines running out
 west toward the name. The eastern half is creative: a soft scalloped outline,
 flowing folds inside, and leafy branches growing out east, up and down.
-Original drawing, made with plain geometry. Writes _includes/brain.svg.
+Original drawing, made with plain geometry. Writes two files:
+  _includes/brain.svg        the full drawing for the map on wide screens
+  _includes/brain-small.svg  a compact one that sits beside the name on phones
+                             (short circuit stubs, shorter branches, cropped)
+Colours are set on the drawing itself as well as in the stylesheet, so it
+never shows as black shapes if the stylesheet is slow or out of date.
 Run: python3 scripts/brain.py
 """
 import math
@@ -103,70 +108,104 @@ def tangent(p, t):
 def start(theta):
     return pt(rx_, theta, RX * 1.06, RY * 1.06)
 
-branches = [  # (control points, width, number of leaves): tips stay inside the map's frame
+BRANCHES = [  # (control points, width, number of leaves): tips stay inside the map's frame
     ((start(72), (CX+22, 132), (CX+52, 108), (CX+36, 52)), 2.0, 7),
     ((start(40), (CX+62, 150), (CX+70, 118), (CX+92, 96)), 1.8, 5),
     ((start(6), (CX+74, 214), (CX+82, 202), (CX+90, 186)), 1.5, 3),
     ((start(-32), (CX+62, 262), (CX+66, 286), (CX+90, 298)), 1.7, 5),
     ((start(-68), (CX+26, 294), (CX+44, 298), (CX+50, 316)), 1.5, 3),
 ]
-twigs = []    # smaller shoots off the main branches
-for i, (b, w, n) in enumerate(branches[:2] + branches[3:4]):
-    t = 0.55
-    x, y = bez(b, t)
-    tx, ty = tangent(b, t)
-    ang = math.atan2(ty, tx) + (0.9 if i % 2 else -0.9)
-    L = 30
-    end = (x + L*math.cos(ang), y + L*math.sin(ang))
-    c1 = (x + L*0.5*math.cos(ang - 0.3), y + L*0.5*math.sin(ang - 0.3))
-    twigs.append(((x, y), c1, c1, end))
-
 LEAF = "M0 0C3 -4.2 9 -4.2 12 0C9 4.2 3 4.2 0 0Z"   # an almond leaf, pointing +x
-leaves = []
-def add_leaves(b, n, scale=1.0, t0=0.18):
-    for j in range(n):
-        t = t0 + (1 - t0) * (j + 0.5) / n
-        x, y = bez(b, t)
-        tx, ty = tangent(b, t)
-        side = 1 if j % 2 else -1
-        ang = math.degrees(math.atan2(ty, tx)) + side * random.uniform(38, 58)
-        s = scale * random.uniform(0.75, 1.05)
-        tone = "lf-a" if random.random() < 0.62 else "lf-b"
-        leaves.append(f'<path class="{tone}" transform="translate({f(x)} {f(y)}) rotate({ang:.0f}) scale({s:.2f})" d="{LEAF}"/>')
-    # a leaf at the tip
-    x, y = b[3]
-    tx, ty = tangent(b, 1)
-    ang = math.degrees(math.atan2(ty, tx))
-    leaves.append(f'<path class="lf-a" transform="translate({f(x)} {f(y)}) rotate({ang:.0f}) scale({scale*1.05:.2f})" d="{LEAF}"/>')
 
-for b, w, n in branches:
-    add_leaves(b, n)
-for tw in twigs:
-    add_leaves(tw, 2, 0.85, 0.3)
+# colours written on the drawing itself (the stylesheet softens them further)
+SEA, INK, PAPER, GOLD, CONTOUR, LEAFC = "#3d6b67", "#3a3127", "#f2ede1", "#ad8733", "#a08867", "#6f8455"
+
 
 def cpath(b):
     return f"M{P(b[0])}C{P(b[1])} {P(b[2])} {P(b[3])}"
 
-# ---- write -------------------------------------------------------------------
-o = ['<svg class="brain" viewBox="0 0 560 320" aria-hidden="true" focusable="false">']
-o.append('<g class="br-tech">')
-o.append('<g class="tr-lines">' + "".join(f'<path pathLength="1" d="{d}"/>' for d in tech_out) + "</g>")
-o.append(f'<path class="br-outline" d="{tech_outline}"/>')
-o.append('<g class="br-inner">' + "".join(f'<path d="{d}"/>' for d in tech_inner) + "</g>")
-cx_, cy_, s = chip
-o.append(f'<rect class="br-chip" x="{cx_-s/2}" y="{cy_-s/2}" width="{s}" height="{s}" rx="2"/>')
-o.append('<g class="tr-vias">' + "".join(f'<circle cx="{f(x)}" cy="{f(y)}" r="3.5"/>' for x, y in tech_ends)
-         + "".join(f'<circle class="pad" cx="{f(x)}" cy="{f(y)}" r="2"/>' for x, y in tech_pads)
-         + f'<rect x="{lx-13}" y="312" width="10" height="6"/></g>')
-o.append("</g>")
-o.append('<g class="br-mind">')
-o.append(f'<path class="br-outline" d="{creative_outline}"/>')
-o.append('<g class="br-folds">' + "".join(f'<path d="{d}"/>' for d in folds) + "</g>")
-o.append('<g class="br-branches">'
-         + "".join(f'<path pathLength="1" style="stroke-width:{w}" d="{cpath(b)}"/>' for b, w, n in branches)
-         + "".join(f'<path pathLength="1" style="stroke-width:1.1" d="{cpath(t)}"/>' for t in twigs) + "</g>")
-o.append('<g class="br-leaves">' + "".join(leaves) + "</g>")
-o.append("</g>")
-o.append("</svg>")
-open("_includes/brain.svg", "w").write("\n".join(o) + "\n")
-print("brain.svg written,", len(leaves), "leaves")
+
+def build(small):
+    random.seed(1123)
+    if small:  # shorter branches with fewer leaves
+        k = 0.6
+        branches = [((b[0],) + tuple((b[0][0] + (q[0]-b[0][0])*k, b[0][1] + (q[1]-b[0][1])*k) for q in b[1:]), w, max(2, n-2))
+                    for b, w, n in BRANCHES]
+        L = 18
+    else:
+        branches, L = BRANCHES, 30
+    twigs = []    # smaller shoots off the main branches
+    for i, (b, w, n) in enumerate(branches[:2] + branches[3:4]):
+        t = 0.55
+        x, y = bez(b, t)
+        tx, ty = tangent(b, t)
+        ang = math.atan2(ty, tx) + (0.9 if i % 2 else -0.9)
+        end = (x + L*math.cos(ang), y + L*math.sin(ang))
+        c1 = (x + L*0.5*math.cos(ang - 0.3), y + L*0.5*math.sin(ang - 0.3))
+        twigs.append(((x, y), c1, c1, end))
+
+    leaves = []
+    def add_leaves(b, n, scale=1.0, t0=0.18):
+        for j in range(n):
+            t = t0 + (1 - t0) * (j + 0.5) / n
+            x, y = bez(b, t)
+            tx, ty = tangent(b, t)
+            side = 1 if j % 2 else -1
+            ang = math.degrees(math.atan2(ty, tx)) + side * random.uniform(38, 58)
+            s = scale * random.uniform(0.75, 1.05)
+            tone = "lf-a" if random.random() < 0.62 else "lf-b"
+            leaves.append(f'<path class="{tone}" fill="{LEAFC if tone == "lf-a" else GOLD}" transform="translate({f(x)} {f(y)}) rotate({ang:.0f}) scale({s:.2f})" d="{LEAF}"/>')
+        x, y = b[3]   # a leaf at the tip
+        tx, ty = tangent(b, 1)
+        ang = math.degrees(math.atan2(ty, tx))
+        leaves.append(f'<path class="lf-a" fill="{LEAFC}" transform="translate({f(x)} {f(y)}) rotate({ang:.0f}) scale({scale*1.05:.2f})" d="{LEAF}"/>')
+
+    for b, w, n in branches:
+        add_leaves(b, n)
+    for tw in twigs:
+        add_leaves(tw, 2, 0.85, 0.3)
+
+    if small:  # short circuit stubs, each ending in a via
+        stubs = [(a1, -26, 0), (a2, -22, 8), (a3, -16, -16), (a4, -16, 16)]
+        lines = [f"M{a[0]} {a[1]}L{a[0]+dx} {a[1]+dy}H{a[0]+dx-10}" for a, dx, dy in stubs]
+        lines.append(f"M{a5[0]} {a5[1]}V{a5[1]-22}")
+        ends = [(a[0]+dx-10, a[1]+dy) for a, dx, dy in stubs] + [(a5[0], a5[1]-22)]
+        # crop to what is drawn, with room for the leaves
+        xs = [x for x, y in ends] + [x for b, w, n in branches for x, y in b] + [rx_ + RX*1.1]
+        ys = [y for x, y in ends] + [y for b, w, n in branches for x, y in b] + [CY - RY*1.1, CY + RY*1.1]
+        x0, y0 = min(xs) - 10, min(ys) - 12
+        vb = f"{f(x0)} {f(y0)} {f(max(xs) + 14 - x0)} {f(max(ys) + 12 - y0)}"
+        cls, base = "brain brain-small", ""
+    else:
+        lines, ends = tech_out, tech_ends
+        vb, cls = "0 0 560 320", "brain"
+        base = f'<rect x="{lx-13}" y="312" width="10" height="6"/>'
+
+    o = [f'<svg class="{cls}" viewBox="{vb}" aria-hidden="true" focusable="false">']
+    o.append('<g class="br-tech">')
+    o.append(f'<g class="tr-lines" fill="none" stroke="{SEA}" stroke-width="1.2" stroke-opacity="0.6">'
+             + "".join(f'<path pathLength="1" d="{d}"/>' for d in lines) + "</g>")
+    o.append(f'<path class="br-outline" fill="{PAPER}" stroke="{INK}" stroke-width="1.3" d="{tech_outline}"/>')
+    o.append(f'<g class="br-inner" fill="none" stroke="{SEA}">' + "".join(f'<path d="{d}"/>' for d in tech_inner) + "</g>")
+    cx_, cy_, sz = chip
+    o.append(f'<rect class="br-chip" fill="none" stroke="{SEA}" x="{cx_-sz/2}" y="{cy_-sz/2}" width="{sz}" height="{sz}" rx="2"/>')
+    o.append(f'<g class="tr-vias" fill="{SEA}" stroke="{SEA}">'
+             + "".join(f'<circle fill="{PAPER}" stroke-width="1.2" cx="{f(x)}" cy="{f(y)}" r="3.5"/>' for x, y in ends)
+             + "".join(f'<circle class="pad" stroke="none" cx="{f(x)}" cy="{f(y)}" r="2"/>' for x, y in tech_pads)
+             + base + "</g>")
+    o.append("</g>")
+    o.append('<g class="br-mind">')
+    o.append(f'<path class="br-outline" fill="{PAPER}" stroke="{INK}" stroke-width="1.3" d="{creative_outline}"/>')
+    o.append(f'<g class="br-folds" fill="none" stroke="{GOLD}">' + "".join(f'<path d="{d}"/>' for d in folds) + "</g>")
+    o.append(f'<g class="br-branches" fill="none" stroke="{CONTOUR}" stroke-linecap="round">'
+             + "".join(f'<path pathLength="1" style="stroke-width:{w}" d="{cpath(b)}"/>' for b, w, n in branches)
+             + "".join(f'<path pathLength="1" style="stroke-width:1.1" d="{cpath(t)}"/>' for t in twigs) + "</g>")
+    o.append('<g class="br-leaves">' + "".join(leaves) + "</g>")
+    o.append("</g>")
+    o.append("</svg>")
+    return "\n".join(o) + "\n"
+
+
+open("_includes/brain.svg", "w").write(build(False))
+open("_includes/brain-small.svg", "w").write(build(True))
+print("brain.svg and brain-small.svg written")
