@@ -102,7 +102,7 @@ In `assets/css/style.css`, edit the color variables at the top (`--paper`, `--pa
 `--contour`, `--sea`, `--seal`, `--rule`). `--accent` sets the link and button color.
 
 The contour lines on the home page live in `_includes/topo.svg`, the two trees behind your name in
-`_includes/trees.svg`, the brain with its circuits and leafy branches in `_includes/brain.svg` (made by `scripts/brain.py`) and the compass rose in
+`_includes/trees.svg`, the brain with its circuits and leafy branches in `_includes/brain.svg`, with a smaller copy for phones in `_includes/brain-small.svg` (both made by `scripts/brain.py`) and the compass rose in
 `_includes/compass.svg`. Each inner page has its own banner: a circuit board for Projects
 (`_includes/circuits.svg`), contours at dusk for Blog (`_includes/topo-blog.svg`) and the two trees
 with a sword for About (`_includes/sword.svg`). All are decorative, so you can leave them alone. The two places on the

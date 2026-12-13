@@ -160,7 +160,9 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
 
 /* a brain split down the middle: circuitry runs out of the western half,
    leafy branches grow out of the eastern half */
-.brain {
+.brain-by-name { display: none; }
+/* the big brain sits in the chart's corner; the small one waits beside the name for phones */
+.chart > .brain {
   position: absolute; right: 8px; bottom: 8px;
   width: 560px; height: 320px; overflow: visible;
 }
@@ -516,7 +518,13 @@ main { padding-bottom: 96px; }
   .place-b { --x: 66%; --y: 34%; }
   .place { font-size: 1.15rem; }
   .compass { width: 80px; right: 10px; top: 14px; }
-  .brain { display: none; }
+  .chart > .brain { display: none; }
+  /* on phones the brain sits beside the name, clear of the map's markers */
+  .title-row { display: flex; align-items: center; gap: 6px; margin-bottom: 0.3em; }
+  .title-row .title { margin-bottom: 0; }
+  /* it gives way before the name does, so "Howard" never has to squeeze */
+  .brain-by-name { display: block; flex: 0 1 112px; min-width: 76px; margin-left: auto; margin-right: -12px; }
+  .brain-by-name .brain { display: block; width: 100%; height: auto; overflow: visible; }
   .chart .trees { left: -4%; width: 92%; bottom: auto; top: 30px; height: 250px; }
   .tree-silver, .tree-gold { opacity: 0.38; }
   .sheet-collar .dec { display: block; margin-left: 0; }
