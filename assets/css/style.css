@@ -200,8 +200,9 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
 }
 
 .compass {
-  position: absolute; right: 36px; top: 30px;
-  width: 104px; height: auto;
+  /* tucked into the top right corner, about 10px inside the map's frame line */
+  position: absolute; right: 10px; top: 16px;
+  width: 96px; height: auto;
   color: var(--ink);
 }
 .compass .c-ring { fill: none; stroke: currentColor; stroke-width: 1.2; }
@@ -514,7 +515,7 @@ main { padding-bottom: 96px; }
   .place-a { --x: 16%; --y: 14%; }
   .place-b { --x: 66%; --y: 34%; }
   .place { font-size: 1.15rem; }
-  .compass { width: 84px; right: 22px; top: 26px; bottom: auto; }
+  .compass { width: 80px; right: 10px; top: 14px; }
   .brain { display: none; }
   .chart .trees { left: -4%; width: 92%; bottom: auto; top: 30px; height: 250px; }
   .tree-silver, .tree-gold { opacity: 0.38; }
