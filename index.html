@@ -8,12 +8,22 @@ layout: default
       <div class="grid" aria-hidden="true"></div>
       {% include trees.svg %}
 
+      <!-- The voyage runs from Barbados to Jamaica. Each dotted line is revealed
+           by a solid copy of itself in a mask, drawn from the Barbados end. -->
       <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path class="route-wide" d="M60 20 C 70 8, 84 14, 89 44" />
-        <path class="route-narrow" d="M16 14 C 30 6, 56 12, 66 34" />
+        <defs>
+          <mask id="route-wide-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
+            <path class="route-reveal" pathLength="1" d="M89 44 C 84 14, 70 8, 60 20" />
+          </mask>
+          <mask id="route-narrow-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
+            <path class="route-reveal" pathLength="1" d="M66 34 C 56 12, 30 6, 16 14" />
+          </mask>
+        </defs>
+        <path class="route-wide" mask="url(#route-wide-mask)" d="M89 44 C 84 14, 70 8, 60 20" />
+        <path class="route-narrow" mask="url(#route-narrow-mask)" d="M66 34 C 56 12, 30 6, 16 14" />
       </svg>
-      <p class="place place-a"><span class="pin" aria-hidden="true"></span>Jamaica</p>
       <p class="place place-b"><span class="pin" aria-hidden="true"></span>Barbados</p>
+      <p class="place place-a"><span class="pin" aria-hidden="true"></span>Jamaica</p>
 
       {% include traces.svg %}
       {% include compass.svg %}
@@ -29,8 +39,8 @@ layout: default
     </div>
 
     <ul class="sheet-collar" aria-label="Places">
-      <li><span class="code" aria-hidden="true">JAM</span> Jamaica <span class="num">18°07′ N, 77°18′ W</span> <span class="dec num">18.1096, −77.2975</span></li>
-      <li><span class="code" aria-hidden="true">BRB</span> Barbados <span class="num">13°12′ N, 59°33′ W</span> <span class="dec num">13.1939, −59.5432</span><span class="cursor" aria-hidden="true"></span></li>
+      <li><span class="code" aria-hidden="true">BRB</span> Barbados <span class="num">13°12′ N, 59°33′ W</span> <span class="dec num">13.1939, −59.5432</span></li>
+      <li><span class="code" aria-hidden="true">JAM</span> Jamaica <span class="num">18°07′ N, 77°18′ W</span> <span class="dec num">18.1096, −77.2975</span><span class="cursor" aria-hidden="true"></span></li>
     </ul>
   </div>
 </section>
