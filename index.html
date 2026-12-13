@@ -1,37 +1,112 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <h1>Jevan Howard</h1>
-  <p class="lead">GIS professional with 5+ years' experience, specializing in disaster risk and environmental monitoring across the Caribbean. Currently completing an MSc in Natural Resource Management (Disaster Risk Management).</p>
-  <p>
-    <a class="btn" href="{{ '/projects/' | relative_url }}">View projects</a>
-    <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">About me</a>
-  </p>
-</section>
+<section class="sheet" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="chart">
+      {% include topo.svg %}
+      <div class="grid" aria-hidden="true"></div>
+      {% include trees.svg %}
 
-<section>
-  <h2>Featured projects</h2>
-  <div class="cards">
-    <!-- Copy a whole <article class="card"> block to add another project.
-         Replace the "#" links with your live map URL and GitHub repo. -->
-    <article class="card">
-      <h3>Flood Risk Mapping — Barbados &amp; Jamaica</h3>
-      <p>Mapping community flood exposure using Sentinel-1 SAR, Copernicus DEM, JRC surface water, and OpenStreetMap infrastructure.</p>
-      <p class="card-links"><a href="#">Live map</a> &middot; <a href="#">Code</a></p>
-    </article>
+      <!-- The voyage runs from Barbados to Jamaica: a line of dots laid one by one
+           from the Barbados end (made by scripts/route.py). -->
+      {% include route.svg %}
+      <p class="place place-b"><span class="pin" aria-hidden="true"></span>Barbados</p>
+      <p class="place place-a"><span class="pin" aria-hidden="true"></span>Jamaica</p>
+
+      {% include traces.svg %}
+      {% include compass.svg %}
+
+      <div class="sheet-body">
+        <h1 id="hero-title" class="title">Jevan Howard</h1>
+        <p class="lead">GIS professional with 5+ years' experience, specializing in disaster risk and environmental monitoring across the Caribbean. Currently completing an MSc in Natural Resource Management (Disaster Risk Management).</p>
+        <p class="actions">
+          <a class="btn" href="{{ '/projects/' | relative_url }}">View projects</a>
+          <a class="btn btn-quiet" href="{{ '/about/' | relative_url }}">About me</a>
+        </p>
+      </div>
+    </div>
+
+    <ul class="sheet-collar" aria-label="Places">
+      <li><span class="code" aria-hidden="true">BRB</span> Barbados <span class="num">13°12′ N, 59°33′ W</span> <span class="dec num">13.1939, −59.5432</span></li>
+      <li><span class="code" aria-hidden="true">JAM</span> Jamaica <span class="num">18°07′ N, 77°18′ W</span> <span class="dec num">18.1096, −77.2975</span><span class="cursor" aria-hidden="true"></span></li>
+    </ul>
   </div>
 </section>
 
-<section>
-  <h2>Latest writing</h2>
+<section class="wrap band" aria-labelledby="featured-title">
+  <h2 id="featured-title">Featured project</h2>
+  <!-- Copy a whole <article class="project"> block to add another project.
+       Replace the "#" links with your live map URL and GitHub repo. -->
+  <article class="project">
+    <div class="project-text">
+      <h3>Flood Risk Mapping, Barbados &amp; Jamaica</h3>
+      <p>Mapping community flood exposure using Sentinel-1 SAR, Copernicus DEM, JRC surface water, and OpenStreetMap infrastructure.</p>
+      <p class="project-links"><a href="#">Live map</a> <a href="#">Code</a></p>
+    </div>
+    <dl class="project-meta">
+      <dt>Data</dt>
+      <dd>Sentinel-1 SAR</dd>
+      <dd>Copernicus DEM</dd>
+      <dd>JRC Global Surface Water</dd>
+      <dd>OpenStreetMap</dd>
+    </dl>
+  </article>
+</section>
+
+<section class="wrap band" aria-labelledby="writing-title">
+  <h2 id="writing-title">Latest writing</h2>
   <ul class="post-list">
     {% for post in site.posts limit:3 %}
       <li>
+        <time class="num" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
       </li>
     {% endfor %}
   </ul>
-  <p><a href="{{ '/blog/' | relative_url }}">All posts &rarr;</a></p>
+  <p><a class="more" href="{{ '/blog/' | relative_url }}">All posts</a></p>
 </section>
+
+<section class="wrap band" aria-labelledby="photos-title">
+  <h2 id="photos-title">Photos</h2>
+  <!-- These photos come from _data/pixelfed.json, which a GitHub Action
+       refreshes from Pixelfed every few hours. See README.md. -->
+  {% assign photos = site.data.pixelfed %}
+  {% if photos and photos.size > 0 %}
+  <ul class="reel">
+    {% for photo in photos limit:6 %}
+    <li class="plate">
+      <a class="plate-img" href="{{ photo.url | escape }}"><img src="{{ photo.image | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async" width="600" height="600"></a>
+      <p class="plate-cap num"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span> <time datetime="{{ photo.date | escape }}">{{ photo.date | date: "%b %-d, %Y" }}</time></p>
+      {% if photo.caption and photo.caption != "" %}<p class="plate-title">{{ photo.caption | escape | truncate: 280 }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <ul class="reel reel-empty" aria-hidden="true"><li class="plate"></li><li class="plate"></li><li class="plate"></li></ul>
+  <p class="reel-note">New photos show up here when I post them on Pixelfed.</p>
+  {% endif %}
+  <p><a class="more" href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Follow on Pixelfed</a></p>
+</section>
+
+{% assign books = site.data.reading %}
+{% if books and books.size > 0 %}
+<section class="wrap band" aria-labelledby="reading-title">
+  <h2 id="reading-title">What I'm reading</h2>
+  <!-- Add books in _data/reading.yml. Covers come from Open Library by ISBN. -->
+  <ul class="shelf">
+    {% for book in books %}
+    {% assign isbn = book.isbn | remove: "-" | remove: " " %}
+    <li class="book">
+      <div class="cover">
+        <span class="cover-fallback" aria-hidden="true"><span>{{ book.title | escape }}</span><span>{{ book.author | escape }}</span></span>
+        {% if book.cover and book.cover != "" %}<img src="{{ book.cover | escape }}" alt="" loading="lazy" decoding="async">{% elsif isbn != "" %}<img src="https://covers.openlibrary.org/b/isbn/{{ isbn | escape }}-M.jpg?default=false" alt="" loading="lazy" decoding="async">{% endif %}
+      </div>
+      <p class="book-title">{% if book.link and book.link != "" %}<a href="{{ book.link | escape }}">{{ book.title | escape }}</a>{% else %}{{ book.title | escape }}{% endif %}</p>
+      <p class="book-author">{{ book.author | escape }}</p>
+      {% if book.status and book.status != "" %}<p class="book-status num">{{ book.status | escape }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

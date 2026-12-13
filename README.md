@@ -14,7 +14,12 @@ You only edit text files; GitHub turns them into a website.
 | `about.html` | Your bio. Edit the text + CV link. |
 | `_posts/` | Your blog posts. One Markdown file per post. |
 | `_layouts/` | The shared page frame (header/footer). Rarely needs editing. |
-| `assets/css/style.css` | Colors and styling. Change `--accent` to recolor the site. |
+| `assets/css/style.css` | Colors and styling. The color variables are at the top. |
+| `_includes/` | The drawings: the home map's contours, trees, circuit traces and compass, the Projects circuit board, the Blog contours and the About sword. |
+| `_data/reading.yml` | The books in "What I'm reading" on the home page. You edit this one. |
+| `_data/pixelfed.json` | Your newest Pixelfed photos for the Photo reel. Updated automatically, no need to edit. |
+| `.github/workflows/pixelfed.yml` | The scheduled job that refreshes those photos. |
+| `scripts/` | The small Python scripts that drew the map art and read the Pixelfed feed. Not part of the site. |
 | `CNAME` | Your custom domain. **Delete this file if you are NOT using jevanhoward.com.** |
 | `Gemfile` | Only for previewing locally. Ignore unless you install Ruby. |
 
@@ -88,10 +93,45 @@ Only after you've bought the domain.
 
 ## How to add a project
 
-Open `projects.html` and copy one `<article class="card"> ... </article>` block, then edit the
-title, description, and the two links (live map + code).
+Open `projects.html` and copy one `<article class="project"> ... </article>` block, then edit the
+title, description, the two links (live map + code), and the `<dd>` lines that list the data and tools.
 
 ## Change the look
 
-In `assets/css/style.css`, edit the variables at the top — e.g. `--accent: #1f6f8b;` sets the
-main color. Change that one value to re-theme the whole site.
+In `assets/css/style.css`, edit the color variables at the top (`--paper`, `--paper-2`, `--ink`,
+`--contour`, `--sea`, `--seal`, `--rule`). `--accent` sets the link and button color.
+
+The contour lines on the home page live in `_includes/topo.svg`, the two trees behind your name in
+`_includes/trees.svg`, the circuit traces in `_includes/traces.svg` and the compass rose in
+`_includes/compass.svg`. Each inner page has its own banner: a circuit board for Projects
+(`_includes/circuits.svg`), contours at dusk for Blog (`_includes/topo-blog.svg`) and the two trees
+with a sword for About (`_includes/sword.svg`). All are decorative, so you can leave them alone. The two places on the
+home page map (Jamaica and Barbados) and their coordinates are in `index.html`.
+
+## What I'm reading
+
+Add books to `_data/reading.yml`: a title, an author and the ISBN. The cover is fetched from
+[Open Library](https://openlibrary.org) using the ISBN, so you don't need an image. If Open Library has
+no cover, a plain cloth-style cover with the title shows instead. The section is hidden while the list
+is empty. Example:
+
+```yaml
+- title: The Book Title
+  author: Author Name
+  isbn: "9780000000000"
+  status: Reading
+```
+
+## Photos (from Pixelfed)
+
+The home page shows your six newest **public** posts from Pixelfed (`pixelfed.social/JustcallmeJev`).
+Nothing to do when you post: a GitHub Action checks your Pixelfed feed every three hours, saves any
+new photos to `_data/pixelfed.json`, and the site rebuilds on its own. Each photo's caption is the caption you
+wrote on Pixelfed, so if you edit a caption there, the site picks it up on the next check. Until
+there are public posts, the section shows three empty frames.
+
+- **Refresh now:** Actions tab → *Refresh Pixelfed photos* → *Run workflow*.
+- **Change account:** edit `pixelfed:` in `_config.yml` and `PIXELFED_USER` in `.github/workflows/pixelfed.yml`.
+- **Posts must be public.** Only public posts appear in the Pixelfed feed.
+- GitHub pauses scheduled jobs in a repository that has had no activity for 60 days. If the photos
+  stop updating, open the Actions tab and re-enable the workflow.

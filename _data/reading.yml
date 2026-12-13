@@ -1,0 +1,11 @@
+# Books for the home page's "What I'm reading" section.
+# Add one block per book. The cover is fetched from Open Library using the ISBN,
+# so you don't need to find an image. The section stays hidden while this list is empty.
+#
+# - title: The Book Title
+#   author: Author Name
+#   isbn: "9780000000000"        # 10 or 13 digits, from the back of the book or its online listing
+#   status: Reading              # optional, e.g. Reading or Finished
+#   cover: ""                    # optional: an image URL to use instead of Open Library's cover
+#   link: ""                     # optional: where the title should link
+[]

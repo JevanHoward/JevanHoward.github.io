@@ -1,0 +1,22 @@
+<svg class="traces" viewBox="0 0 560 320" aria-hidden="true" focusable="false">
+  <g class="tr-lines">
+    <path pathLength="1" d="M408 220H340L312 248H210" />
+    <path pathLength="1" d="M412 200H372L344 172H262" />
+    <path pathLength="1" d="M424 180L396 152H318L300 134H240" />
+    <path pathLength="1" d="M424 260L396 288H300" />
+    <path pathLength="1" d="M464 164V120L484 100V40" />
+    <path pathLength="1" d="M464 276V320" />
+    <path pathLength="1" d="M520 220H560" />
+    <path pathLength="1" d="M504 260L532 288V320" />
+  </g>
+  <g class="tr-vias">
+    <circle cx="210" cy="248" r="4" />
+    <circle cx="262" cy="172" r="4" />
+    <circle cx="240" cy="134" r="4" />
+    <circle cx="300" cy="288" r="4" />
+    <circle cx="484" cy="40" r="4" />
+    <rect x="459" y="310" width="10" height="6" />
+    <rect x="550" y="215" width="6" height="10" />
+    <rect x="527" y="310" width="10" height="6" />
+  </g>
+</svg>

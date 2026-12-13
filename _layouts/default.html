@@ -5,29 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} · {{ site.tagline }}{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="theme-color" content="#f2ede1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
-<body>
+<body{% if page.theme %} class="theme-{{ page.theme }}"{% endif %}>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-      <nav class="site-nav">
-        {% for item in site.nav %}
-          <a href="{{ item.url | relative_url }}">{{ item.name }}</a>
-        {% endfor %}
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <svg class="brand-mark" viewBox="-16 -16 32 32" aria-hidden="true" focusable="false">
+          <circle r="11" />
+          <path class="bm-star" d="M0 -15L3 -3L15 0L3 3L0 15L-3 3L-15 0L-3 -3Z" />
+        </svg>
+        <span>{{ site.title }}</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        {% for item in site.nav %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main">
     {{ content }}
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}.
+    <div class="wrap footer-inner">
+      <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}</p>
+      <p class="build num">Last built {{ site.time | date: '%Y-%m-%d' }}</p>
+      <p class="footer-links">
         {% if site.social.linkedin and site.social.linkedin != "" %}<a href="{{ site.social.linkedin }}">LinkedIn</a>{% endif %}
-        {% if site.social.github and site.social.github != "" %} · <a href="{{ site.social.github }}">GitHub</a>{% endif %}
+        {% if site.social.github and site.social.github != "" %}<a href="{{ site.social.github }}">GitHub</a>{% endif %}
       </p>
     </div>
   </footer>

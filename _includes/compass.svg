@@ -1,0 +1,21 @@
+<svg class="compass" viewBox="-60 -72 120 132" aria-hidden="true" focusable="false">
+  <circle r="44" class="c-ring" />
+  <circle r="40" class="c-ring-thin" />
+  <g class="c-ticks">
+    <path d="M0 -44V-40M0 44V40M-44 0H-40M44 0H40M31.1 -31.1L28.3 -28.3M-31.1 -31.1L-28.3 -28.3M31.1 31.1L28.3 28.3M-31.1 31.1L-28.3 28.3" />
+  </g>
+  <g class="c-minor">
+    <path d="M0 0L6 -6L30 -30L-6 -6Z" transform="rotate(0)" />
+    <path d="M0 0L6 -6L30 -30L-6 -6Z" transform="rotate(90)" />
+    <path d="M0 0L6 -6L30 -30L-6 -6Z" transform="rotate(180)" />
+    <path d="M0 0L6 -6L30 -30L-6 -6Z" transform="rotate(270)" />
+  </g>
+  <g class="c-major">
+    <path class="c-dark" d="M0 -50L7 -7L0 0Z" /><path class="c-light" d="M0 -50L-7 -7L0 0Z" />
+    <path class="c-dark" d="M50 0L7 7L0 0Z" /><path class="c-light" d="M50 0L7 -7L0 0Z" />
+    <path class="c-dark" d="M0 50L-7 7L0 0Z" /><path class="c-light" d="M0 50L7 7L0 0Z" />
+    <path class="c-dark" d="M-50 0L-7 -7L0 0Z" /><path class="c-light" d="M-50 0L-7 7L0 0Z" />
+  </g>
+  <circle r="3" class="c-hub" />
+  <text y="-56" class="c-n">N</text>
+</svg>

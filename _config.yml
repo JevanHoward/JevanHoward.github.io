@@ -9,6 +9,12 @@ email: ""                       # add a public email if you want one shown
 url: "https://jevanhoward.com"  # your custom domain, OR https://YOURUSERNAME.github.io
 baseurl: ""                     # leave "" for a user site (USERNAME.github.io)
 
+# Pixelfed account for the home page's Photo reel.
+# The photos refresh on their own (see .github/workflows/pixelfed.yml).
+pixelfed:
+  instance: pixelfed.social
+  username: JustcallmeJev
+
 # ---- Build settings (leave as-is) ----
 markdown: kramdown
 permalink: /blog/:title/
@@ -29,7 +35,15 @@ social:
   linkedin: "https://www.linkedin.com/in/jevan-howard-57823a178/"
   github: ""
 
+# Posts use the Blog page's look
+defaults:
+  - scope:
+      type: posts
+    values:
+      theme: blog
+
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+  - scripts

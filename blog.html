@@ -3,14 +3,24 @@ layout: default
 title: Blog
 description: Writing on GIS, remote sensing, and disaster risk.
 permalink: /blog/
+theme: blog
 ---
-<h1>Blog</h1>
-<ul class="post-list">
-  {% for post in site.posts %}
-    <li>
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
-      {% if post.excerpt %}<p class="excerpt">{{ post.excerpt | strip_html | truncate: 160 }}</p>{% endif %}
-    </li>
-  {% endfor %}
-</ul>
+<div class="wrap page">
+  <header class="banner banner-blog">
+    {% include topo-blog.svg %}
+    <div class="banner-text">
+      <h1>Blog</h1>
+    </div>
+  </header>
+  <ul class="post-list post-list-full">
+    {% for post in site.posts %}
+      <li>
+        <time class="num" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <div>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          {% if post.excerpt %}<p class="excerpt">{{ post.excerpt | strip_html | truncate: 160 }}</p>{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
