@@ -43,6 +43,39 @@ layout: default
   </div>
 </section>
 
+<section class="wrap band" aria-labelledby="featured-title">
+  <h2 id="featured-title">Featured project</h2>
+  <!-- Copy a whole <article class="project"> block to add another project.
+       Replace the "#" links with your live map URL and GitHub repo. -->
+  <article class="project">
+    <div class="project-text">
+      <h3>Flood Risk Mapping, Barbados &amp; Jamaica</h3>
+      <p>Mapping community flood exposure using Sentinel-1 SAR, Copernicus DEM, JRC surface water, and OpenStreetMap infrastructure.</p>
+      <p class="project-links"><a href="#">Live map</a> <a href="#">Code</a></p>
+    </div>
+    <dl class="project-meta">
+      <dt>Data</dt>
+      <dd>Sentinel-1 SAR</dd>
+      <dd>Copernicus DEM</dd>
+      <dd>JRC Global Surface Water</dd>
+      <dd>OpenStreetMap</dd>
+    </dl>
+  </article>
+</section>
+
+<section class="wrap band" aria-labelledby="writing-title">
+  <h2 id="writing-title">Latest writing</h2>
+  <ul class="post-list">
+    {% for post in site.posts limit:3 %}
+      <li>
+        <time class="num" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+  <p><a class="more" href="{{ '/blog/' | relative_url }}">All posts</a></p>
+</section>
+
 <section class="wrap band" aria-labelledby="photos-title">
   <h2 id="photos-title">Photos</h2>
   <!-- These photos come from _data/pixelfed.json, which a GitHub Action
@@ -76,7 +109,7 @@ layout: default
     <li class="book">
       <div class="cover">
         <span class="cover-fallback" aria-hidden="true"><span>{{ book.title | escape }}</span><span>{{ book.author | escape }}</span></span>
-        {% if book.cover and book.cover != "" %}<img src="{{ book.cover | escape }}" alt="" loading="lazy" decoding="async">{% elsif isbn != "" %}<img src="https://covers.openlibrary.org/b/isbn/{{ isbn | escape }}-M.jpg" alt="" loading="lazy" decoding="async">{% endif %}
+        {% if book.cover and book.cover != "" %}<img src="{{ book.cover | escape }}" alt="" loading="lazy" decoding="async">{% elsif isbn != "" %}<img src="https://covers.openlibrary.org/b/isbn/{{ isbn | escape }}-M.jpg?default=false" alt="" loading="lazy" decoding="async">{% endif %}
       </div>
       <p class="book-title">{% if book.link and book.link != "" %}<a href="{{ book.link | escape }}">{{ book.title | escape }}</a>{% else %}{{ book.title | escape }}{% endif %}</p>
       <p class="book-author">{{ book.author | escape }}</p>
@@ -86,36 +119,3 @@ layout: default
   </ul>
 </section>
 {% endif %}
-
-<section class="wrap band" aria-labelledby="featured-title">
-  <h2 id="featured-title">Featured project</h2>
-  <!-- Copy a whole <article class="project"> block to add another project.
-       Replace the "#" links with your live map URL and GitHub repo. -->
-  <article class="project">
-    <div class="project-text">
-      <h3>Flood Risk Mapping, Barbados &amp; Jamaica</h3>
-      <p>Mapping community flood exposure using Sentinel-1 SAR, Copernicus DEM, JRC surface water, and OpenStreetMap infrastructure.</p>
-      <p class="project-links"><a href="#">Live map</a> <a href="#">Code</a></p>
-    </div>
-    <dl class="project-meta">
-      <dt>Data</dt>
-      <dd>Sentinel-1 SAR</dd>
-      <dd>Copernicus DEM</dd>
-      <dd>JRC Global Surface Water</dd>
-      <dd>OpenStreetMap</dd>
-    </dl>
-  </article>
-</section>
-
-<section class="wrap band" aria-labelledby="writing-title">
-  <h2 id="writing-title">Latest writing</h2>
-  <ul class="post-list">
-    {% for post in site.posts limit:3 %}
-      <li>
-        <time class="num" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </li>
-    {% endfor %}
-  </ul>
-  <p><a class="more" href="{{ '/blog/' | relative_url }}">All posts</a></p>
-</section>
