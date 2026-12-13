@@ -278,10 +278,6 @@ main { counter-reset: band; }
   color: var(--sea); margin-right: 0.9em; vertical-align: 0.4em;
 }
 
-/* home: about */
-.about-snip { max-width: var(--measure); }
-.about-snip p:first-child { font-size: 1.12rem; line-height: 1.7; margin: 0; }
-
 /* home: what I'm reading. Covers come from Open Library by ISBN; if there
    isn't one, a plain cloth cover with the title shows instead. */
 .shelf {
