@@ -15,7 +15,7 @@ You only edit text files; GitHub turns them into a website.
 | `_posts/` | Your blog posts. One Markdown file per post. |
 | `_layouts/` | The shared page frame (header/footer). Rarely needs editing. |
 | `assets/css/style.css` | Colors and styling. The color variables are at the top. |
-| `_includes/` | The drawings: the home map's contours, trees, circuit traces and compass, the Projects circuit board, the Blog contours and the About sword. |
+| `_includes/` | The drawings: the home map's contours, trees, brain (circuits and branches) and compass, the Projects circuit board, the Blog contours and the About sword. |
 | `_data/reading.yml` | The books in "What I'm reading" on the home page. You edit this one. |
 | `_data/pixelfed.json` | Your newest Pixelfed photos for the Photo reel. Updated automatically, no need to edit. |
 | `.github/workflows/pixelfed.yml` | The scheduled job that refreshes those photos. |
@@ -102,7 +102,7 @@ In `assets/css/style.css`, edit the color variables at the top (`--paper`, `--pa
 `--contour`, `--sea`, `--seal`, `--rule`). `--accent` sets the link and button color.
 
 The contour lines on the home page live in `_includes/topo.svg`, the two trees behind your name in
-`_includes/trees.svg`, the circuit traces in `_includes/traces.svg` and the compass rose in
+`_includes/trees.svg`, the brain with its circuits and leafy branches in `_includes/brain.svg` (made by `scripts/brain.py`) and the compass rose in
 `_includes/compass.svg`. Each inner page has its own banner: a circuit board for Projects
 (`_includes/circuits.svg`), contours at dusk for Blog (`_includes/topo-blog.svg`) and the two trees
 with a sword for About (`_includes/sword.svg`). All are decorative, so you can leave them alone. The two places on the
