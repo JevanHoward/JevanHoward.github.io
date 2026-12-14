@@ -1,0 +1,13 @@
+# Put a photo in an album by hand. This wins over the hashtags.
+#
+# Albums: astronomy, nature, fauna
+#
+# Normally you don't need this file: add a hashtag to the photo's caption on
+# Pixelfed and it sorts itself (for example #astronomy or #telescope,
+# #nature or #landscape, #fauna or #wildlife or #birds). The full lists are
+# in scripts/pixelfed.py under ALBUM_TAGS. Photos with none of those tags
+# show under All photos only.
+#
+# To sort one by hand, use the number at the end of its Pixelfed link,
+# in quotes, then a colon and the album:
+"1038155575542520642": nature   # "The kind of view that makes you stop walking..."

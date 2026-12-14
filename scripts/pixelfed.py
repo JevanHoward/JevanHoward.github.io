@@ -1,9 +1,18 @@
-"""Save your newest public Pixelfed posts to _data/pixelfed.json.
+"""Save your public Pixelfed posts to _data/pixelfed.json.
 
-The home page's Photos section reads that file, including the caption
-you wrote for each post, so an edited caption shows up on the next run. A GitHub Action
-(.github/workflows/pixelfed.yml) runs this every few hours, so a new
-public post shows up on the site without you touching anything.
+The Photos gallery and the home page's Photos section read that file,
+including the caption you wrote for each post, so an edited caption shows
+up on the next run. A GitHub Action (.github/workflows/pixelfed.yml) runs
+this every hour, so a new public post shows up on the site by itself.
+
+Pixelfed's feed only lists your most recent posts, so older photos that
+have dropped off the feed are kept in the file. That way the gallery keeps
+growing. A post you delete on Pixelfed is dropped while it is still recent
+enough to be in the feed.
+
+Albums: each photo gets an album from the hashtags in its caption
+(see ALBUM_TAGS below). You can also put a photo in an album by hand in
+_data/photo_albums.yml, which wins over the hashtags.
 
 Run it yourself with:
     python3 scripts/pixelfed.py --instance pixelfed.social --user JustcallmeJev
@@ -21,6 +30,25 @@ import xml.etree.ElementTree as ET
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 MEDIA = "{http://search.yahoo.com/mrss/}"
+
+
+# The hashtag that puts a photo in each album. Matching ignores case, so
+# #AdAstra, #adastra and #ADASTRA all count. If a caption has more than one,
+# the first album in ALBUM_ORDER wins. Add more tags to a set to widen an album.
+ALBUM_TAGS = {
+    "astronomy": {"adastra"},
+    "fauna": {"fauna"},
+    "nature": {"nature"},
+}
+ALBUM_ORDER = ["astronomy", "fauna", "nature"]
+KEEP = 500  # most photos to keep in the file
+
+
+def album_for(tags):
+    for album in ALBUM_ORDER:
+        if ALBUM_TAGS[album] & set(tags):
+            return album
+    return ""
 
 
 def text(el):
@@ -63,11 +91,19 @@ def parse(feed_xml, limit):
         # full; the title is a fallback
         caption = clean(text(entry.find(f"{ATOM}summary"))) or clean(text(entry.find(f"{ATOM}title")))
 
+        tags = [t.lower() for t in re.findall(r"#(\w+)", caption)]
+        # show the caption without the hashtags at the end
+        shown = re.sub(r"(\s*#\w+)+\s*$", "", caption).strip() or caption
+        pid = link.rstrip("/").rsplit("/", 1)[-1]
+
         posts.append({
+            "id": pid,
             "url": link,
             "image": image,
-            "alt": alt or caption or "Photo from Pixelfed",
-            "caption": caption,
+            "alt": alt or shown or "Photo from Pixelfed",
+            "caption": shown,
+            "tags": tags,
+            "album": album_for(tags),
             "date": text(entry.find(f"{ATOM}updated"))[:10],
         })
         if len(posts) >= limit:
@@ -75,12 +111,28 @@ def parse(feed_xml, limit):
     return posts
 
 
+def merge(fresh, saved):
+    """Newest first: everything in the feed, then saved photos older than the
+    feed reaches (so deleted recent posts go, old ones stay)."""
+    if not fresh:
+        return saved
+    oldest = min(p["date"] for p in fresh)
+    seen = {p["url"] for p in fresh}
+    older = [p for p in saved if p.get("url") not in seen and p.get("date", "") < oldest]
+    for p in older:  # older files may lack the newer fields
+        p.setdefault("id", p.get("url", "").rstrip("/").rsplit("/", 1)[-1])
+        p.setdefault("tags", [])
+    out = fresh + older
+    out.sort(key=lambda p: p.get("date", ""), reverse=True)
+    return out[:KEEP]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--instance", default="pixelfed.social")
     ap.add_argument("--user", default="JustcallmeJev")
     ap.add_argument("--out", default="_data/pixelfed.json")
-    ap.add_argument("--limit", type=int, default=6)
+    ap.add_argument("--limit", type=int, default=100, help="most posts to read from the feed")
     ap.add_argument("--file", help="read a saved feed instead of downloading (for testing)")
     a = ap.parse_args()
 
@@ -97,11 +149,15 @@ def main():
         print(f"Could not read the Pixelfed feed, keeping the saved photos: {e}", file=sys.stderr)
         return 0
 
-    new = json.dumps(posts, indent=2, ensure_ascii=False) + "\n"
     try:
         old = open(a.out, encoding="utf-8").read()
-    except FileNotFoundError:
-        old = ""
+        saved = json.loads(old) if old.strip() else []
+    except (FileNotFoundError, ValueError):
+        old, saved = "", []
+    posts = merge(posts, saved)
+    for p in posts:  # sort every photo again, so a change to ALBUM_TAGS reaches old photos too
+        p["album"] = album_for(p.get("tags", []))
+    new = json.dumps(posts, indent=2, ensure_ascii=False) + "\n"
     if new != old:
         open(a.out, "w", encoding="utf-8").write(new)
         print(f"Saved {len(posts)} photo(s) to {a.out}")

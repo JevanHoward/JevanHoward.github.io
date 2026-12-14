@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<article class="wrap page post build">
+  <p class="build-meta num">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+    {% if page.kind %}<span class="chip">{{ page.kind | escape }}</span>{% endif %}
+    {% if page.status %}<span class="chip chip-status">{{ page.status | escape }}</span>{% endif %}
+  </p>
+  <h1 class="glitch" data-text="{{ page.title | escape }}">{{ page.title | escape }}</h1>
+  {% if page.cover and page.cover != "" %}<figure class="build-hero"><img src="{{ page.cover | relative_url | escape }}" alt="{{ page.cover_alt | default: '' | escape }}"></figure>{% endif %}
+  {% if page.parts and page.parts.size > 0 %}
+  <aside class="spec" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="num">Spec sheet</h2>
+    <dl>
+      {% for part in page.parts %}<dt>{{ part.name | escape }}</dt><dd>{{ part.item | escape }}</dd>{% endfor %}
+    </dl>
+  </aside>
+  {% endif %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  <p class="back"><a href="{{ '/builds/' | relative_url }}">&lt; Back to builds</a></p>
+</article>

@@ -1,11 +1,94 @@
-# Books for the home page's "What I'm reading" section.
-# Add one block per book. The cover is fetched from Open Library using the ISBN,
-# so you don't need to find an image. The section stays hidden while this list is empty.
+# Your books, for the Reading tab and the home page's "What I'm reading".
+#
+# Add one block per book, newest at the top. Only title, author and status
+# are needed. When you save this file, a GitHub Action finds each new book's
+# cover (Open Library first, then Google Books) and adds it to the site within
+# a few minutes. If no cover turns up, a plain cloth cover with the title shows.
 #
 # - title: The Book Title
 #   author: Author Name
-#   isbn: "9780000000000"        # 10 or 13 digits, from the back of the book or its online listing
-#   status: Reading              # optional, e.g. Reading or Finished
-#   cover: ""                    # optional: an image URL to use instead of Open Library's cover
-#   link: ""                     # optional: where the title should link
-[]
+#   status: Reading             # Reading, or Read once you finish it
+#   finished: 2026-12-01        # optional: the day you finished (YYYY-MM-DD)
+#   isbn: "9780000000000"       # optional: pins the exact edition's cover
+#   note: One line about it     # optional: shows under the book on the Reading tab
+#   cover: ""                   # optional: your own image link, used instead of a found cover
+#   link: ""                    # optional: where the title should link
+- title: "The Count of Monte Cristo"
+  author: "Alexandre Dumas"
+  status: Reading
+  isbn: "9782291087656"
+- title: "80,000 Hours"
+  author: "Benjamin Todd"
+  status: Reading
+- title: "1984"
+  author: "George Orwell"
+  status: Reading
+  isbn: "9789360435813"
+- title: "21 Days To Knowing God's Will"
+  author: "Deon O Thomas"
+  status: Read
+  isbn: "9781073768424"
+- title: "The Untethered Soul"
+  author: "Michael A. Singer"
+  status: Read
+  isbn: "9781608820498"
+- title: "Living Untethered"
+  author: "Michael A. Singer"
+  status: Read
+  finished: 2026-07-23
+  isbn: "9781648480959"
+- title: "The Book of Five Rings"
+  author: "Miyamoto Musashi"
+  status: Read
+  finished: 2026-05-22
+- title: "Discipline Equals Freedom"
+  author: "Jocko Willink"
+  status: Read
+  finished: 2026-02-23
+  isbn: "9781250276186"
+- title: "The Anatomy of Fascism"
+  author: "Robert O. Paxton"
+  status: Read
+  finished: 2025-04-16
+  isbn: "9780307428127"
+- title: "Race Matters"
+  author: "Cornel West"
+  status: Read
+  isbn: "9780679749868"
+- title: "Master Your Emotions"
+  author: "Thibaut Meurisse"
+  status: Read
+  finished: 2025-02-12
+- title: "Boundaries = Freedom"
+  author: "Joseph Nguyen"
+  status: Read
+  finished: 2025-01-20
+  isbn: "9781963023015"
+- title: "Beyond Thoughts"
+  author: "Joseph Nguyen"
+  status: Read
+  finished: 2025-01-14
+- title: "Don't Believe Everything You Think"
+  author: "Joseph Nguyen"
+  status: Read
+  finished: 2025-01-11
+- title: "As a Man Thinketh"
+  author: "James Allen"
+  status: Read
+  isbn: "9798706171780"
+- title: "Immune"
+  author: "Philipp Dettmer"
+  status: Read
+  isbn: "9780593241318"
+- title: "Fire in the Belly"
+  author: "Sam Keen"
+  status: Read
+  isbn: "9780553351378"
+- title: "Inward Bound"
+  author: "Sam Keen"
+  status: Read
+  isbn: "9780553353884"
+- title: "Story of the Prodigal Boy"
+  author: "Marcia Clarke"
+  status: Read
+  isbn: "9781393947394"

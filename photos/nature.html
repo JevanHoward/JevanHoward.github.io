@@ -1,0 +1,20 @@
+---
+layout: default
+title: Nature
+description: Nature photographs by Jevan Howard.
+permalink: /photos/nature/
+theme: nature
+album: nature
+---
+<div class="wrap page">
+  <header class="banner banner-nature">
+    {% include fern.svg %}
+    <div class="banner-text">
+      <p class="kicker" aria-hidden="true">Herbarium &amp; field notes</p>
+      <h1>Nature</h1>
+    </div>
+  </header>
+  {% include album-nav.html %}
+  <p class="intro">Land, sea and sky: the places I stop and look.</p>
+  {% include photo-grid.html album="nature" style="sheet" empty="No nature photos yet. Tag a Pixelfed post #Nature and it lands here." %}
+</div>

@@ -5,6 +5,16 @@ description: GIS, remote sensing, and disaster-risk projects by Jevan Howard.
 permalink: /projects/
 theme: projects
 ---
+<!-- The whole page is a map: contours (assets/img/projects-map.svg), a
+     graticule, and a crosshair that reads out a position over Jamaica as
+     the pointer moves. -->
+<div class="map-hud" aria-hidden="true">
+  <div class="hud-cross"><span class="hud-h"></span><span class="hud-v"></span></div>
+  <p class="hud-read num"><span class="hud-lat">18.1096° N</span> <span class="hud-lon">77.2975° W</span> <span class="hud-z">z 1:250k</span></p>
+  <svg class="hud-north" viewBox="-20 -28 40 56"><path d="M0 -24L8 10L0 4L-8 10Z"/><text x="0" y="26">N</text></svg>
+  <div class="hud-scale num"><span></span><span></span><span></span><span></span><b>0</b><b>5</b><b>10 km</b></div>
+</div>
+
 <div class="wrap page">
   <header class="banner banner-projects">
     {% include circuits.svg %}
@@ -16,8 +26,9 @@ theme: projects
   <p class="intro">A selection of GIS, remote sensing, and disaster-risk work. Each links to a live map and the code.</p>
 
   <!-- Copy a whole <article class="project"> block to add another project.
-       List the main datasets as <dd> lines under "Data". -->
-  <article class="project">
+       data-layer is the label on the panel's title bar. List the main
+       datasets as <dd> lines under "Data". -->
+  <article class="project" data-layer="flood_risk_brb_jam.gpkg">
     <div class="project-text">
       <h2>Flood Risk Mapping, Barbados &amp; Jamaica</h2>
       <p>Community flood-exposure mapping using Sentinel-1 SAR, Copernicus DEM, JRC Global Surface Water, and OSM infrastructure. Built in QGIS, with population overlays to quantify who is exposed.</p>
@@ -36,3 +47,22 @@ theme: projects
 
   <!-- Add more <article class="project"> blocks here as you build projects. -->
 </div>
+
+<script>
+  // Move the crosshair with the pointer and read out where it would be over
+  // Jamaica (17.7–18.55° N, 78.4–76.2° W). Mouse and pen only; phones keep
+  // the still readout.
+  (function () {
+    var hud = document.querySelector(".map-hud");
+    if (!hud || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var lat = hud.querySelector(".hud-lat"), lon = hud.querySelector(".hud-lon");
+    hud.classList.add("live");
+    window.addEventListener("pointermove", function (e) {
+      var w = window.innerWidth, h = window.innerHeight;
+      hud.style.setProperty("--x", e.clientX + "px");
+      hud.style.setProperty("--y", e.clientY + "px");
+      lat.textContent = (18.55 - (e.clientY / h) * 0.85).toFixed(4) + "° N";
+      lon.textContent = (78.4 - (e.clientX / w) * 2.2).toFixed(4) + "° W";
+    }, { passive: true });
+  })();
+</script>

@@ -72,44 +72,43 @@ layout: default
 
 <section class="wrap band" aria-labelledby="photos-title">
   <h2 id="photos-title">Photos</h2>
-  <!-- These photos come from _data/pixelfed.json, which a GitHub Action
-       refreshes from Pixelfed every few hours. See README.md. -->
-  {% assign photos = site.data.pixelfed %}
-  {% if photos and photos.size > 0 %}
-  <ul class="reel">
-    {% for photo in photos limit:6 %}
-    <li class="plate">
-      <a class="plate-img" href="{{ photo.url | escape }}"><img src="{{ photo.image | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async" width="600" height="600"></a>
-      <p class="plate-cap num"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span> <time datetime="{{ photo.date | escape }}">{{ photo.date | date: "%b %-d, %Y" }}</time></p>
-      {% if photo.caption and photo.caption != "" %}<p class="plate-title">{{ photo.caption | escape | truncate: 280 }}</p>{% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <ul class="reel reel-empty" aria-hidden="true"><li class="plate"></li><li class="plate"></li><li class="plate"></li></ul>
-  <p class="reel-note">New photos show up here when I post them on Pixelfed.</p>
-  {% endif %}
-  <p><a class="more" href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Follow on Pixelfed</a></p>
+  <!-- The newest photos from the Photos gallery (_data/pixelfed.json, which
+       a GitHub Action refreshes from Pixelfed every hour). See README.md. -->
+  {% include photo-grid.html limit=6 %}
+  <p class="more-row"><a class="more" href="{{ '/photos/' | relative_url }}">Open the gallery</a> <a class="more more-quiet" href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Follow on Pixelfed</a></p>
 </section>
 
-{% assign books = site.data.reading %}
+{%- comment -%}
+  What I'm reading: the books marked Reading in _data/reading.yml, or, when
+  none are, the most recently finished. The full list is on the Reading tab.
+  Hidden while the list is empty.
+{%- endcomment -%}
+{%- assign books = site.data.reading -%}
+{%- assign now_count = 0 -%}
+{%- for b in books -%}{%- assign st = b.status | default: "" | downcase -%}{%- if st == "reading" -%}{%- assign now_count = now_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {% if books and books.size > 0 %}
 <section class="wrap band" aria-labelledby="reading-title">
-  <h2 id="reading-title">What I'm reading</h2>
-  <!-- Add books in _data/reading.yml. Covers come from Open Library by ISBN. -->
+  <h2 id="reading-title">{% if now_count > 0 %}What I'm reading{% else %}Recently read{% endif %}</h2>
   <ul class="shelf">
-    {% for book in books %}
-    {% assign isbn = book.isbn | remove: "-" | remove: " " %}
+    {%- if now_count > 0 -%}
+      {%- for book in books -%}{%- assign st = book.status | default: "" | downcase -%}{%- if st == "reading" %}
     <li class="book">
-      <div class="cover">
-        <span class="cover-fallback" aria-hidden="true"><span>{{ book.title | escape }}</span><span>{{ book.author | escape }}</span></span>
-        {% if book.cover and book.cover != "" %}<img src="{{ book.cover | escape }}" alt="" loading="lazy" decoding="async">{% elsif isbn != "" %}<img src="https://covers.openlibrary.org/b/isbn/{{ isbn | escape }}-M.jpg?default=false" alt="" loading="lazy" decoding="async">{% endif %}
-      </div>
-      <p class="book-title">{% if book.link and book.link != "" %}<a href="{{ book.link | escape }}">{{ book.title | escape }}</a>{% else %}{{ book.title | escape }}{% endif %}</p>
+      {% include book-cover.html book=book %}
+      <p class="book-title">{{ book.title | escape }}</p>
       <p class="book-author">{{ book.author | escape }}</p>
-      {% if book.status and book.status != "" %}<p class="book-status num">{{ book.status | escape }}</p>{% endif %}
     </li>
-    {% endfor %}
+      {%- endif -%}{%- endfor -%}
+    {%- else -%}
+      {%- assign finished = books -%}
+      {%- for book in finished limit:4 %}
+    <li class="book">
+      {% include book-cover.html book=book %}
+      <p class="book-title">{{ book.title | escape }}</p>
+      <p class="book-author">{{ book.author | escape }}</p>
+    </li>
+      {%- endfor -%}
+    {%- endif %}
   </ul>
+  <p><a class="more" href="{{ '/reading/' | relative_url }}">See the whole shelf</a></p>
 </section>
 {% endif %}

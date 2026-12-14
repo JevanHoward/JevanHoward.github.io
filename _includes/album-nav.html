@@ -1,0 +1,6 @@
+<nav class="album-nav" aria-label="Albums">
+  <a href="{{ '/photos/' | relative_url }}"{% if page.album == nil %} aria-current="page"{% endif %}>All photos</a>
+  <a href="{{ '/photos/astronomy/' | relative_url }}"{% if page.album == "astronomy" %} aria-current="page"{% endif %}>Astronomy</a>
+  <a href="{{ '/photos/nature/' | relative_url }}"{% if page.album == "nature" %} aria-current="page"{% endif %}>Nature</a>
+  <a href="{{ '/photos/fauna/' | relative_url }}"{% if page.album == "fauna" %} aria-current="page"{% endif %}>Fauna</a>
+</nav>

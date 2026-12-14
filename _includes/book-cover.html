@@ -1,0 +1,19 @@
+{%- comment -%}
+  One book cover. Pass book=... (an entry from _data/reading.yml).
+  Uses, in order: the book's own cover: link, the cover the GitHub Action saved
+  (_data/book_covers.json), Open Library by ISBN, or a plain cloth cover.
+{%- endcomment -%}
+{%- assign bk = include.book -%}
+{%- assign key = bk.title | append: "|" | append: bk.author -%}
+{%- assign saved = site.data.book_covers[key] -%}
+{%- assign isbn = bk.isbn | default: "" | append: "" | remove: "-" | remove: " " -%}
+<div class="cover">
+  <span class="cover-fallback" aria-hidden="true"><span>{{ bk.title | escape }}</span><span>{{ bk.author | escape }}</span></span>
+  {%- if bk.cover and bk.cover != "" %}
+  <img src="{{ bk.cover | escape }}" alt="Cover of {{ bk.title | escape }}" loading="lazy" decoding="async">
+  {%- elsif saved and saved.cover %}
+  <img src="{{ saved.cover | relative_url }}" alt="Cover of {{ bk.title | escape }}" loading="lazy" decoding="async">
+  {%- elsif isbn != "" %}
+  <img src="https://covers.openlibrary.org/b/isbn/{{ isbn | escape }}-L.jpg?default=false" alt="Cover of {{ bk.title | escape }}" loading="lazy" decoding="async" onerror="this.remove()">
+  {%- endif %}
+</div>

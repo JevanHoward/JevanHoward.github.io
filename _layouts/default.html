@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+  {% if page.theme == "blog" %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body{% if page.theme %} class="theme-{{ page.theme }}"{% endif %}>
@@ -23,7 +24,7 @@
         <span>{{ site.title }}</span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        {% for item in site.nav %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
+        {% for item in site.nav %}{% assign here = false %}{% if page.url == item.url %}{% assign here = true %}{% elsif item.url != "/" %}{% assign start = page.url | slice: 0, item.url.size %}{% if start == item.url %}{% assign here = true %}{% endif %}{% endif %}<a href="{{ item.url | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
       </nav>
     </div>
   </header>

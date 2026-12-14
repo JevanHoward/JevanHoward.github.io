@@ -5,22 +5,37 @@ description: Writing on GIS, remote sensing, and disaster risk.
 permalink: /blog/
 theme: blog
 ---
-<div class="wrap page">
-  <header class="banner banner-blog">
-    {% include topo-blog.svg %}
-    <div class="banner-text">
-      <h1>Blog</h1>
-    </div>
+{%- comment -%}
+  Every post in _posts/, newest first, grouped by year. A new post shows
+  up at the top by itself, going by the date in its file name.
+{%- endcomment -%}
+<div class="wrap page blog-page">
+  <header class="blog-head">
+    <p class="kicker kicker-type">notes from the desk</p>
+    <h1>Blog</h1>
+    <p class="intro">Writing on GIS, remote sensing and disaster risk.</p>
   </header>
-  <ul class="post-list post-list-full">
-    {% for post in site.posts %}
-      <li>
-        <time class="num" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-        <div>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          {% if post.excerpt %}<p class="excerpt">{{ post.excerpt | strip_html | truncate: 160 }}</p>{% endif %}
-        </div>
-      </li>
-    {% endfor %}
-  </ul>
+
+  {% if site.posts.size == 0 %}<p class="blog-empty">No posts yet.</p>{% endif %}
+  {% assign last_year = "" %}
+  {% for post in site.posts %}
+    {% assign year = post.date | date: "%Y" %}
+    {% if year != last_year %}
+      {% unless forloop.first %}</ol>{% endunless %}
+      <h2 class="blog-year num">{{ year }}</h2>
+      <ol class="entries" reversed>
+      {% assign last_year = year %}
+    {% endif %}
+    {% assign words = post.content | number_of_words %}
+    {% assign minutes = words | divided_by: 220 | at_least: 1 %}
+    <li class="entry">
+      <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+      <div class="entry-body">
+        <h3 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        {% if post.excerpt %}<p class="entry-excerpt">{{ post.excerpt | strip_html | strip | truncate: 200 }}</p>{% endif %}
+        <p class="entry-meta">{{ minutes }} min read</p>
+      </div>
+    </li>
+    {% if forloop.last %}</ol>{% endif %}
+  {% endfor %}
 </div>

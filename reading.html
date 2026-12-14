@@ -1,0 +1,62 @@
+---
+layout: default
+title: Reading
+description: The books I'm reading now and the ones I've finished.
+permalink: /reading/
+theme: reading
+---
+{%- comment -%}
+  Reads _data/reading.yml. A book whose status is "Reading" goes under
+  Reading now; everything else goes under Finished, in the order of the file (newest at the top). Covers: see _includes/book-cover.html and scripts/books.rb.
+{%- endcomment -%}
+{%- assign books = site.data.reading -%}
+{%- assign now_count = 0 -%}
+{%- for b in books -%}{%- assign st = b.status | default: "" | downcase -%}{%- if st == "reading" -%}{%- assign now_count = now_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign done_count = books.size | minus: now_count -%}
+<div class="wrap page reading-page">
+  <header class="reading-head">
+    <p class="kicker kicker-plain">On the nightstand and on the shelf</p>
+    <h1>Reading</h1>
+    <p class="intro">The books I'm reading now and the ones I've finished.</p>
+  </header>
+
+  {% if books == nil or books.size == 0 %}
+  <p class="reading-empty">The shelf is empty for now. Books will appear here soon.</p>
+  {% endif %}
+
+  {% if now_count > 0 %}
+  <section class="reading-now" aria-labelledby="now-title">
+    <h2 id="now-title">Reading now</h2>
+    <ul class="now-list">
+      {% for book in books %}{% assign st = book.status | default: "" | downcase %}{% if st == "reading" %}
+      <li class="now-book">
+        {% include book-cover.html book=book %}
+        <div class="now-text">
+          <p class="book-title">{% if book.link and book.link != "" %}<a href="{{ book.link | escape }}">{{ book.title | escape }}</a>{% else %}{{ book.title | escape }}{% endif %}</p>
+          <p class="book-author">{{ book.author | escape }}</p>
+          {% if book.note and book.note != "" %}<p class="book-note">{{ book.note | escape }}</p>{% endif %}
+        </div>
+      </li>
+      {% endif %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if done_count > 0 %}
+  <section class="reading-done" aria-labelledby="done-title">
+    <h2 id="done-title">Finished</h2>
+    {%- assign finished = books -%}
+    <ul class="shelf shelf-wood">
+      {% for book in finished %}{% assign st = book.status | default: "" | downcase %}{% unless st == "reading" %}
+      <li class="book">
+        {% include book-cover.html book=book %}
+        <p class="book-title">{% if book.link and book.link != "" %}<a href="{{ book.link | escape }}">{{ book.title | escape }}</a>{% else %}{{ book.title | escape }}{% endif %}</p>
+        <p class="book-author">{{ book.author | escape }}</p>
+        {% if book.finished %}<p class="book-when num">Finished {{ book.finished | date: "%b %Y" }}</p>{% endif %}
+        {% if book.note and book.note != "" %}<p class="book-note">{{ book.note | escape }}</p>{% endif %}
+      </li>
+      {% endunless %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
