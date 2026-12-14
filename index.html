@@ -72,24 +72,10 @@ layout: default
 
 <section class="wrap band" aria-labelledby="photos-title">
   <h2 id="photos-title">Photos</h2>
-  <!-- These photos come from _data/pixelfed.json, which a GitHub Action
-       refreshes from Pixelfed every few hours. See README.md. -->
-  {% assign photos = site.data.pixelfed %}
-  {% if photos and photos.size > 0 %}
-  <ul class="reel">
-    {% for photo in photos limit:6 %}
-    <li class="plate">
-      <a class="plate-img" href="{{ photo.url | escape }}"><img src="{{ photo.image | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async" width="600" height="600"></a>
-      <p class="plate-cap num"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span> <time datetime="{{ photo.date | escape }}">{{ photo.date | date: "%b %-d, %Y" }}</time></p>
-      {% if photo.caption and photo.caption != "" %}<p class="plate-title">{{ photo.caption | escape | truncate: 280 }}</p>{% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <ul class="reel reel-empty" aria-hidden="true"><li class="plate"></li><li class="plate"></li><li class="plate"></li></ul>
-  <p class="reel-note">New photos show up here when I post them on Pixelfed.</p>
-  {% endif %}
-  <p><a class="more" href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Follow on Pixelfed</a></p>
+  <!-- The newest photos from the Photos gallery (_data/pixelfed.json, which
+       a GitHub Action refreshes from Pixelfed every hour). See README.md. -->
+  {% include photo-grid.html limit=6 %}
+  <p class="more-row"><a class="more" href="{{ '/photos/' | relative_url }}">Open the gallery</a> <a class="more more-quiet" href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Follow on Pixelfed</a></p>
 </section>
 
 {% assign books = site.data.reading %}

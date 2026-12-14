@@ -1,0 +1,58 @@
+---
+layout: default
+title: Photos
+description: Photographs by Jevan Howard, from the telescope, the land and its wildlife.
+permalink: /photos/
+theme: photos
+---
+<div class="wrap page">
+  <header class="banner banner-photos">
+    <div class="banner-text">
+      <p class="kicker kicker-plain" aria-hidden="true">Field plates</p>
+      <h1>Photos</h1>
+    </div>
+  </header>
+  <p class="intro">Photographs I post on <a href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Pixelfed</a>, sorted into three albums.</p>
+
+  {%- comment -%} count each album: from _data/photo_albums.yml if listed there, otherwise the caption's hashtags {%- endcomment -%}
+  {%- assign n_astronomy = 0 -%}{%- assign n_nature = 0 -%}{%- assign n_fauna = 0 -%}
+  {%- for photo in site.data.pixelfed -%}
+    {%- assign pid = photo.id | append: "" -%}
+    {%- assign album = site.data.photo_albums[pid] | default: photo.album | default: "" -%}
+    {%- if album == "astronomy" -%}{%- assign n_astronomy = n_astronomy | plus: 1 -%}{%- endif -%}
+    {%- if album == "nature" -%}{%- assign n_nature = n_nature | plus: 1 -%}{%- endif -%}
+    {%- if album == "fauna" -%}{%- assign n_fauna = n_fauna | plus: 1 -%}{%- endif -%}
+  {%- endfor %}
+
+  <ul class="albums">
+    <li class="album album-astro">
+      <a href="{{ '/photos/astronomy/' | relative_url }}">
+        <span class="album-art" aria-hidden="true">{% include stars.svg %}</span>
+        <span class="album-name">Astronomy</span>
+        <span class="album-about">Through the telescope</span>
+        <span class="album-count num">{{ n_astronomy }} {% if n_astronomy == 1 %}photo{% else %}photos{% endif %}</span>
+      </a>
+    </li>
+    <li class="album album-nature">
+      <a href="{{ '/photos/nature/' | relative_url }}">
+        <span class="album-art" aria-hidden="true">{% include fern.svg %}</span>
+        <span class="album-name">Nature</span>
+        <span class="album-about">Land, sea and sky</span>
+        <span class="album-count num">{{ n_nature }} {% if n_nature == 1 %}photo{% else %}photos{% endif %}</span>
+      </a>
+    </li>
+    <li class="album album-fauna">
+      <a href="{{ '/photos/fauna/' | relative_url }}">
+        <span class="album-art" aria-hidden="true">{% include tracks.svg %}</span>
+        <span class="album-name">Fauna</span>
+        <span class="album-about">Wildlife</span>
+        <span class="album-count num">{{ n_fauna }} {% if n_fauna == 1 %}photo{% else %}photos{% endif %}</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class="band band-plain" aria-labelledby="all-title">
+    <h2 id="all-title">All photos</h2>
+    {% include photo-grid.html tags=true %}
+  </section>
+</div>

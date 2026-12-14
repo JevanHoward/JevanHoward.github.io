@@ -1,12 +1,16 @@
-# Keeps the home page's Photo reel up to date with your newest public
-# Pixelfed posts. It checks every three hours; you can also run it now from
-# the Actions tab (Refresh Pixelfed photos > Run workflow).
+# Keeps the Photos gallery and the home page's Photos up to date with your
+# public Pixelfed posts. It asks to run every hour. GitHub sometimes runs
+# timed jobs late or skips them when it is busy, so if a new photo hasn't
+# shown up, run it now from the Actions tab (Refresh Pixelfed photos >
+# Run workflow).
 # To change account, edit PIXELFED_USER and the pixelfed: block in _config.yml.
 name: Refresh Pixelfed photos
 
 on:
   schedule:
-    - cron: "23 */3 * * *"
+    # every hour at 41 minutes past; the top of the hour is GitHub's busiest
+    # time and the most likely to be skipped
+    - cron: "41 * * * *"
   workflow_dispatch:
 
 permissions:

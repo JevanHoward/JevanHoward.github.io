@@ -9,8 +9,9 @@ email: ""                       # add a public email if you want one shown
 url: "https://jevanhoward.com"  # your custom domain, OR https://YOURUSERNAME.github.io
 baseurl: ""                     # leave "" for a user site (USERNAME.github.io)
 
-# Pixelfed account for the home page's Photo reel.
-# The photos refresh on their own (see .github/workflows/pixelfed.yml).
+# Pixelfed account for the Photos gallery and the home page's Photos.
+# The photos refresh on their own every hour (see .github/workflows/pixelfed.yml).
+# Albums come from hashtags in your captions; see _data/photo_albums.yml.
 pixelfed:
   instance: pixelfed.social
   username: JustcallmeJev
@@ -25,6 +26,10 @@ nav:
     url: /
   - name: Projects
     url: /projects/
+  - name: Builds
+    url: /builds/
+  - name: Photos
+    url: /photos/
   - name: Blog
     url: /blog/
   - name: About
@@ -35,12 +40,23 @@ social:
   linkedin: "https://www.linkedin.com/in/jevan-howard-57823a178/"
   github: ""
 
-# Posts use the Blog page's look
+# Build posts: one Markdown file per build in _builds/
+collections:
+  builds:
+    output: true
+    permalink: /builds/:title/
+
+# Posts use the Blog page's look; build posts use the Builds look
 defaults:
   - scope:
       type: posts
     values:
       theme: blog
+  - scope:
+      type: builds
+    values:
+      layout: build
+      theme: builds
 
 exclude:
   - README.md

@@ -1,0 +1,39 @@
+{%- comment -%}
+  A grid of Pixelfed photos from _data/pixelfed.json, newest first.
+    album: astronomy | nature | fauna (leave out for every photo)
+    limit: how many to show (leave out for all)
+    style: plate | eyepiece | sheet | trap (how each photo is framed)
+  A photo's album comes from _data/photo_albums.yml if it is listed there,
+  otherwise from the hashtags in its caption.
+{%- endcomment -%}
+{%- assign style = include.style | default: "plate" -%}
+{%- assign shown = 0 -%}
+{%- capture items -%}
+{%- for photo in site.data.pixelfed -%}
+  {%- assign pid = photo.id | append: "" -%}
+  {%- assign album = site.data.photo_albums[pid] | default: photo.album | default: "" -%}
+  {%- if include.album and include.album != album -%}{%- continue -%}{%- endif -%}
+  {%- assign shown = shown | plus: 1 -%}
+  {%- assign n = shown | prepend: "0" | slice: -2, 2 -%}
+  <li class="plate plate-{{ style }}">
+    <a class="plate-img" href="{{ photo.url | escape }}"><img src="{{ photo.image | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async" width="600" height="600">{% if style == "trap" %}<span class="trap-stamp num" aria-hidden="true">CAM-{{ n }} <time>{{ photo.date | date: "%Y-%m-%d" }}</time></span>{% endif %}</a>
+    {%- if style == "sheet" %}
+    <div class="label">
+      <p class="label-head">Herbarium of J. Howard <span class="num">No. {{ n }}</span></p>
+      {% if photo.caption and photo.caption != "" %}<p class="plate-title">{{ photo.caption | escape | truncate: 200 }}</p>{% endif %}
+      <p class="label-date num">Collected <time datetime="{{ photo.date | escape }}">{{ photo.date | date: "%-d %b %Y" }}</time></p>
+    </div>
+    {%- else %}
+    <p class="plate-cap num"><span>{% if style == "eyepiece" %}OBS {% elsif style == "trap" %}No. {% endif %}{{ n }}</span> <time datetime="{{ photo.date | escape }}">{{ photo.date | date: "%b %-d, %Y" }}</time>{% if include.tags and album != "" %} <a class="album-chip" href="{{ '/photos/' | append: album | append: '/' | relative_url }}">{{ album | capitalize }}</a>{% endif %}</p>
+    {% if photo.caption and photo.caption != "" %}<p class="plate-title">{{ photo.caption | escape | truncate: 280 }}</p>{% endif %}
+    {%- endif %}
+  </li>
+  {%- if include.limit and shown >= include.limit -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+<ul class="reel reel-{{ style }}">{{ items }}</ul>
+{%- else -%}
+<ul class="reel reel-empty reel-{{ style }}" aria-hidden="true"><li class="plate"></li><li class="plate"></li><li class="plate"></li></ul>
+<p class="reel-note">{{ include.empty | default: "New photos show up here when I post them on Pixelfed." }}</p>
+{%- endif -%}

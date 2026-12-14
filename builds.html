@@ -1,0 +1,45 @@
+---
+layout: default
+title: Builds
+description: Hardware builds, repairs and mods by Jevan Howard.
+permalink: /builds/
+theme: builds
+---
+<div class="wrap page">
+  <header class="banner banner-builds">
+    <div class="cyber-floor" aria-hidden="true"></div>
+    {% include skyline.svg %}
+    <div class="banner-text">
+      <p class="kicker" aria-hidden="true">// hardware log<span class="cursor"></span></p>
+      <h1 class="glitch" data-text="Builds">Builds</h1>
+    </div>
+  </header>
+  <p class="intro">PC builds, repairs and mods: what went in, what broke, and what I'd do differently.</p>
+
+  <!-- Each build is a Markdown file in the _builds folder.
+       Copy _builds/2026-01-01-build-template.md to start a new one. -->
+  {% assign builds = site.builds | where_exp: "b", "b.published != false" | sort: "date" | reverse %}
+  {% if builds.size > 0 %}
+  <ul class="build-list">
+    {% for build in builds %}
+    <li class="build-card">
+      {% if build.cover and build.cover != "" %}<a class="build-cover" href="{{ build.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ build.cover | relative_url | escape }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
+      <div class="build-body">
+        <p class="build-meta num">
+          <time datetime="{{ build.date | date_to_xmlschema }}">{{ build.date | date: "%Y.%m.%d" }}</time>
+          {% if build.kind %}<span class="chip">{{ build.kind | escape }}</span>{% endif %}
+          {% if build.status %}<span class="chip chip-status">{{ build.status | escape }}</span>{% endif %}
+        </p>
+        <h2><a href="{{ build.url | relative_url }}">{{ build.title | escape }}</a></h2>
+        {% if build.summary %}<p class="excerpt">{{ build.summary | escape }}</p>{% else %}<p class="excerpt">{{ build.excerpt | strip_html | truncate: 180 }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="build-empty">
+    <p class="num">&gt; scanning bench... 0 builds found<span class="cursor" aria-hidden="true"></span></p>
+    <p>The first build log goes up here soon.</p>
+  </div>
+  {% endif %}
+</div>
