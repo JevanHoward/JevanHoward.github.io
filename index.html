@@ -78,24 +78,37 @@ layout: default
   <p class="more-row"><a class="more" href="{{ '/photos/' | relative_url }}">Open the gallery</a> <a class="more more-quiet" href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Follow on Pixelfed</a></p>
 </section>
 
-{% assign books = site.data.reading %}
+{%- comment -%}
+  What I'm reading: the books marked Reading in _data/reading.yml, or, when
+  none are, the most recently finished. The full list is on the Reading tab.
+  Hidden while the list is empty.
+{%- endcomment -%}
+{%- assign books = site.data.reading -%}
+{%- assign now_count = 0 -%}
+{%- for b in books -%}{%- assign st = b.status | default: "" | downcase -%}{%- if st == "reading" -%}{%- assign now_count = now_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {% if books and books.size > 0 %}
 <section class="wrap band" aria-labelledby="reading-title">
-  <h2 id="reading-title">What I'm reading</h2>
-  <!-- Add books in _data/reading.yml. Covers come from Open Library by ISBN. -->
+  <h2 id="reading-title">{% if now_count > 0 %}What I'm reading{% else %}Recently read{% endif %}</h2>
   <ul class="shelf">
-    {% for book in books %}
-    {% assign isbn = book.isbn | remove: "-" | remove: " " %}
+    {%- if now_count > 0 -%}
+      {%- for book in books -%}{%- assign st = book.status | default: "" | downcase -%}{%- if st == "reading" %}
     <li class="book">
-      <div class="cover">
-        <span class="cover-fallback" aria-hidden="true"><span>{{ book.title | escape }}</span><span>{{ book.author | escape }}</span></span>
-        {% if book.cover and book.cover != "" %}<img src="{{ book.cover | escape }}" alt="" loading="lazy" decoding="async">{% elsif isbn != "" %}<img src="https://covers.openlibrary.org/b/isbn/{{ isbn | escape }}-M.jpg?default=false" alt="" loading="lazy" decoding="async">{% endif %}
-      </div>
-      <p class="book-title">{% if book.link and book.link != "" %}<a href="{{ book.link | escape }}">{{ book.title | escape }}</a>{% else %}{{ book.title | escape }}{% endif %}</p>
+      {% include book-cover.html book=book %}
+      <p class="book-title">{{ book.title | escape }}</p>
       <p class="book-author">{{ book.author | escape }}</p>
-      {% if book.status and book.status != "" %}<p class="book-status num">{{ book.status | escape }}</p>{% endif %}
     </li>
-    {% endfor %}
+      {%- endif -%}{%- endfor -%}
+    {%- else -%}
+      {%- assign finished = books -%}
+      {%- for book in finished limit:4 %}
+    <li class="book">
+      {% include book-cover.html book=book %}
+      <p class="book-title">{{ book.title | escape }}</p>
+      <p class="book-author">{{ book.author | escape }}</p>
+    </li>
+      {%- endfor -%}
+    {%- endif %}
   </ul>
+  <p><a class="more" href="{{ '/reading/' | relative_url }}">See the whole shelf</a></p>
 </section>
 {% endif %}

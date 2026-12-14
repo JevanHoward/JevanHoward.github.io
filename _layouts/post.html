@@ -1,11 +1,19 @@
 ---
 layout: default
 ---
+{% assign words = content | number_of_words %}
+{% assign minutes = words | divided_by: 220 | at_least: 1 %}
 <article class="wrap page post">
-  <p class="post-date num"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
-  <h1>{{ page.title }}</h1>
+  <header class="post-head">
+    <p class="post-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time> · {{ minutes }} min read</p>
+    <h1>{{ page.title }}</h1>
+  </header>
   <div class="prose">
     {{ content }}
   </div>
-  <p class="back"><a href="{{ '/blog/' | relative_url }}">Back to the blog</a></p>
+  <nav class="post-nav" aria-label="More posts">
+    {% if page.previous %}<a class="post-older" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}
+    {% if page.next %}<a class="post-newer" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
+  </nav>
+  <p class="back"><a href="{{ '/blog/' | relative_url }}">All posts</a></p>
 </article>

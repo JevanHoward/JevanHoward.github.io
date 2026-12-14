@@ -32,6 +32,8 @@ nav:
     url: /photos/
   - name: Blog
     url: /blog/
+  - name: Reading
+    url: /reading/
   - name: About
     url: /about/
 
