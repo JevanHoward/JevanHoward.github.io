@@ -8,7 +8,7 @@
 published: false
 title: "Name of the build"
 date: 2026-01-01
-kind: PC build            # for example: PC build, Repair, Mod, Upgrade
+kind: Build               # for example: Build, Mod, Repair, Upgrade
 status: Running           # for example: Running, In progress, Fixed, Retired
 summary: "One line for the Builds page."
 cover: ""                 # optional photo: put it in assets/img/builds/ and write /assets/img/builds/photo.jpg
