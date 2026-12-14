@@ -449,16 +449,7 @@ main { counter-reset: band; }
   background: radial-gradient(ellipse at 88% 110%, rgba(243, 214, 140, .22), transparent 55%);
 }
 .banner-blog h1 { color: #f2ede1; font-style: italic; }
-.theme-blog main {
-  background-image: repeating-linear-gradient(to bottom, transparent 0 33px, color-mix(in srgb, var(--contour) 14%, transparent) 33px 34px);
-  background-position: 0 340px; background-repeat: repeat-x; background-size: 100% 100%;
-}
-.theme-blog .prose { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.16rem; line-height: 1.85; }
-.theme-blog .prose > p:first-of-type::first-letter {
-  float: left; font-family: var(--display); font-size: 3.6em; line-height: 0.82;
-  margin: 0.06em 0.1em 0 0; color: var(--sea);
-}
-.theme-blog .post h1 { font-style: italic; }
+/* the rest of the Blog theme (the writer's desk) is further down */
 
 /* About: the two trees, a sword, and a line from Proverbs */
 .banner-about {
@@ -478,7 +469,6 @@ main { counter-reset: band; }
 .sword .sword-shape { fill: var(--ink); }
 .sword .sword-detail { fill: var(--paper-2); stroke: var(--paper-2); stroke-width: 1; }
 .sword .sword-detail path { fill: none; }
-.sword .sword-runes { stroke-width: 0.7; stroke-linecap: round; }
 
 /* single post */
 .post-date { color: var(--muted); margin: 0 0 8px; font-size: 0.95rem; }
@@ -883,4 +873,120 @@ body.theme-fauna {
   .album a { min-height: 170px; }
   .album-nav { margin-top: -20px; gap: 4px 16px; font-size: .76rem; }
   .theme-builds .brand { font-size: .95rem; }
+}
+
+/* ---------- Blog: a writer's desk at night ----------
+   The page is a walnut desk under a lamp, with a fountain pen and a
+   coffee ring; the writing sits on a ruled manuscript sheet. */
+body.theme-blog {
+  --paper: #22180f; --paper-2: #2d2016; --ink: #efe4cf; --muted: #c4b08f;
+  --rule: #4d3828; --contour: #a08867; --seal: #c0573e;
+  --sea: #e2b874; --accent: #e2b874; --accent-dark: #f3d49b;
+  --type: "Courier Prime", "Courier New", Courier, monospace;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 70% 55% at 12% -5%, rgba(255, 214, 140, .26), transparent 70%),   /* the lamp */
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(8, 5, 2, .6) 100%),               /* darker corners */
+    repeating-linear-gradient(92deg, rgba(255, 220, 170, .028) 0 2px, transparent 2px 9px,
+                              rgba(0, 0, 0, .05) 9px 11px, transparent 11px 23px),              /* wood grain */
+    linear-gradient(180deg, #2b1e13, #1d140c);
+  background-attachment: fixed;
+}
+.theme-blog::before {  /* a coffee ring, top right */
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  width: 180px; height: 180px; right: 4vw; top: 120px; border-radius: 50%;
+  background: radial-gradient(circle, transparent 60%, rgba(120, 72, 32, .28) 63%, rgba(120, 72, 32, .12) 66%, transparent 69%);
+  transform: rotate(-12deg) scaleX(1.04);
+}
+.theme-blog::after {  /* the pen, bottom right */
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  width: 260px; height: 300px; right: -10px; bottom: -20px;
+  background: url("../img/desk-pen.svg") center / contain no-repeat;
+}
+.theme-blog .site-header, .theme-blog .site-footer { position: relative; z-index: 1; }
+.theme-blog .site-header { border-bottom: 1px solid var(--rule); }
+.theme-blog .site-footer { border-top: 1px solid var(--rule); }
+.theme-blog .brand-mark { stroke: var(--accent); }
+.theme-blog .brand-mark .bm-star { fill: var(--accent); }
+.theme-blog .site-nav a { font-family: var(--type); font-size: .95rem; }
+.theme-blog .site-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+
+/* the manuscript sheet */
+.theme-blog main > .page {
+  --paper: #f6efdd; --paper-2: #ebe1c8; --ink: #2b2620; --muted: #6a5d4b;
+  --rule: #d9ceb6; --sea: #24456b; --accent: #24456b; --accent-dark: #142d4a;
+  position: relative; max-width: 880px; margin: 44px auto 72px;
+  padding: 48px 56px 64px 92px; color: var(--ink);
+  background:
+    linear-gradient(to right, transparent 67px, rgba(192, 87, 62, .5) 67px 68px, transparent 68px),   /* margin line */
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(36, 69, 107, .13) 31px 32px),
+    radial-gradient(ellipse at 30% 0%, #fbf6ea, #f2e9d3 70%, #ebe0c4);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 18px 40px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .4);
+}
+.theme-blog main > .page::before {  /* a second sheet peeking out underneath */
+  content: ""; position: absolute; inset: 8px -6px -6px 8px; z-index: -1;
+  background: #e9dfc6; transform: rotate(1.2deg); box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+}
+.theme-blog main > .page h1, .theme-blog main > .page h2 { color: var(--ink); }
+
+/* the title card on the Blog page */
+.theme-blog .banner-blog { margin: 0 0 36px; background: #1f2a38; border-color: #1f2a38; min-height: 210px; }
+.theme-blog .banner-blog::after { background: radial-gradient(ellipse at 88% 110%, rgba(243, 214, 140, .2), transparent 55%); }
+.theme-blog .banner-blog h1 { font-family: var(--type); font-style: normal; font-weight: 700; letter-spacing: -0.02em; color: #f2ede1; }
+.kicker-type { font-family: var(--type); color: #e2b874; font-size: 1rem; }
+.caret {
+  display: inline-block; width: .5em; height: .1em; margin-left: .08em; vertical-align: baseline;
+  background: #e2b874;
+}
+.toc-head {
+  font-family: var(--type); font-size: .95rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 8px;
+}
+
+/* the list of posts reads as a contents page */
+.theme-blog .toc { max-width: none; }
+.theme-blog .toc li {
+  grid-template-columns: 1fr auto; padding: 14px 0 12px; border-bottom: 0;
+  border-bottom: 1px dotted color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.theme-blog .toc li > div { order: 1; }
+.theme-blog .toc time { order: 2; font-family: var(--type); color: var(--muted); font-size: .95rem; white-space: nowrap; }
+.theme-blog .toc a { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; font-size: 1.4rem; color: var(--ink); }
+.theme-blog .toc a:hover { color: var(--accent); }
+.theme-blog .toc .excerpt { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.02rem; }
+
+/* a single post: typed date, a serif page and a drop cap in blue ink */
+.theme-blog .post-date { font-family: var(--type); color: var(--muted); letter-spacing: .02em; }
+.theme-blog .post-date::before { content: "— "; }
+.theme-blog .post h1 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; font-weight: 400; }
+.theme-blog .prose { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.16rem; line-height: 32px; }
+.theme-blog .prose p { margin: 0 0 32px; }
+.theme-blog .prose > p:first-of-type::first-letter {
+  float: left; font-family: var(--display); font-size: 3.7em; line-height: 0.82;
+  margin: 0.06em 0.1em 0 0; color: var(--accent);
+}
+.theme-blog .prose code { font-family: var(--type); background: rgba(36, 69, 107, .08); padding: 0 .25em; }
+.theme-blog .prose blockquote { margin: 0 0 32px; padding-left: 18px; border-left: 2px solid var(--seal); font-style: italic; color: var(--muted); }
+.theme-blog .post .back a { font-family: var(--type); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .caret { animation: caret-blink 1.1s steps(1) infinite; }
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+@media (max-width: 1100px) {
+  .theme-blog::after { width: 170px; height: 200px; opacity: .8; }
+  .theme-blog::before { width: 120px; height: 120px; }
+}
+@media (max-width: 720px) {
+  .theme-blog main > .page { margin: 18px 10px 40px; padding: 26px 16px 36px 38px;
+    background:
+      linear-gradient(to right, transparent 25px, rgba(192, 87, 62, .5) 25px 26px, transparent 26px),
+      repeating-linear-gradient(to bottom, transparent 0 31px, rgba(36, 69, 107, .13) 31px 32px),
+      radial-gradient(ellipse at 30% 0%, #fbf6ea, #f2e9d3 70%, #ebe0c4); }
+  .theme-blog main > .page::before { display: none; }
+  .theme-blog .banner-blog { min-height: 170px; }
+  .theme-blog .toc li { grid-template-columns: 1fr; }
+  .theme-blog .toc time { order: 0; }
+  .theme-blog::after, .theme-blog::before { display: none; }
 }

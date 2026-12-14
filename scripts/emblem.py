@@ -1,10 +1,8 @@
 """Draw the About page's emblem: the two trees with a sword standing
 between them, the sword's centre on the point where the two trunks cross.
 
-The sword is an original drawing in the manner of a long hand-and-a-half
-blade from legend: an elongated pommel, a long wrapped grip, a crossguard
-whose arms sweep down toward the blade, and a narrow blade with a fuller
-and a line of engraved marks. The marks are a made-up pattern, not letters.
+The sword is drawn to the shape of a plain medieval longsword from a
+reference photo Jevan picked (see sword() below).
 
 Reads _includes/trees.svg (made by scripts/trees.py) and writes
 _includes/about-emblem.svg. Run: python3 scripts/emblem.py
@@ -35,64 +33,45 @@ def path(*cmds):
 
 
 def sword():
+    """A plain medieval longsword, point down, drawn to the shape of the
+    reference photo Jevan chose: a flared pommel, a wrapped grip with a ring
+    in the middle, a straight crossguard with flared ends turned slightly
+    toward the blade, and a straight blade with a short fuller."""
     shapes = []
-    # pommel: a long faceted drop, widest a third of the way down
-    shapes.append(path(("M", (0, -170)), ("C", (7, -166), (11, -156), (10.5, -150)),
-                       ("C", (10, -143), (6, -139), (4.5, -136)), ("L", (-4.5, -136)),
-                       ("C", (-6, -139), (-10, -143), (-10.5, -150)),
-                       ("C", (-11, -156), (-7, -166), (0, -170))))
-    # collar between pommel and grip
-    shapes.append(path(("M", (-7, -136)), ("L", (7, -136)), ("L", (6, -131)), ("L", (-6, -131))))
-    # grip: long, a little waisted, room for two hands
-    shapes.append(path(("M", (-5, -131)), ("L", (5, -131)), ("C", (4, -110), (4, -92), (5.5, -74)),
-                       ("L", (-5.5, -74)), ("C", (-4, -92), (-4, -110), (-5, -131))))
-    # crossguard: a centre block and two arms that sweep down toward the blade
-    shapes.append(path(("M", (-9, -76)), ("L", (9, -76)),
-                       ("C", (24, -75), (44, -72), (58, -60)),   # upper edge of right arm
-                       ("L", (63, -52)),                          # tip, turned down
-                       ("C", (54, -60), (36, -66), (12, -64)),   # lower edge back in
-                       ("L", (8, -58)), ("L", (-8, -58)),
-                       ("L", (-12, -64)),
-                       ("C", (-36, -66), (-54, -60), (-63, -52)),
-                       ("L", (-58, -60)),
-                       ("C", (-44, -72), (-24, -75), (-9, -76))))
-    # blade: narrow and straight, tapering to a point
-    shapes.append(path(("M", (-7, -58)), ("L", (7, -58)), ("L", (6.4, 118)),
-                       ("C", (6, 138), (3, 156), (0, 170)),
-                       ("C", (-3, 156), (-6, 138), (-6.4, 118))))
+    # pommel: flares out toward the end, with a rounded cap
+    shapes.append(path(("M", (-4.2, -152)), ("C", (-5.5, -158), (-8.5, -163), (-9.5, -166)),
+                       ("C", (-9.5, -169), (-5, -170), (0, -170)),
+                       ("C", (5, -170), (9.5, -169), (9.5, -166)),
+                       ("C", (8.5, -163), (5.5, -158), (4.2, -152))))
+    # small ring between pommel and grip
+    shapes.append(path(("M", (-5.6, -152.5)), ("L", (5.6, -152.5)), ("L", (5.6, -149)), ("L", (-5.6, -149))))
+    # grip: two wrapped sections either side of a ring
+    shapes.append(path(("M", (-4.8, -149)), ("L", (4.8, -149)), ("C", (5.8, -140), (5.8, -134), (5.2, -129)),
+                       ("L", (-5.2, -129)), ("C", (-5.8, -134), (-5.8, -140), (-4.8, -149))))
+    shapes.append(path(("M", (-6.4, -129.5)), ("L", (6.4, -129.5)), ("L", (6.4, -125.5)), ("L", (-6.4, -125.5))))
+    shapes.append(path(("M", (-5.2, -126)), ("L", (5.2, -126)), ("C", (5.8, -119), (5.9, -112), (5.6, -105)),
+                       ("L", (-5.6, -105)), ("C", (-5.9, -112), (-5.8, -119), (-5.2, -126))))
+    # crossguard: a straight bar with a small centre block and flared ends
+    shapes.append(path(("M", (-7.5, -106)), ("L", (7.5, -106)), ("L", (8.5, -102.5)),
+                       ("L", (33, -102)),                       # top of right arm
+                       ("L", (38, -105.5)), ("L", (40.5, -100)),  # flared end, tipped toward the blade
+                       ("L", (37, -91.5)), ("L", (34.5, -97.5)),
+                       ("L", (8.5, -97.5)), ("L", (7.5, -94)), ("L", (-7.5, -94)), ("L", (-8.5, -97.5)),
+                       ("L", (-34.5, -97.5)), ("L", (-37, -91.5)), ("L", (-40.5, -100)), ("L", (-38, -105.5)),
+                       ("L", (-33, -102)), ("L", (-8.5, -102.5))))
+    # blade: straight, tapering evenly, with a sharp point
+    shapes.append(path(("M", (-6.6, -94)), ("L", (6.6, -94)), ("L", (3.2, 148)),
+                       ("L", (0, 170)), ("L", (-3.2, 148))))
     detail = []
-    # grip wrap
-    for y in range(-126, -78, 6):
-        detail.append(f"M{P(-4.6, y)}L{P(4.6, y + 3)}")
-    # facet on the pommel and its stone
-    detail.append(f"M{P(0, -167)}L{P(0, -139)}")
-    # fuller down the blade
-    detail.append(f"M{P(0, -50)}L{P(0, 126)}")
-    # engraved marks either side of the fuller, near the guard: a made-up
-    # pattern of ticks and dots
-    marks = []
-    y = -48.0
-    i = 0
-    while y < 52:
-        side = -1 if i % 2 == 0 else 1
-        kind = i % 3
-        if kind == 0:
-            marks.append(f"M{P(side * 2.4, y)}L{P(side * 4.2, y + 3.4)}")
-        elif kind == 1:
-            marks.append(f"M{P(side * 2.2, y)}L{P(side * 4.4, y)}M{P(side * 3.3, y)}L{P(side * 3.3, y + 3)}")
-        else:
-            marks.append(f"M{P(side * 2.4, y + 1)}L{P(side * 4.2, y + 1)}")
-        y += 4.6 if side == 1 else 0.0
-        i += 1
-    dots = "".join(f'<circle cx="{P(0, yy).split()[0]}" cy="{P(0, yy).split()[1]}" r="1.1"/>'
-                   for yy in (-54, 56))
-    gem = f'<circle cx="{P(0, -151).split()[0]}" cy="{P(0, -151).split()[1]}" r="3.6"/>'
+    # wrap ridges on both grip sections
+    for y in [-145, -141, -137, -133] + [-121, -117, -113, -109]:
+        detail.append(f"M{P(-5, y)}L{P(5, y + 1.6)}")
+    # fuller: runs a little under half way down the blade
+    detail.append(f"M{P(0, -91)}L{P(0, 20)}")
     return ('<g class="sword">'
             '<path class="sword-shape" d="' + "".join(shapes) + '"/>'
             '<g class="sword-detail">'
             '<path d="' + "".join(detail) + '"/>'
-            '<path class="sword-runes" d="' + "".join(marks) + '"/>'
-            + dots + gem +
             "</g></g>")
 
 

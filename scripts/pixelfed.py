@@ -32,21 +32,13 @@ ATOM = "{http://www.w3.org/2005/Atom}"
 MEDIA = "{http://search.yahoo.com/mrss/}"
 
 
-# Hashtags that put a photo in each album. The first album that matches wins,
-# in this order, so a bird photo tagged #nature and #birds goes to Fauna.
+# The hashtag that puts a photo in each album. Matching ignores case, so
+# #AdAstra, #adastra and #ADASTRA all count. If a caption has more than one,
+# the first album in ALBUM_ORDER wins. Add more tags to a set to widen an album.
 ALBUM_TAGS = {
-    "astronomy": {"astronomy", "astrophotography", "astro", "astrophoto", "telescope",
-                  "moon", "lunar", "planets", "planet", "stars", "nightsky", "deepsky",
-                  "deepspace", "milkyway", "nebula", "galaxy", "space", "jupiter",
-                  "saturn", "mars", "sun", "solar", "eclipse", "comet"},
-    "fauna": {"fauna", "wildlife", "animal", "animals", "bird", "birds", "birding",
-              "birdphotography", "insect", "insects", "butterfly", "butterflies",
-              "lizard", "reptile", "reptiles", "frog", "fish", "marinelife", "mammal",
-              "mammals", "bug", "bugs", "macro"},
-    "nature": {"nature", "landscape", "environment", "flowers", "flower", "flora",
-               "plants", "plant", "trees", "tree", "forest", "mountains", "mountain",
-               "beach", "ocean", "sea", "river", "waterfall", "sky", "clouds",
-               "sunset", "sunrise", "outdoors", "naturephotography", "hiking", "caribbean"},
+    "astronomy": {"adastra"},
+    "fauna": {"fauna"},
+    "nature": {"nature"},
 }
 ALBUM_ORDER = ["astronomy", "fauna", "nature"]
 KEEP = 500  # most photos to keep in the file
@@ -130,7 +122,6 @@ def merge(fresh, saved):
     for p in older:  # older files may lack the newer fields
         p.setdefault("id", p.get("url", "").rstrip("/").rsplit("/", 1)[-1])
         p.setdefault("tags", [])
-        p.setdefault("album", album_for(p["tags"]))
     out = fresh + older
     out.sort(key=lambda p: p.get("date", ""), reverse=True)
     return out[:KEEP]
@@ -164,6 +155,8 @@ def main():
     except (FileNotFoundError, ValueError):
         old, saved = "", []
     posts = merge(posts, saved)
+    for p in posts:  # sort every photo again, so a change to ALBUM_TAGS reaches old photos too
+        p["album"] = album_for(p.get("tags", []))
     new = json.dumps(posts, indent=2, ensure_ascii=False) + "\n"
     if new != old:
         open(a.out, "w", encoding="utf-8").write(new)

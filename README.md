@@ -147,11 +147,11 @@ stay in the gallery after they drop out of the feed. Each photo's caption is the
 wrote on Pixelfed, so if you edit a caption there, the site picks it up on the next check. Until
 there are public posts, the section shows three empty frames.
 
-- **Albums:** add a hashtag to the Pixelfed caption. `#astronomy`, `#telescope`, `#moon`, `#astro` and
-  similar go to Astronomy; `#fauna`, `#wildlife`, `#birds`, `#animals` and similar go to Fauna; `#nature`,
-  `#landscape`, `#flowers`, `#plants` and similar go to Nature. The full lists are at the top of
-  `scripts/pixelfed.py`. A photo with no album tag shows under All photos only. To place a photo
-  without a hashtag, add its number (the last part of its Pixelfed link) to `_data/photo_albums.yml`.
+- **Albums:** add one of your album hashtags to the Pixelfed caption: `#AdAstra` for Astronomy, `#Nature`
+  for Nature, `#Fauna` for Fauna. Capitals don't matter. The photo moves into its album on the next
+  hourly check. A photo with none of these shows under All photos only. The tags are set at the top of
+  `scripts/pixelfed.py`. To place a photo without a hashtag, add its number (the last part of its
+  Pixelfed link) to `_data/photo_albums.yml`.
 - **Refresh now:** Actions tab → *Refresh Pixelfed photos* → *Run workflow*.
 - **Change account:** edit `pixelfed:` in `_config.yml` and `PIXELFED_USER` in `.github/workflows/pixelfed.yml`.
 - **Posts must be public.** Only public posts appear in the Pixelfed feed.
