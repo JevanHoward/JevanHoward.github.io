@@ -13,10 +13,6 @@
 #   note: One line about it     # optional: shows under the book on the Reading tab
 #   cover: ""                   # optional: your own image link, used instead of a found cover
 #   link: ""                    # optional: where the title should link
-- title: "The Untethered Soul"
-  author: "Michael A. Singer"
-  status: Reading
-  isbn: "9781608820498"
 - title: "The Count of Monte Cristo"
   author: "Alexandre Dumas"
   status: Reading
@@ -32,6 +28,10 @@
   author: "Deon O Thomas"
   status: Reading
   isbn: "9781073768424"
+- title: "The Untethered Soul"
+  author: "Michael A. Singer"
+  status: Read
+  isbn: "9781608820498"
 - title: "Living Untethered"
   author: "Michael A. Singer"
   status: Read
