@@ -1,1 +1,86 @@
-{}
+{
+  "1984|George Orwell": {
+    "cover": "/assets/img/books/1984-george-orwell.jpg",
+    "source": "Open Library",
+    "isbn": "9781647986155",
+    "year": 1949
+  },
+  "80,000 Hours|Benjamin Todd": {
+    "cover": "/assets/img/books/80-000-hours-benjamin-todd.jpg",
+    "source": "Open Library",
+    "isbn": "1537324004",
+    "year": 2016
+  },
+  "As a Man Thinketh|James Allen": {
+    "cover": "/assets/img/books/as-a-man-thinketh-james-allen.jpg",
+    "source": "Open Library",
+    "isbn": "1494424614",
+    "year": 1902
+  },
+  "Discipline Equals Freedom|Jocko Willink": {
+    "cover": "/assets/img/books/discipline-equals-freedom-jocko-willink.jpg",
+    "source": "Open Library",
+    "isbn": "9781250276186"
+  },
+  "Don't Believe Everything You Think|Joseph Nguyen": {
+    "cover": "/assets/img/books/don-t-believe-everything-you-think-joseph-nguyen.jpg",
+    "source": "Open Library",
+    "isbn": "9789355431356",
+    "year": 2022
+  },
+  "Fire in the Belly|Sam Keen": {
+    "cover": "/assets/img/books/fire-in-the-belly-sam-keen.jpg",
+    "source": "Open Library",
+    "isbn": "9780553351378"
+  },
+  "Immune|Philipp Dettmer": {
+    "cover": "/assets/img/books/immune-philipp-dettmer.jpg",
+    "source": "Open Library",
+    "isbn": "9780593241318"
+  },
+  "Inward Bound|Sam Keen": {
+    "cover": "/assets/img/books/inward-bound-sam-keen.jpg",
+    "source": "Open Library",
+    "isbn": "9780553353884"
+  },
+  "Living Untethered|Michael A. Singer": {
+    "cover": "/assets/img/books/living-untethered-michael-a-singer.jpg",
+    "source": "Open Library",
+    "isbn": "1648480942",
+    "year": 2022
+  },
+  "Master Your Emotions|Thibaut Meurisse": {
+    "cover": "/assets/img/books/master-your-emotions-thibaut-meurisse.jpg",
+    "source": "Open Library",
+    "isbn": "1981089152",
+    "year": 2018
+  },
+  "Race Matters|Cornel West": {
+    "cover": "/assets/img/books/race-matters-cornel-west.jpg",
+    "source": "Open Library",
+    "isbn": "9780679749868"
+  },
+  "The Anatomy of Fascism|Robert O. Paxton": {
+    "cover": "/assets/img/books/the-anatomy-of-fascism-robert-o-paxton.jpg",
+    "source": "Open Library",
+    "isbn": "9780241958704",
+    "year": 2004
+  },
+  "The Book of Five Rings|Miyamoto Musashi": {
+    "cover": "/assets/img/books/the-book-of-five-rings-miyamoto-musashi.jpg",
+    "source": "Open Library",
+    "isbn": "9789389440553",
+    "year": 2025
+  },
+  "The Count of Monte Cristo|Alexandre Dumas": {
+    "cover": "/assets/img/books/the-count-of-monte-cristo-alexandre-dumas.jpg",
+    "source": "Open Library",
+    "isbn": "1467775282",
+    "year": 1920
+  },
+  "The Untethered Soul|Michael A. Singer": {
+    "cover": "/assets/img/books/the-untethered-soul-michael-a-singer.jpg",
+    "source": "Open Library",
+    "isbn": "9781608820498"
+  }
+}
