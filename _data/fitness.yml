@@ -12,7 +12,7 @@
 #   title:       "Kingston City Run 5K"
 #   date:        2026-11-29            (YYYY-MM-DD)
 #   kind:        event | fight | pb | long-run | achievement | feat
-#                (events and fights go under "Events & bouts"; the rest
+#                (events and fights go under "Events"; the rest
 #                 under "Feats")
 #   sport:       Run, Martial arts, Ride ...
 #   event:       the organised event's name, if it isn't the title
