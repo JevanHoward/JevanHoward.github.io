@@ -1,0 +1,70 @@
+{%- comment -%}
+  One entry on the Fitness tab. include.e is the entry from _data/fitness.yml
+  (empty for one picked up from Strava by tag), include.s is what the Strava
+  job saved for that activity (empty when there's no strava_id). Anything typed
+  in _data/fitness.yml wins over Strava's numbers.
+{%- endcomment -%}
+{%- assign e = include.e -%}{%- assign s = include.s -%}{%- assign kind = include.kind -%}
+{%- assign title = e.title | default: s.name | default: "Untitled" -%}
+{%- assign when = e.date | default: s.date -%}
+{%- assign sport = e.sport | default: s.sport -%}
+{%- assign dist = e.distance_km | default: s.distance_km -%}
+{%- assign time = e.time | default: s.time -%}
+{%- assign pace = e.pace | default: s.pace -%}
+{%- assign climb = e.elevation_m | default: s.elevation_m -%}
+{%- assign hr = e.avg_hr | default: s.avg_hr -%}
+{%- assign note = e.note | default: s.description -%}
+{%- assign sid = e.strava_id | default: include.sid | append: "" -%}
+{%- if e.photos -%}{%- assign pics = e.photos -%}{%- elsif e.photo -%}{%- assign pics = e.photo | split: "|||" -%}{%- else -%}{%- assign pics = s.photos -%}{%- endif -%}
+{%- case kind -%}
+  {%- when "event" -%}{%- assign label = "Event" -%}
+  {%- when "fight" -%}{%- assign label = "Bout" -%}
+  {%- when "pb" -%}{%- assign label = "Personal best" -%}
+  {%- when "long-run" -%}{%- assign label = "Long run" -%}
+  {%- when "achievement" -%}{%- assign label = "Achievement" -%}
+  {%- else -%}{%- assign label = "Feat" -%}
+{%- endcase -%}
+<article class="feat feat-{{ kind }}{% if e.featured %} is-featured{% endif %}">
+  {%- if pics and pics.size > 0 %}
+  <div class="feat-photos feat-photos-{{ pics.size | at_most: 3 }}">
+    {%- for p in pics limit: 3 %}
+    {%- assign first = p | slice: 0, 4 -%}
+    <img src="{% if first == "http" %}{{ p }}{% else %}{{ p | relative_url }}{% endif %}" alt="{% if forloop.first %}Photo from {{ title | escape }}{% else %}{% endif %}" loading="lazy" decoding="async">
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <div class="feat-body">
+    <p class="feat-meta"><span class="feat-kind">{{ label }}</span>{% if when %} <time class="num" datetime="{{ when | date: '%Y-%m-%d' }}">{{ when | date: "%-d %b %Y" }}</time>{% endif %}{% if sport and sport != "" %}<span class="feat-sport">{{ sport | escape }}</span>{% endif %}</p>
+    <h3 class="feat-title">{{ title | escape }}</h3>
+    {%- if e.event and e.event != "" %}
+    <p class="feat-event">{{ e.event | escape }}</p>
+    {%- endif %}
+    {%- if e.result and e.result != "" %}
+    <p class="feat-result">{{ e.result | escape }}</p>
+    {%- endif %}
+    {%- if dist or time or pace %}
+    <dl class="feat-stats">
+      {%- if dist and dist != 0 %}<div><dt>Distance</dt><dd class="num">{{ dist }} km</dd></div>{% endif %}
+      {%- if time and time != "" %}<div><dt>Time</dt><dd class="num">{{ time }}</dd></div>{% endif %}
+      {%- if pace and pace != "" %}<div><dt>Pace</dt><dd class="num">{{ pace }}</dd></div>{% endif %}
+      {%- if climb and climb != 0 %}<div><dt>Climb</dt><dd class="num">{{ climb }} m</dd></div>{% endif %}
+      {%- if hr %}<div><dt>Avg HR</dt><dd class="num">{{ hr }} bpm</dd></div>{% endif %}
+    </dl>
+    {%- endif %}
+    {%- if s.best_efforts and s.best_efforts.size > 0 %}
+    <ul class="feat-efforts" aria-label="New personal bests in this activity">
+      {%- for b in s.best_efforts limit: 4 %}<li><span>{{ b.name | escape }}</span> <span class="num">{{ b.time }}</span></li>{% endfor %}
+    </ul>
+    {%- endif %}
+    {%- if note and note != "" %}
+    <p class="feat-note">{{ note | escape }}</p>
+    {%- endif %}
+    {%- if sid != "" or e.files or e.link %}
+    <p class="feat-links">
+      {%- if sid != "" %}<a href="https://www.strava.com/activities/{{ sid }}">View on Strava</a>{% endif %}
+      {%- if e.link and e.link != "" %}<a href="{{ e.link | escape }}">Results</a>{% endif %}
+      {%- for f in e.files %}{% assign first = f.url | slice: 0, 4 %}<a href="{% if first == "http" %}{{ f.url | escape }}{% else %}{{ f.url | relative_url }}{% endif %}">{{ f.label | default: "Attachment" | escape }}</a>{% endfor %}
+    </p>
+    {%- endif %}
+  </div>
+</article>

@@ -16,6 +16,10 @@ You only edit text files; GitHub turns them into a website.
 | `blog.html` | Lists every post in `_posts/`, newest first, grouped by year. |
 | `reading.html` | The Reading tab: books you're reading now and books you've finished, with their covers. |
 | `press.html` | The Press tab: newspapers, magazines, articles, interviews and posts where you've appeared, set as a newspaper front page. |
+| `fitness.html` | The Fitness tab ("The Proving Ground"): your races, bouts and chosen training feats. |
+| `_data/fitness.yml` | The entries you add to the Fitness tab by hand, and Strava activities you choose to show or hide. You edit this one. |
+| `_data/strava.json`, `assets/img/fitness/` | What the Strava job brought in (only the activities you chose) and their photos. Filled in automatically, no need to edit. |
+| `.github/workflows/strava.yml` | The daily job that brings in your chosen Strava activities. Needs the setup below. |
 | `about.html` | Your bio. Edit the text + CV link. |
 | `_posts/` | Your blog posts. One Markdown file per post. |
 | `_layouts/` | The shared page frame (header/footer). Rarely needs editing. |
@@ -29,9 +33,41 @@ You only edit text files; GitHub turns them into a website.
 | `_data/photo_albums.yml` | Optional: put a photo in an album by hand, without a hashtag. |
 | `.github/workflows/pixelfed.yml` | The scheduled job that refreshes those photos. |
 | `.github/workflows/books.yml` | Finds book covers whenever you change `_data/reading.yml`. |
-| `scripts/` | The small Python scripts that drew the art (`art.py` for the album and Builds banners and the Projects map, `emblem.py` for the About sword) read the Pixelfed feed, and find book covers (`books.rb`). Not part of the site. |
+| `scripts/` | The small Python scripts that drew the art (`art.py` for the album and Builds banners and the Projects map, `emblem.py` for the About sword, `sword_mark.py` for the same sword on the Fitness tab), read your chosen Strava activities (`strava.py`), read the Pixelfed feed, and find book covers (`books.rb`). Not part of the site. |
 | `CNAME` | Your custom domain. **Delete this file if you are NOT using jevanhoward.com.** |
 | `Gemfile` | Only for previewing locally. Ignore unless you install Ruby. |
+
+---
+
+## Fitness tab and Strava
+
+Nothing from Strava shows unless you choose it. Two ways to put something on the tab:
+
+1. **On Strava:** mark a run or ride as a **Race**, or put a tag in its title or description:
+   `#race`, `#fight`, `#pb`, `#longrun` or `#feat`. The tag decides which kind it is and is hidden on the site.
+   Activities set to "Only you" or "Followers" are never picked up this way.
+2. **In `_data/fitness.yml`:** add an entry. With a `strava_id` (the number at the end of the activity's Strava link) the
+   numbers and photos come from Strava; without one, type the details yourself. `hidden: true` keeps a Race or tagged
+   activity off the site.
+
+No maps, route lines, start points or segments are ever saved, and the hidden camera data (which can hold GPS) is removed
+from photos.
+
+**Connecting Strava (once).** This uses Strava's own free API, not a paid subscription.
+1. On Strava, open **Settings > My API Application** (strava.com/settings/api) and create an app. Use `jevanhoward.com` as the
+   website and `localhost` as the Authorization Callback Domain. Note the **Client ID** and **Client Secret**.
+2. In your browser, open this address with your Client ID in place of `ID`:
+   `https://www.strava.com/oauth/authorize?client_id=ID&response_type=code&redirect_uri=http://localhost&approval_prompt=force&scope=activity:read`
+3. Press **Authorize**. The next page won't load; that's expected. Copy the `code=` value from its address bar.
+4. In a terminal, swap the code for a refresh token (put in your own three values):
+   ```bash
+   curl -X POST https://www.strava.com/oauth/token -d client_id=ID -d client_secret=SECRET -d code=CODE -d grant_type=authorization_code
+   ```
+   Copy the `refresh_token` from the answer.
+5. In this repository on GitHub: **Settings > Secrets and variables > Actions > New repository secret**. Add
+   `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` and `STRAVA_REFRESH_TOKEN`. Keep these to yourself; they never go in a file.
+6. Open **Actions > Refresh Strava picks > Run workflow**, tick **full** once, and run it. After that it runs by itself every
+   morning and whenever you change `_data/fitness.yml`.
 
 ---
 
