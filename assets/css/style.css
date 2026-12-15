@@ -1065,6 +1065,10 @@ body.theme-press {
 
 /* the rest set in columns */
 .press-columns { column-count: 3; column-gap: 36px; column-rule: 1px solid var(--rule); }
+.press-columns.cols-1 { column-count: 1; column-rule: 0; max-width: 760px; margin: 0 auto; }
+.press-columns.cols-2 { column-count: 2; }
+.press-columns.cols-1 .clip.has-img { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: start; }
+.press-columns.cols-1 .clip-img { margin: 0; }
 .press-columns .clip { break-inside: avoid; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--rule); }
 
 /* nothing yet */
@@ -1085,7 +1089,8 @@ body.theme-press {
   .mast-top { grid-template-columns: 1fr; gap: 8px; }
   .mast-ear { display: none; }
   .mast-strip { justify-content: center; font-size: .7rem; }
-  .press-columns { column-count: 1; }
+  .press-columns, .press-columns.cols-2 { column-count: 1; }
+  .press-columns.cols-1 .clip.has-img { grid-template-columns: 1fr; gap: 12px; }
   .clip-lead.has-img { grid-template-columns: 1fr; gap: 16px; }
   .blank-cols { grid-template-columns: 1fr; }
   .blank-cols span:nth-child(n+2) { display: none; }

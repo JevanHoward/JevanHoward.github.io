@@ -3,6 +3,8 @@
 {%- assign img = it.image | default: "" -%}
 {%- if img != "" -%}{%- assign head = img | slice: 0, 4 -%}{%- unless head == "http" -%}{%- assign img = img | relative_url -%}{%- endunless -%}{%- endif -%}
 {%- assign link = it.link | default: "" -%}
+{%- assign kind = it.type | default: "" | downcase -%}
+{%- if kind == "video" or kind == "tv" -%}{%- assign verb = "Watch it at" -%}{%- elsif kind == "podcast" or kind == "radio" -%}{%- assign verb = "Listen at" -%}{%- else -%}{%- assign verb = "See it at" -%}{%- endif -%}
 <article class="clip{% if include.lead %} clip-lead{% endif %}{% if img != "" %} has-img{% endif %}" data-type="{{ it.type | slugify }}">
   {% if img != "" %}
   <figure class="clip-img">
@@ -15,6 +17,6 @@
     <p class="clip-dateline"><span class="clip-outlet">{{ it.outlet | escape }}</span>{% if it.date %}<time datetime="{{ it.date | date: '%Y-%m-%d' }}">{{ it.date | date: "%-d %b %Y" }}</time>{% endif %}</p>
     {% if it.quote and it.quote != "" %}<blockquote class="clip-quote"><p>“{{ it.quote | escape }}”</p></blockquote>{% endif %}
     {% if it.summary and it.summary != "" %}<p class="clip-sum">{{ it.summary | escape }}</p>{% endif %}
-    {% if link != "" %}<p class="clip-link"><a href="{{ link | escape }}" target="_blank" rel="noopener">See it at {{ it.outlet | escape }}<span aria-hidden="true"> ↗</span></a></p>{% endif %}
+    {% if link != "" %}<p class="clip-link"><a href="{{ link | escape }}" target="_blank" rel="noopener">{{ verb }} {{ it.outlet | escape }}<span aria-hidden="true"> ↗</span></a></p>{% endif %}
   </div>
 </article>

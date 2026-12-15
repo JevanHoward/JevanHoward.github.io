@@ -57,8 +57,9 @@ theme: press
 
   {% include press-clip.html item=lead lead=true %}
 
+  {% assign rest = items.size | minus: 1 %}{% if rest > 3 %}{% assign rest = 3 %}{% endif %}
   {% if items.size > 1 %}
-  <div class="press-columns">
+  <div class="press-columns cols-{{ rest }}">
     {% for item in items %}{% if item != lead %}
     {% include press-clip.html item=item %}
     {% endif %}{% endfor %}

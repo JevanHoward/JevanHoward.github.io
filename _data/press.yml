@@ -23,4 +23,20 @@
 #                               # or a full https:// address
 #   featured: false             # optional: true puts it in the big lead spot at the top
 #                               # (otherwise the newest one leads)
-[]
+- title: "Fi Wi Land episode 9: The planning process behind Jamaica's development"
+  outlet: Jamaica Observer
+  type: Newspaper
+  role: With NEPA
+  date: 2026-12-13
+  link: "https://www.jamaicaobserver.com/2026/12/13/fi-wi-land-episode-9-planning-process-behind-jamaicas-development/"
+  summary: "Episode nine of Fi Wi Land, the Jamaica Observer and NEPA environmental series, on how NEPA assesses land use and plans development."
+  image: "https://www.jamaicaobserver.com/jamaicaobserver/news/wp-content/uploads/sites/4/2026/12/87a3cf6debd63c4762694e0f8a63d315-1024x610.jpg"
+  featured: true
+- title: "Fi Wi Land episode 9: The planning process behind Jamaica's development"
+  outlet: Jamaica Observer (YouTube)
+  summary: "The episode on video, from the Observer's YouTube channel."
+  type: Video
+  role: With NEPA
+  date: 2026-12-14
+  link: "https://www.youtube.com/watch?v=ltFt2BETmpw"
+  image: "https://i.ytimg.com/vi/ltFt2BETmpw/hqdefault.jpg"
