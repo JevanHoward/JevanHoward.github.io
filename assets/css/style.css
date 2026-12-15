@@ -1097,6 +1097,7 @@ body.theme-press {
 }
 @media (prefers-reduced-motion: reduce) {
   .clip-img img, .clip-img::after { transition: none; }
+}
 /* ---------- Fitness: forged steel and a low forge light ----------
    The sword is the About page's longsword (scripts/sword_mark.py). It stands
    in the banner, and its hilt tops the Events timeline, whose blade is drawn
