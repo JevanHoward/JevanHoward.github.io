@@ -16,7 +16,7 @@ You only edit text files; GitHub turns them into a website.
 | `blog.html` | Lists every post in `_posts/`, newest first, grouped by year. |
 | `reading.html` | The Reading tab: books you're reading now and books you've finished, with their covers. |
 | `press.html` | The Press tab: newspapers, magazines, articles, interviews and posts where you've appeared, set as a newspaper front page. |
-| `fitness.html` | The Fitness tab ("The Proving Ground"): your races, bouts and chosen training feats. |
+| `fitness.html` | The Fitness tab ("The Crucible"): your races, bouts and chosen training feats. |
 | `_data/fitness.yml` | The entries you add to the Fitness tab by hand, and Strava activities you choose to show or hide. You edit this one. |
 | `_data/strava.json`, `assets/img/fitness/` | What the Strava job brought in (only the activities you chose) and their photos. Filled in automatically, no need to edit. |
 | `.github/workflows/strava.yml` | The daily job that brings in your chosen Strava activities. Needs the setup below. |
