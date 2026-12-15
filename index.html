@@ -37,78 +37,91 @@ layout: default
   </div>
 </section>
 
+{%- comment -%}
+  Everything below fills itself in from the tabs' own files, so the home page
+  always shows the newest of each:
+    Featured project  _data/projects.yml  featured: true, else the newest
+                                          "In progress", else the newest
+    Latest build      _builds/            the newest published build
+    Latest press      _data/press.yml     the newest by date
+    Latest writing    _posts/             the newest post
+    Latest photos     _data/pixelfed.json the newest six photos
+{%- endcomment -%}
+{%- assign projects = site.data.projects | sort: "started", "first" | reverse -%}
+{%- assign feature = projects | where: "featured", true | first -%}
+{%- unless feature -%}{%- for p in projects -%}{%- assign st = p.status | default: "" | downcase -%}{%- if st == "in progress" -%}{%- assign feature = p -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
+{%- unless feature -%}{%- assign feature = projects | first -%}{%- endunless -%}
+{% if feature %}
 <section class="wrap band" aria-labelledby="featured-title">
   <h2 id="featured-title">Featured project</h2>
-  <!-- Copy a whole <article class="project"> block to add another project.
-       Replace the "#" links with your live map URL and GitHub repo. -->
-  <article class="project">
-    <div class="project-text">
-      <h3>Flood Risk Mapping, Barbados &amp; Jamaica</h3>
-      <p>Mapping community flood exposure using Sentinel-1 SAR, Copernicus DEM, JRC surface water, and OpenStreetMap infrastructure.</p>
-      <p class="project-links"><a href="#">Live map</a> <a href="#">Code</a></p>
+  {% include project-card.html project=feature heading="h3" short=true %}
+  <p><a class="more" href="{{ '/projects/' | relative_url }}">All projects</a></p>
+</section>
+{% endif %}
+
+{%- assign builds = site.builds | where_exp: "b", "b.published != false" | sort: "date" | reverse -%}
+{%- assign build = builds | first %}
+<section class="wrap band" aria-labelledby="build-title">
+  <h2 id="build-title">Latest build</h2>
+  {% if build %}
+  <article class="latest{% if build.cover and build.cover != "" %} has-img{% endif %}">
+    {% if build.cover and build.cover != "" %}<a class="latest-img" href="{{ build.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ build.cover | relative_url | escape }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
+    <div class="latest-text">
+      <p class="latest-meta num"><time datetime="{{ build.date | date_to_xmlschema }}">{{ build.date | date: "%b %-d, %Y" }}</time>{% if build.kind %}<span>{{ build.kind | escape }}</span>{% endif %}{% if build.status %}<span>{{ build.status | escape }}</span>{% endif %}</p>
+      <h3><a href="{{ build.url | relative_url }}">{{ build.title | escape }}</a></h3>
+      {% if build.summary %}<p class="excerpt">{{ build.summary | escape }}</p>{% else %}<p class="excerpt">{{ build.excerpt | strip_html | truncate: 180 }}</p>{% endif %}
     </div>
-    <dl class="project-meta">
-      <dt>Data</dt>
-      <dd>Sentinel-1 SAR</dd>
-      <dd>Copernicus DEM</dd>
-      <dd>JRC Global Surface Water</dd>
-      <dd>OpenStreetMap</dd>
-    </dl>
   </article>
+  {% else %}
+  <p class="latest-empty">The first build log goes up here soon.</p>
+  {% endif %}
+  <p><a class="more" href="{{ '/builds/' | relative_url }}">All builds</a></p>
 </section>
 
+{%- assign clips = site.data.press | sort: "date" | reverse -%}
+{%- assign clip = clips | first -%}
+{% if clip %}
+{%- assign img = clip.image | default: "" -%}
+{%- if img != "" -%}{%- assign head = img | slice: 0, 4 -%}{%- unless head == "http" -%}{%- assign img = img | relative_url -%}{%- endunless -%}{%- endif -%}
+{%- assign link = clip.link | default: "" -%}
+{%- assign kind = clip.type | default: "" | downcase -%}
+{%- if kind == "video" or kind == "tv" -%}{%- assign verb = "Watch it at" -%}{%- elsif kind == "podcast" or kind == "radio" -%}{%- assign verb = "Listen at" -%}{%- else -%}{%- assign verb = "Read it at" -%}{%- endif %}
+<section class="wrap band" aria-labelledby="press-title">
+  <h2 id="press-title">Latest press appearance</h2>
+  <article class="latest{% if img != "" %} has-img{% endif %}">
+    {% if img != "" %}<figure class="latest-img">{% if link != "" %}<a href="{{ link | escape }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% endif %}<img src="{{ img | escape }}" alt="" loading="lazy" decoding="async">{% if link != "" %}</a>{% endif %}</figure>{% endif %}
+    <div class="latest-text">
+      <p class="latest-meta num"><time datetime="{{ clip.date | date: '%Y-%m-%d' }}">{{ clip.date | date: "%b %-d, %Y" }}</time>{% if clip.type %}<span>{{ clip.type | escape }}</span>{% endif %}{% if clip.role and clip.role != "" %}<span>{{ clip.role | escape }}</span>{% endif %}</p>
+      <h3>{% if link != "" %}<a href="{{ link | escape }}" target="_blank" rel="noopener">{{ clip.title | escape }}</a>{% else %}{{ clip.title | escape }}{% endif %}</h3>
+      <p class="latest-outlet">{{ clip.outlet | escape }}</p>
+      {% if clip.summary and clip.summary != "" %}<p class="excerpt">{{ clip.summary | escape }}</p>{% endif %}
+    </div>
+  </article>
+  <p class="more-row">{% if link != "" %}<a class="more" href="{{ link | escape }}" target="_blank" rel="noopener">{{ verb }} {{ clip.outlet | escape }}<span aria-hidden="true"> ↗</span></a> {% endif %}<a class="more{% if link != "" %} more-quiet{% endif %}" href="{{ '/press/' | relative_url }}">All press</a></p>
+</section>
+{% endif %}
+
+{%- assign post = site.posts | first %}
 <section class="wrap band" aria-labelledby="writing-title">
   <h2 id="writing-title">Latest writing</h2>
-  <ul class="post-list">
-    {% for post in site.posts limit:3 %}
-      <li>
-        <time class="num" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </li>
-    {% endfor %}
-  </ul>
+  {% if post %}
+  <article class="latest">
+    <div class="latest-text">
+      <p class="latest-meta num"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></p>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+      <p class="excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
+    </div>
+  </article>
+  {% else %}
+  <p class="latest-empty">The first post goes up here soon.</p>
+  {% endif %}
   <p><a class="more" href="{{ '/blog/' | relative_url }}">All posts</a></p>
 </section>
 
 <section class="wrap band" aria-labelledby="photos-title">
-  <h2 id="photos-title">Photos</h2>
+  <h2 id="photos-title">Latest photos</h2>
   <!-- The newest photos from the Photos gallery (_data/pixelfed.json, which
        a GitHub Action refreshes from Pixelfed every hour). See README.md. -->
   {% include photo-grid.html limit=6 %}
   <p class="more-row"><a class="more" href="{{ '/photos/' | relative_url }}">Open the gallery</a> <a class="more more-quiet" href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Follow on Pixelfed</a></p>
 </section>
-
-{%- comment -%}
-  What I'm reading: the books marked Reading in _data/reading.yml, or, when
-  none are, the most recently finished. The full list is on the Reading tab.
-  Hidden while the list is empty.
-{%- endcomment -%}
-{%- assign books = site.data.reading -%}
-{%- assign now_count = 0 -%}
-{%- for b in books -%}{%- assign st = b.status | default: "" | downcase -%}{%- if st == "reading" -%}{%- assign now_count = now_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
-{% if books and books.size > 0 %}
-<section class="wrap band" aria-labelledby="reading-title">
-  <h2 id="reading-title">{% if now_count > 0 %}What I'm reading{% else %}Recently read{% endif %}</h2>
-  <ul class="shelf">
-    {%- if now_count > 0 -%}
-      {%- for book in books -%}{%- assign st = book.status | default: "" | downcase -%}{%- if st == "reading" %}
-    <li class="book">
-      {% include book-cover.html book=book %}
-      <p class="book-title">{{ book.title | escape }}</p>
-      <p class="book-author">{{ book.author | escape }}</p>
-    </li>
-      {%- endif -%}{%- endfor -%}
-    {%- else -%}
-      {%- assign finished = books -%}
-      {%- for book in finished limit:4 %}
-    <li class="book">
-      {% include book-cover.html book=book %}
-      <p class="book-title">{{ book.title | escape }}</p>
-      <p class="book-author">{{ book.author | escape }}</p>
-    </li>
-      {%- endfor -%}
-    {%- endif %}
-  </ul>
-  <p><a class="more" href="{{ '/reading/' | relative_url }}">See the whole shelf</a></p>
-</section>
-{% endif %}

@@ -1,0 +1,37 @@
+# Your projects, for the Projects tab and the home page's "Featured project".
+#
+# Add one block per project. Order doesn't matter: the Projects tab lists
+# them newest first by "started".
+#
+# The home page features the latest thing you're working on: the newest
+# project whose status is "In progress". If none is in progress, the newest
+# project. To pick one by hand, give it "featured: true".
+#
+# - title: The project's name
+#   started: 2026-06-20         # when you started it (YYYY-MM-DD)
+#   status: In progress         # In progress, Done, Paused, or any word you like
+#   layer: file_name.gpkg       # the label on the panel's title bar (Projects tab)
+#   summary: "One or two lines for the home page."
+#   description: "A longer paragraph for the Projects tab."
+#   live: ""                    # optional: address of the live map
+#   code: ""                    # optional: address of the code
+#   data:                       # the main datasets
+#     - Sentinel-1 SAR
+#   tools:                      # optional
+#     - QGIS
+#   featured: false             # optional: true puts it on the home page
+- title: "Flood Risk Mapping, Barbados & Jamaica"
+  started: 2026-06-20
+  status: In progress
+  layer: flood_risk_brb_jam.gpkg
+  summary: "Mapping community flood exposure using Sentinel-1 SAR, Copernicus DEM, JRC surface water, and OpenStreetMap infrastructure."
+  description: "Community flood-exposure mapping using Sentinel-1 SAR, Copernicus DEM, JRC Global Surface Water, and OSM infrastructure. Built in QGIS, with population overlays to quantify who is exposed."
+  live: ""
+  code: ""
+  data:
+    - Sentinel-1 SAR
+    - Copernicus DEM
+    - JRC Global Surface Water
+    - OpenStreetMap
+  tools:
+    - QGIS

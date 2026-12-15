@@ -1,0 +1,29 @@
+{%- comment -%}
+  One project from _data/projects.yml.
+    project= the entry
+    heading= h2 (Projects tab) or h3 (home page)
+    short=true uses the short summary (home page)
+  Links show only when filled in.
+{%- endcomment -%}
+{%- assign p = include.project -%}
+{%- assign tag = include.heading | default: "h2" -%}
+{%- if include.short -%}{%- assign text = p.summary | default: p.description -%}{%- else -%}{%- assign text = p.description | default: p.summary -%}{%- endif -%}
+{%- assign live = p.live | default: "" -%}{%- assign code = p.code | default: "" -%}
+<article class="project"{% if p.layer and p.layer != "" %} data-layer="{{ p.layer | escape }}"{% endif %}>
+  <div class="project-text">
+    {% if include.short and p.status and p.status != "" %}<p class="project-status num"><span class="status-dot" aria-hidden="true"></span>{{ p.status | escape }}{% if p.started %} <span class="project-since">since <time datetime="{{ p.started | date: '%Y-%m-%d' }}">{{ p.started | date: "%b %Y" }}</time></span>{% endif %}</p>{% endif %}
+    <{{ tag }}>{{ p.title | escape }}</{{ tag }}>
+    <p>{{ text | escape }}</p>
+    {% if live != "" or code != "" %}<p class="project-links">{% if live != "" %}<a href="{{ live | escape }}">Live map</a>{% endif %} {% if code != "" %}<a href="{{ code | escape }}">Code</a>{% endif %}</p>{% endif %}
+  </div>
+  {% if p.data or p.tools %}
+  <dl class="project-meta">
+    {% if p.data %}<dt>Data</dt>
+    {% for d in p.data %}<dd>{{ d | escape }}</dd>
+    {% endfor %}{% endif %}
+    {% if p.tools %}<dt>Tools</dt>
+    {% for t in p.tools %}<dd>{{ t | escape }}</dd>
+    {% endfor %}{% endif %}
+  </dl>
+  {% endif %}
+</article>

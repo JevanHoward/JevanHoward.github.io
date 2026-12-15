@@ -25,27 +25,12 @@ theme: projects
   </header>
   <p class="intro">A selection of GIS, remote sensing, and disaster-risk work. Each links to a live map and the code.</p>
 
-  <!-- Copy a whole <article class="project"> block to add another project.
-       data-layer is the label on the panel's title bar. List the main
-       datasets as <dd> lines under "Data". -->
-  <article class="project" data-layer="flood_risk_brb_jam.gpkg">
-    <div class="project-text">
-      <h2>Flood Risk Mapping, Barbados &amp; Jamaica</h2>
-      <p>Community flood-exposure mapping using Sentinel-1 SAR, Copernicus DEM, JRC Global Surface Water, and OSM infrastructure. Built in QGIS, with population overlays to quantify who is exposed.</p>
-      <p class="project-links"><a href="#">Live map</a> <a href="#">Code</a></p>
-    </div>
-    <dl class="project-meta">
-      <dt>Data</dt>
-      <dd>Sentinel-1 SAR</dd>
-      <dd>Copernicus DEM</dd>
-      <dd>JRC Global Surface Water</dd>
-      <dd>OpenStreetMap</dd>
-      <dt>Tools</dt>
-      <dd>QGIS</dd>
-    </dl>
-  </article>
-
-  <!-- Add more <article class="project"> blocks here as you build projects. -->
+  <!-- Each project is a block in _data/projects.yml, listed newest first.
+       Add a block there to add a project. -->
+  {% assign projects = site.data.projects | sort: "started", "first" | reverse %}
+  {% for project in projects %}
+  {% include project-card.html project=project %}
+  {% endfor %}
 </div>
 
 <script>
