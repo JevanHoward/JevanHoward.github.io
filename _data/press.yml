@@ -1,0 +1,26 @@
+# Your public appearances, for the Press tab.
+#
+# Add one block per appearance: a newspaper or magazine piece, an online
+# article, an interview, a podcast, a TV or radio spot, an Instagram post,
+# anything where you show up in public. Order doesn't matter: the page sorts
+# them by date, newest first.
+#
+# Needed for each one: title, outlet, type and date.
+#
+# - title: The headline, as it was published
+#   outlet: Where it appeared, e.g. the paper, magazine, site or @account
+#   type: Newspaper             # Newspaper, Magazine, Article, Interview, Podcast,
+#                               # TV, Radio, Instagram, or any word you like.
+#                               # The page makes a filter button for each type.
+#   date: 2026-12-01            # the day it came out (YYYY-MM-DD)
+#   link: ""                    # optional: the address of the original
+#   role: ""                    # optional: how you appear, e.g. Featured, Quoted,
+#                               # Interviewed, Pictured, Wrote it
+#   summary: ""                 # optional: a line or two on what it's about
+#   quote: ""                   # optional: a line from it, shown as a pull quote
+#   image: ""                   # optional: a picture, either a file you put in
+#                               # assets/img/press/ (write /assets/img/press/name.jpg)
+#                               # or a full https:// address
+#   featured: false             # optional: true puts it in the big lead spot at the top
+#                               # (otherwise the newest one leads)
+[]

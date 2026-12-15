@@ -1,0 +1,90 @@
+---
+layout: default
+title: Press
+description: Newspapers, magazines, articles, interviews and posts where Jevan Howard has appeared in public.
+permalink: /press/
+theme: press
+---
+{%- comment -%}
+  Reads _data/press.yml (see the notes at the top of that file).
+  Newest first. The entry marked featured: true leads the page; with none
+  marked, the newest one leads. The rest run in newspaper columns.
+{%- endcomment -%}
+{%- assign items = site.data.press | sort: "date", "first" | reverse -%}
+{%- if items == nil -%}{%- assign items = "" | split: "" -%}{%- endif -%}
+{%- assign lead = items | where: "featured", true | first -%}
+{%- if lead == nil -%}{%- assign lead = items | first -%}{%- endif -%}
+{%- assign types = items | map: "type" | compact | uniq -%}
+<div class="wrap page press-page">
+  <header class="masthead">
+    <div class="mast-top">
+      <p class="mast-ear mast-ear-left">
+        <span class="ear-label">Kingston Edition</span>
+        <span class="num">17°59′ N · 76°48′ W</span>
+      </p>
+      <h1 class="nameplate">In the Press</h1>
+      <p class="mast-ear mast-ear-right">
+        {% if items.size == 0 %}<span class="ear-label">First edition</span>
+        <span>Coming soon</span>{% else %}<span class="ear-label">{% if items.size == 1 %}1 clipping{% else %}{{ items.size }} clippings{% endif %}</span>
+        <span>&amp; counting</span>{% endif %}
+      </p>
+    </div>
+    <p class="mast-strip">
+      <span>Vol. I</span>
+      <span>{% if items.size == 0 %}First edition{% else %}No. {{ items.size }}{% endif %}</span>
+      <span>{{ site.time | date: "%A, %-d %B %Y" }}</span>
+      <span>Newspapers · Magazines · Articles · Posts</span>
+    </p>
+  </header>
+
+  <p class="deck">Newspapers, magazines, articles, interviews and posts where I've appeared in public, collected in one place. The newest is up top, and each one links back to the original.</p>
+
+  {% if items.size == 0 %}
+  <div class="press-empty">
+    <p class="stop">Stop the press</p>
+    <p>The first clippings are on their way. Check back soon.</p>
+    <div class="blank-cols" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+  {% else %}
+
+  {% if types.size > 1 %}
+  <div class="press-sections" data-press-filter hidden>
+    <span class="sections-label">Sections</span>
+    <button type="button" data-type="all" aria-pressed="true">All</button>
+    {% for t in types %}<button type="button" data-type="{{ t | slugify }}" aria-pressed="false">{{ t | escape }}</button>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% include press-clip.html item=lead lead=true %}
+
+  {% if items.size > 1 %}
+  <div class="press-columns">
+    {% for item in items %}{% if item != lead %}
+    {% include press-clip.html item=item %}
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+  {% endif %}
+</div>
+
+{% if types.size > 1 %}
+<script>
+  (function () {
+    var bar = document.querySelector("[data-press-filter]");
+    if (!bar) return;
+    var clips = document.querySelectorAll(".clip[data-type]");
+    bar.hidden = false;
+    bar.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      var want = btn.getAttribute("data-type");
+      bar.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      clips.forEach(function (c) {
+        c.hidden = !(want === "all" || c.getAttribute("data-type") === want);
+      });
+    });
+  })();
+</script>
+{% endif %}

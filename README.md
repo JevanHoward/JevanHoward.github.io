@@ -15,12 +15,15 @@ You only edit text files; GitHub turns them into a website.
 | `photos.html`, `photos/` | The photo gallery and its three albums: Astronomy, Nature and Fauna. |
 | `blog.html` | Lists every post in `_posts/`, newest first, grouped by year. |
 | `reading.html` | The Reading tab: books you're reading now and books you've finished, with their covers. |
+| `press.html` | The Press tab: newspapers, magazines, articles, interviews and posts where you've appeared, set as a newspaper front page. |
 | `about.html` | Your bio. Edit the text + CV link. |
 | `_posts/` | Your blog posts. One Markdown file per post. |
 | `_layouts/` | The shared page frame (header/footer). Rarely needs editing. |
 | `assets/css/style.css` | Colors and styling. The color variables are at the top. |
 | `_includes/` | The drawings: the home map's contours, trees, brain (circuits and branches) and compass, the Projects circuit board, the album and Builds banners, and the About trees with the sword. |
 | `_data/reading.yml` | Your books, for the Reading tab and "What I'm reading" on the home page. You edit this one. |
+| `_data/press.yml` | Your public appearances for the Press tab, one block each. You edit this one; the notes at the top say what each entry needs. |
+| `assets/img/press/` | Optional pictures for Press entries. |
 | `_data/book_covers.json`, `assets/img/books/` | The covers found for your books. Filled in automatically, no need to edit. |
 | `_data/pixelfed.json` | Your Pixelfed photos for the gallery and the home page. Updated automatically, no need to edit. |
 | `_data/photo_albums.yml` | Optional: put a photo in an album by hand, without a hashtag. |

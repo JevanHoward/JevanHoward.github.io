@@ -1,0 +1,20 @@
+{%- comment -%} One clipping on the Press tab. Pass item= and, for the top story, lead=true. {%- endcomment -%}
+{%- assign it = include.item -%}
+{%- assign img = it.image | default: "" -%}
+{%- if img != "" -%}{%- assign head = img | slice: 0, 4 -%}{%- unless head == "http" -%}{%- assign img = img | relative_url -%}{%- endunless -%}{%- endif -%}
+{%- assign link = it.link | default: "" -%}
+<article class="clip{% if include.lead %} clip-lead{% endif %}{% if img != "" %} has-img{% endif %}" data-type="{{ it.type | slugify }}">
+  {% if img != "" %}
+  <figure class="clip-img">
+    <img src="{{ img | escape }}" alt="" loading="lazy" decoding="async">
+  </figure>
+  {% endif %}
+  <div class="clip-text">
+    <p class="clip-kicker">{{ it.type | escape }}{% if it.role and it.role != "" %}<span class="clip-role">{{ it.role | escape }}</span>{% endif %}</p>
+    <h2 class="clip-head">{% if link != "" %}<a href="{{ link | escape }}" target="_blank" rel="noopener">{{ it.title | escape }}</a>{% else %}{{ it.title | escape }}{% endif %}</h2>
+    <p class="clip-dateline"><span class="clip-outlet">{{ it.outlet | escape }}</span>{% if it.date %}<time datetime="{{ it.date | date: '%Y-%m-%d' }}">{{ it.date | date: "%-d %b %Y" }}</time>{% endif %}</p>
+    {% if it.quote and it.quote != "" %}<blockquote class="clip-quote"><p>“{{ it.quote | escape }}”</p></blockquote>{% endif %}
+    {% if it.summary and it.summary != "" %}<p class="clip-sum">{{ it.summary | escape }}</p>{% endif %}
+    {% if link != "" %}<p class="clip-link"><a href="{{ link | escape }}" target="_blank" rel="noopener">See it at {{ it.outlet | escape }}<span aria-hidden="true"> ↗</span></a></p>{% endif %}
+  </div>
+</article>
