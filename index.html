@@ -109,7 +109,7 @@ layout: default
     <div class="latest-text">
       <p class="latest-meta num"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></p>
       <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-      <p class="excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
+      <p class="excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 220 }}</p>
     </div>
   </article>
   {% else %}

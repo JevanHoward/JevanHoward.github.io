@@ -8,8 +8,9 @@ You only edit text files; GitHub turns them into a website.
 | File / folder | What it is |
 |---|---|
 | `_config.yml` | Site settings: your name, tagline, nav, social links. **Start here.** |
-| `index.html` | The home page (hero + featured projects + latest posts). |
-| `projects.html` | Your projects page (map theme). Add a card per project. |
+| `index.html` | The home page: the map, then your featured project, latest build, latest press appearance, latest writing and latest photos. Each fills itself in from its tab's files. |
+| `projects.html` | Your projects page (map theme). The projects themselves are in `_data/projects.yml`. |
+| `_data/projects.yml` | Your projects, for the Projects tab and the home page's Featured project. You edit this one. |
 | `builds.html` | Lists every hardware build in `_builds/` (cyberpunk theme). |
 | `_builds/` | Your build posts. One Markdown file per build. |
 | `photos.html`, `photos/` | The photo gallery and its three albums: Astronomy, Nature and Fauna. |
@@ -25,7 +26,7 @@ You only edit text files; GitHub turns them into a website.
 | `_layouts/` | The shared page frame (header/footer). Rarely needs editing. |
 | `assets/css/style.css` | Colors and styling. The color variables are at the top. |
 | `_includes/` | The drawings: the home map's contours, trees, brain (circuits and branches) and compass, the Projects circuit board, the album and Builds banners, and the About trees with the sword. |
-| `_data/reading.yml` | Your books, for the Reading tab and "What I'm reading" on the home page. You edit this one. |
+| `_data/reading.yml` | Your books, for the Reading tab. You edit this one. |
 | `_data/press.yml` | Your public appearances for the Press tab, one block each. You edit this one; the notes at the top say what each entry needs. |
 | `assets/img/press/` | Optional pictures for Press entries. |
 | `_data/book_covers.json`, `assets/img/books/` | The covers found for your books. Filled in automatically, no need to edit. |
@@ -150,8 +151,20 @@ Only after you've bought the domain.
 
 ## How to add a project
 
-Open `projects.html` and copy one `<article class="project"> ... </article>` block, then edit the
-title, description, the two links (live map + code), and the `<dd>` lines that list the data and tools.
+Open `_data/projects.yml` and copy one block (from `- title:` down to its last line), then edit the
+title, start date, status, the short summary (home page), the longer description (Projects tab), the
+two links (live map + code, left blank to hide them) and the data and tools lists. The notes at the
+top of the file say what each line does.
+
+The home page's Featured project is the latest thing you're working on: the newest project whose
+status is `In progress`. Mark a project `Done` when you finish it, or give one `featured: true` to
+pick it by hand.
+
+## The home page
+
+Under the map, the home page shows the newest of each tab, in this order: Featured project, Latest
+build, Latest press appearance, Latest writing and Latest photos. There's nothing to edit on the home
+page itself: add a project, build, press entry, post or photo and the home page follows.
 
 ## Change the look
 
@@ -170,8 +183,7 @@ home page map (Jamaica and Barbados) and their coordinates are in `index.html`.
 ## Reading
 
 The Reading tab shows the books you're reading now, with big covers, and a shelf of the books
-you've finished, in the order they appear in the file. Keep the newest at the top. The home page's "What I'm reading" shows the books you're
-reading now (or your latest finished ones if there are none), and hides itself while the list is empty.
+you've finished, in the order they appear in the file. Keep the newest at the top. The home page doesn't show the reading list.
 
 Edit `_data/reading.yml`. Only a title, an author and a status are needed:
 

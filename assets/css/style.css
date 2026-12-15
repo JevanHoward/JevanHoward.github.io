@@ -299,7 +299,7 @@ main { counter-reset: band; }
   color: var(--sea); margin-right: 0.9em; vertical-align: 0.4em;
 }
 
-/* home: what I'm reading. Covers come from Open Library by ISBN; if there
+/* book covers (Reading tab). Covers come from Open Library by ISBN; if there
    isn't one, a plain cloth cover with the title shows instead. */
 .shelf {
   list-style: none; margin: 0; padding: 0;
@@ -388,6 +388,38 @@ main { counter-reset: band; }
 .post-list a:hover { color: var(--accent); text-decoration: underline; }
 .excerpt { color: var(--muted); margin: 4px 0 0; }
 .more { font-weight: 600; display: inline-block; margin-top: 16px; }
+
+/* home: the latest of each tab, one entry each, with its picture when it has one */
+.latest {
+  display: grid; gap: 18px 32px; grid-template-columns: minmax(0, 1fr);
+  max-width: 900px; padding: 18px 0 4px;
+}
+@media (min-width: 680px) {
+  .latest.has-img { grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); align-items: start; }
+}
+.latest-img { display: block; margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--rule); }
+.latest-img a { display: block; height: 100%; }
+.latest-img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.18) saturate(0.92); transition: filter .3s ease; }
+.latest-img:hover img { filter: none; }
+.latest-meta { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 4px 0; color: var(--muted); font-size: 0.86rem; }
+.latest-meta > * + *::before { content: "·"; margin: 0 0.6em; color: var(--rule); }
+.latest-meta span { color: var(--sea); }
+.latest h3 { margin: 0; font-family: var(--display); font-size: 1.6rem; line-height: 1.2; }
+.latest h3 a { color: var(--ink); text-decoration: none; }
+.latest h3 a:hover { color: var(--accent); text-decoration: underline; }
+.latest-outlet { margin: 4px 0 0; font-style: italic; color: var(--ink); }
+.latest .excerpt { max-width: var(--measure); font-size: 1.02rem; line-height: 1.65; margin-top: 8px; }
+.latest-empty { color: var(--muted); margin: 18px 0 0; }
+
+/* home: the featured project says it's under way */
+.project-status { margin: 0 0 6px !important; font-size: 0.84rem !important; color: var(--sea); letter-spacing: 0.04em; display: flex; align-items: center; gap: 8px; }
+.project-since { color: var(--muted); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sea); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sea) 22%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--sea) 0%, transparent); } }
+}
+.band .project h3 { margin-top: 0; }
 
 /* ---------- Inner pages ---------- */
 .page { padding-top: 56px; }
