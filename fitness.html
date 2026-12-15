@@ -1,0 +1,103 @@
+---
+layout: default
+title: Fitness
+description: Races entered, bouts fought, and the training days worth remembering.
+permalink: /fitness/
+theme: fitness
+---
+{%- comment -%}
+  Two lists feed this page:
+    _data/fitness.yml  the entries you add by hand (you edit this one)
+    _data/strava.json  what the Strava job picked up (races and tagged
+                       activities) and the numbers and photos for entries
+                       with a strava_id. Filled in automatically.
+  Events and bouts run down the blade; everything else is under Feats.
+  Each list is sorted newest first, with featured entries pinned on top.
+{%- endcomment -%}
+{%- assign picks = site.data.fitness -%}{%- if picks == nil or picks == "" -%}{%- assign picks = "" | split: "" -%}{%- endif -%}
+{%- assign acts = site.data.strava.activities -%}
+{%- assign auto = site.data.strava.auto -%}{%- if auto == nil -%}{%- assign auto = "" | split: "" -%}{%- endif -%}
+{%- assign ev = "" -%}{%- assign ft = "" -%}
+{%- assign n_event = 0 -%}{%- assign n_fight = 0 -%}{%- assign n_pb = 0 -%}{%- assign km = 0.0 -%}
+{%- for e in picks -%}{%- unless e.hidden -%}
+  {%- assign sid = e.strava_id | append: "" -%}{%- assign s = nil -%}{%- if sid != "" -%}{%- assign s = acts[sid] -%}{%- endif -%}
+  {%- assign d = e.date | default: s.date -%}{%- if d -%}{%- assign d = d | date: "%Y-%m-%d" -%}{%- else -%}{%- assign d = "0000-00-00" -%}{%- endif -%}
+  {%- assign k = e.kind | default: s.kind | default: "feat" | downcase -%}{%- if k == "race" -%}{%- assign k = "event" -%}{%- endif -%}
+  {%- if e.featured -%}{%- assign pin = "1" -%}{%- else -%}{%- assign pin = "0" -%}{%- endif -%}
+  {%- assign key = pin | append: d | append: "|p|" | append: forloop.index0 | append: "|" | append: k | append: ";" -%}
+  {%- if k == "event" or k == "fight" -%}{%- assign ev = ev | append: key -%}{%- else -%}{%- assign ft = ft | append: key -%}{%- endif -%}
+  {%- if k == "event" -%}{%- assign n_event = n_event | plus: 1 -%}{%- assign dk = e.distance_km | default: s.distance_km | default: 0 -%}{%- assign km = km | plus: dk -%}{%- endif -%}
+  {%- if k == "fight" -%}{%- assign n_fight = n_fight | plus: 1 -%}{%- endif -%}
+  {%- if k == "pb" -%}{%- assign n_pb = n_pb | plus: 1 -%}{%- endif -%}
+{%- endunless -%}{%- endfor -%}
+{%- for a in auto -%}
+  {%- assign s = acts[a.strava_id] -%}{%- if s -%}
+  {%- assign k = a.kind | default: s.kind | default: "feat" -%}
+  {%- assign key = "0" | append: a.date | append: "|a|" | append: forloop.index0 | append: "|" | append: k | append: ";" -%}
+  {%- if k == "event" or k == "fight" -%}{%- assign ev = ev | append: key -%}{%- else -%}{%- assign ft = ft | append: key -%}{%- endif -%}
+  {%- if k == "event" -%}{%- assign n_event = n_event | plus: 1 -%}{%- assign km = km | plus: s.distance_km -%}{%- endif -%}
+  {%- if k == "fight" -%}{%- assign n_fight = n_fight | plus: 1 -%}{%- endif -%}
+  {%- if k == "pb" -%}{%- assign n_pb = n_pb | plus: 1 -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign ev = ev | split: ";" | sort | reverse -%}
+{%- assign ft = ft | split: ";" | sort | reverse -%}
+{%- assign total = ev.size | plus: ft.size -%}
+<div class="wrap page fitness-page">
+  <header class="banner banner-fitness">
+    <div class="banner-text">
+      <p class="kicker">Fitness</p>
+      <h1>The Proving Ground</h1>
+      <p class="deck">Races entered, bouts fought, and the training days worth remembering.</p>
+      {%- if total > 0 %}
+      <dl class="tally">
+        <div><dt>Events</dt><dd class="num">{{ n_event }}</dd></div>
+        <div><dt>Bouts</dt><dd class="num">{{ n_fight }}</dd></div>
+        <div><dt>Personal bests</dt><dd class="num">{{ n_pb }}</dd></div>
+        <div><dt>Km raced</dt><dd class="num">{{ km | round: 1 }}</dd></div>
+      </dl>
+      {%- endif %}
+    </div>
+    <div class="banner-sword" aria-hidden="true">{% include sword-mark.svg %}</div>
+  </header>
+
+  <section class="field" aria-labelledby="field-title">
+    <p class="section-no">I</p>
+    <h2 id="field-title">Events &amp; bouts</h2>
+    <p class="section-intro">Organised races and fights I've lined up for.</p>
+    <div class="blade">
+      <div class="blade-hilt" aria-hidden="true">{% include sword-hilt.svg %}</div>
+      {%- if ev.size > 0 %}
+      <ol class="blade-list">
+        {%- for key in ev %}{%- assign part = key | split: "|" -%}{%- assign i = part[2] | plus: 0 -%}
+        {%- if part[1] == "p" -%}{%- assign e = picks[i] -%}{%- assign sid = e.strava_id | append: "" -%}{%- assign s = acts[sid] -%}{%- assign asid = "" -%}
+        {%- else -%}{%- assign e = nil -%}{%- assign asid = auto[i].strava_id -%}{%- assign s = acts[asid] -%}{%- endif -%}{%- assign k = part[3] %}
+        <li>{% include fitness-card.html e=e s=s kind=k sid=asid %}</li>
+        {%- endfor %}
+      </ol>
+      {%- else %}
+      <p class="blade-empty">No events on the record yet. The next start line is coming.</p>
+      {%- endif %}
+    </div>
+  </section>
+
+  <section class="feats" aria-labelledby="feats-title">
+    <p class="section-no">II</p>
+    <h2 id="feats-title">Feats</h2>
+    <p class="section-intro">Personal bests, long days and milestones from training.</p>
+    {%- if ft.size > 0 %}
+    <div class="feat-grid">
+      {%- for key in ft %}{%- assign part = key | split: "|" -%}{%- assign i = part[2] | plus: 0 -%}
+      {%- if part[1] == "p" -%}{%- assign e = picks[i] -%}{%- assign sid = e.strava_id | append: "" -%}{%- assign s = acts[sid] -%}{%- assign asid = "" -%}
+      {%- else -%}{%- assign e = nil -%}{%- assign asid = auto[i].strava_id -%}{%- assign s = acts[asid] -%}{%- endif -%}{%- assign k = part[3] %}
+      {% include fitness-card.html e=e s=s kind=k sid=asid %}
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <div class="feat-grid feat-empty" aria-hidden="true"><div></div><div></div><div></div></div>
+    <p class="feats-empty-note">Nothing posted yet.</p>
+    {%- endif %}
+  </section>
+
+  <p class="fitness-foot">Only events I've entered and moments I've picked appear here. Numbers and photos come from Strava{% if site.data.strava.updated %}, last checked <span class="num">{{ site.data.strava.updated | date: "%-d %b %Y" }}</span>{% endif %}.</p>
+</div>

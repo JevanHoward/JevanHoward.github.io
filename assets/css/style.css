@@ -954,3 +954,157 @@ body.theme-reading { --paper: #f5efe3; --shelf: #8a6744; }
   .now-book { grid-template-columns: 130px 1fr; gap: 16px; }
   .now-book .book-title { font-size: 1.3rem; }
 }
+
+/* ---------- Fitness: forged steel and a low forge light ----------
+   The sword is the About page's longsword (scripts/sword_mark.py). It stands
+   in the banner, and its hilt tops the Events timeline, whose blade is drawn
+   below in CSS so it runs as long as the list. Cinzel is loaded only here. */
+body.theme-fitness {
+  --paper: #131416; --paper-2: #1c1d20; --ink: #ebe6dc; --muted: #aaa294;
+  --contour: #6b6458; --sea: #d0a15e; --seal: #b8513a; --rule: #34322e;
+  --accent: #d0a15e; --accent-dark: #efc98e;
+  --steel: #9aa2a8; --steel-dark: #4c5257; --ember: #b8513a; --bronze: #d0a15e;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --display-sc: var(--display);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 50% 115%, rgba(184, 81, 58, .16), transparent 55%),
+    radial-gradient(ellipse at 50% -20%, rgba(154, 162, 168, .10), transparent 60%),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, .012) 0 1px, transparent 1px 4px);
+  background-attachment: fixed;
+}
+.theme-fitness .site-header { border-bottom: 1px solid var(--rule); box-shadow: 0 1px 0 rgba(208, 161, 94, .18); }
+.theme-fitness .site-footer { border-top: 1px solid var(--rule); }
+.theme-fitness .brand { font-family: var(--display); font-weight: 600; letter-spacing: .06em; font-size: 1.15rem; }
+.theme-fitness .brand-mark { stroke: var(--bronze); }
+.theme-fitness .brand-mark .bm-star { fill: var(--bronze); }
+.theme-fitness .site-nav a { font-family: var(--display); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; }
+.theme-fitness .site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--bronze); }
+.theme-fitness h1, .theme-fitness h2, .theme-fitness h3 { font-family: var(--display); font-weight: 600; letter-spacing: .02em; }
+.theme-fitness .sword .sword-shape { fill: var(--steel); }
+.theme-fitness .sword .sword-detail { stroke: #2b2d30; fill: none; }
+
+.banner-fitness {
+  min-height: 340px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 24px;
+  background:
+    radial-gradient(ellipse at 84% 62%, rgba(208, 161, 94, .20), transparent 42%),
+    linear-gradient(to bottom, #1d1e21, #151618);
+  border: 1px solid var(--rule);
+  outline: 1px solid rgba(208, 161, 94, .35); outline-offset: 5px;
+}
+.banner-fitness::before {  /* engraved corners */
+  content: ""; position: absolute; inset: 12px; pointer-events: none;
+  background:
+    linear-gradient(var(--bronze), var(--bronze)) top left / 26px 1px no-repeat,
+    linear-gradient(var(--bronze), var(--bronze)) top left / 1px 26px no-repeat,
+    linear-gradient(var(--bronze), var(--bronze)) top right / 26px 1px no-repeat,
+    linear-gradient(var(--bronze), var(--bronze)) top right / 1px 26px no-repeat,
+    linear-gradient(var(--bronze), var(--bronze)) bottom left / 26px 1px no-repeat,
+    linear-gradient(var(--bronze), var(--bronze)) bottom left / 1px 26px no-repeat,
+    linear-gradient(var(--bronze), var(--bronze)) bottom right / 26px 1px no-repeat,
+    linear-gradient(var(--bronze), var(--bronze)) bottom right / 1px 26px no-repeat;
+  opacity: .6;
+}
+.banner-fitness .kicker { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .3em; font-size: .8rem; color: var(--bronze); }
+.banner-fitness h1 { color: var(--ink); font-size: clamp(2.4rem, 5.4vw, 4rem); letter-spacing: .03em; text-shadow: 0 2px 0 #000; }
+.banner-fitness .deck { margin: 14px 0 0; max-width: 34em; color: var(--muted); font-size: 1.08rem; }
+.tally { display: flex; flex-wrap: wrap; gap: 18px 0; margin: 28px 0 0; }
+.tally div { padding: 0 22px; border-left: 1px solid rgba(208, 161, 94, .4); }
+.tally div:first-child { padding-left: 0; border-left: 0; }
+.tally dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
+.tally dd { margin: 2px 0 0; font-family: var(--display); font-size: 1.9rem; font-weight: 600; color: var(--ink); line-height: 1.1; }
+.banner-sword { align-self: stretch; display: flex; justify-content: center; align-items: center; }
+.banner-sword .sword-mark { height: 300px; width: auto; filter: drop-shadow(0 0 18px rgba(208, 161, 94, .25)) drop-shadow(0 6px 6px rgba(0, 0, 0, .6)); }
+
+.fitness-page section { margin-top: 64px; }
+.section-no { margin: 0; font-family: var(--display); font-weight: 600; color: var(--bronze); letter-spacing: .2em; }
+.fitness-page h2 { margin: 2px 0 6px; font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
+.section-intro { margin: 0 0 30px; color: var(--muted); }
+
+/* Events and bouts: a timeline down the sword's blade */
+.blade { position: relative; padding-top: 104px; }
+.blade-hilt { position: absolute; top: 0; left: 50%; width: 86px; margin-left: -43px; }
+.blade-hilt svg { display: block; width: 100%; height: auto; }
+.blade::before {  /* the blade, tapering to a point at the bottom */
+  content: ""; position: absolute; top: 80px; bottom: 0; left: 50%; width: 13px; margin-left: -6.5px;
+  background: linear-gradient(to right, var(--steel-dark), #c9cfd3 46%, #868e94 54%, #3f4448);
+  clip-path: polygon(0 0, 100% 0, 74% calc(100% - 44px), 50% 100%, 26% calc(100% - 44px));
+}
+.blade::after {  /* the fuller */
+  content: ""; position: absolute; top: 84px; left: 50%; width: 2px; margin-left: -1px;
+  height: min(46%, 420px); background: linear-gradient(to bottom, #3a3f43, transparent);
+}
+.blade-list { list-style: none; margin: 0; padding: 0 0 72px; display: flex; flex-direction: column; gap: 30px; position: relative; z-index: 1; }
+.blade-list > li { position: relative; width: calc(50% - 46px); }
+.blade-list > li:nth-child(odd) { margin-right: auto; }
+.blade-list > li:nth-child(even) { margin-left: auto; }
+.blade-list > li::before {  /* a stud on the blade */
+  content: ""; position: absolute; top: 30px; width: 11px; height: 11px;
+  background: var(--bronze); transform: rotate(45deg); box-shadow: 0 0 10px rgba(208, 161, 94, .6);
+}
+.blade-list > li::after {  /* the line from the card to the blade */
+  content: ""; position: absolute; top: 35px; width: 40px; height: 1px; background: rgba(208, 161, 94, .5);
+}
+.blade-list > li:nth-child(odd)::before { right: -51.5px; }
+.blade-list > li:nth-child(odd)::after { right: -40px; }
+.blade-list > li:nth-child(even)::before { left: -51.5px; }
+.blade-list > li:nth-child(even)::after { left: -40px; }
+.blade-empty { position: relative; z-index: 1; width: calc(50% - 46px); padding: 22px 0 120px; color: var(--muted); font-style: italic; }
+
+/* the cards, like engraved plates */
+.feat {
+  position: relative; overflow: hidden;
+  background: linear-gradient(to bottom, #1e1f22, #17181a);
+  border: 1px solid #3a3731; border-top: 2px solid var(--bronze);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+}
+.feat.is-featured { outline: 1px solid rgba(208, 161, 94, .55); outline-offset: 3px; }
+.feat-fight { border-top-color: var(--ember); }
+.feat-body { padding: 18px 20px 20px; }
+.feat-meta { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: .88rem; color: var(--muted); }
+.feat-kind { font-family: var(--display); font-weight: 700; font-size: .74rem; text-transform: uppercase; letter-spacing: .16em; color: var(--bronze); }
+.feat-fight .feat-kind { color: #e07a60; }
+.feat-pb .feat-kind { color: #e8c46e; }
+.feat-sport::before { content: "·"; margin-right: 12px; }
+.feat-title { margin: 0; font-size: 1.3rem; line-height: 1.25; color: var(--ink); }
+.feat-event { margin: 4px 0 0; color: var(--muted); }
+.feat-result { margin: 8px 0 0; font-weight: 600; color: var(--ink); }
+.feat-result::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 9px 2px 0; background: var(--bronze); transform: rotate(45deg); }
+.feat-stats { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+.feat-stats dt { font-size: .68rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.feat-stats dd { margin: 0; color: var(--ink); }
+.feat-efforts { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.feat-efforts li { font-size: .85rem; padding: 2px 9px; border: 1px solid rgba(232, 196, 110, .45); color: #e8c46e; }
+.feat-efforts li::before { content: "Best "; color: var(--muted); }
+.feat-note { margin: 12px 0 0; color: var(--muted); font-style: italic; }
+.feat-links { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; }
+.feat-photos { display: grid; gap: 2px; background: #0c0c0d; }
+.feat-photos img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 10; filter: saturate(.85) contrast(1.05); transition: filter .3s; }
+.feat:hover .feat-photos img { filter: none; }
+.feat-photos-2 { grid-template-columns: 1fr 1fr; }
+.feat-photos-2 img { aspect-ratio: 4 / 3; }
+.feat-photos-3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+.feat-photos-3 img:first-child { grid-row: span 2; aspect-ratio: auto; }
+.feat-photos-3 img:not(:first-child) { aspect-ratio: 4 / 3; }
+
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; align-items: start; }
+.feat-empty div { height: 170px; border: 1px dashed var(--rule); border-top: 2px solid rgba(208, 161, 94, .3); }
+.feats-empty-note { color: var(--muted); font-style: italic; }
+.fitness-foot { margin: 56px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; max-width: var(--measure); }
+
+@media (max-width: 900px) {
+  .blade { padding-top: 66px; }
+  .blade-hilt { left: 0; margin-left: 0; width: 56px; }
+  .blade::before { left: 28px; top: 52px; width: 9px; margin-left: -4.5px; }
+  .blade::after { left: 28px; top: 56px; }
+  .blade-list > li, .blade-list > li:nth-child(odd), .blade-list > li:nth-child(even), .blade-empty { width: auto; margin: 0 0 0 58px; }
+  .blade-list > li:nth-child(n)::before { left: -35.5px; right: auto; }
+  .blade-list > li:nth-child(n)::after { left: -24px; right: auto; width: 24px; }
+}
+@media (max-width: 720px) {
+  .banner-fitness { grid-template-columns: minmax(0, 1fr) 64px; min-height: 0; gap: 8px; }
+  .banner-sword .sword-mark { height: 220px; }
+  .tally div { padding: 0 14px; }
+  .tally dd { font-size: 1.5rem; }
+}

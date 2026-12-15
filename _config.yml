@@ -34,6 +34,8 @@ nav:
     url: /blog/
   - name: Reading
     url: /reading/
+  - name: Fitness
+    url: /fitness/
   - name: About
     url: /about/
 

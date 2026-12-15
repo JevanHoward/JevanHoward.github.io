@@ -1,0 +1,38 @@
+# The Fitness tab: the races, fights and moments you choose to show.
+# Nothing from Strava appears unless you pick it, here or with a tag on Strava.
+#
+# Two ways to put something on the tab:
+#   1. On Strava, mark a run or ride as a Race, or add a tag to its title or
+#      description: #race  #fight  #pb  #longrun  #feat  (the tag says which
+#      kind it is; it is hidden on the site). The Strava job picks it up.
+#   2. Add an entry below. Give its strava_id to fill in the numbers and
+#      photos from Strava, or type everything yourself (works without Strava).
+#
+# Fields (only title and date are needed when there's no strava_id):
+#   title:       "Kingston City Run 5K"
+#   date:        2026-11-29            (YYYY-MM-DD)
+#   kind:        event | fight | pb | long-run | achievement | feat
+#                (events and fights go under "Events & bouts"; the rest
+#                 under "Feats")
+#   sport:       Run, Martial arts, Ride ...
+#   event:       the organised event's name, if it isn't the title
+#   result:      "Finished 12th of 230", "Win by decision", "Bronze"
+#   distance_km: 5
+#   time:        "24:10"               (h:mm:ss or m:ss)
+#   pace:        "4:50 /km"
+#   strava_id:   12345678901           (the number at the end of the activity's Strava link)
+#   photo:       /assets/img/fitness/medal.jpg   (or photos: [list])
+#   files:       [{label: "Finisher certificate", url: /assets/img/fitness/cert.pdf}]
+#   note:        one or two lines in your own words
+#   featured:    true                  (pins it to the top of its section)
+#   hidden:      true                  (with strava_id: keep a tagged or Race activity off the site)
+#
+# Example:
+# - title: "Kingston City Run 5K"
+#   date: 2026-11-29
+#   kind: event
+#   sport: Run
+#   result: "Finished 12th of 230"
+#   distance_km: 5
+#   time: "24:10"
+[]
