@@ -26,18 +26,18 @@ nav:
     url: /
   - name: Projects
     url: /projects/
+  - name: Press
+    url: /press/
   - name: Builds
     url: /builds/
   - name: Photos
     url: /photos/
   - name: Blog
     url: /blog/
-  - name: Reading
-    url: /reading/
-  - name: Press
-    url: /press/
   - name: Fitness
     url: /fitness/
+  - name: Reading
+    url: /reading/
   - name: About
     url: /about/
 
