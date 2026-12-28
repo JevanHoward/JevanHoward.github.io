@@ -220,3 +220,4 @@ there are public posts, the section shows three empty frames.
 - **Posts must be public.** Only public posts appear in the Pixelfed feed.
 - GitHub pauses scheduled jobs in a repository that has had no activity for 60 days. If the photos
   stop updating, open the Actions tab and re-enable the workflow.
+Maintained by Jevan Howard
