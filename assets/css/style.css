@@ -132,7 +132,7 @@ h2 { font-size: 1.75rem; margin: 0 0 1rem; }
 h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
 
 .prose { font-size: 1.08rem; line-height: 1.75; max-width: var(--measure); }
-.prose p { margin: 0 0 1.1em; text-wrap: pretty; }
+.prose p { margin: 0 0 1.1em; }
 
 /* ---------- Buttons ---------- */
 .btn {
