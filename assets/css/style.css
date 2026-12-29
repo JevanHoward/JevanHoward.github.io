@@ -760,6 +760,7 @@ main { padding-bottom: 96px; }
   .tree-silver, .tree-gold { opacity: 0.38; }
   .sheet-collar .dec { display: block; margin-left: 0; }
   .banner { min-height: 200px; }
+  .circuits { opacity: .55; }  /* the board runs right behind the heading here */
   .banner-about { grid-template-columns: 1fr; }
   .banner-about .banner-art { order: -1; height: 250px; margin-top: 12px; }
   .banner-about .banner-text { padding-bottom: 28px; }
@@ -800,7 +801,7 @@ body.theme-projects {
 }
 .theme-projects main, .theme-projects .site-footer { position: relative; z-index: 1; }
 .theme-projects .site-header { border-bottom: 1px solid var(--rule); }
-.theme-projects .site-footer { background: rgba(15, 26, 28, .82); border-top: 1px solid var(--rule); }
+.theme-projects .site-footer { background: linear-gradient(to right, transparent, rgba(15, 26, 28, .82) 13%, rgba(15, 26, 28, .82) 87%, transparent); border-top: 1px solid var(--rule); }
 .theme-projects h1, .theme-projects h2 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.01em; }
 .theme-projects .intro { color: var(--muted); }
 .theme-projects .banner-projects {
@@ -1294,7 +1295,7 @@ body.theme-press {
 
 /* a clipping */
 .clip { margin: 0; }
-.clip[hidden] { display: none; }
+.clip[hidden] { display: none !important; }  /* the lead story's grid would win otherwise */
 .clip-kicker {
   margin: 0 0 6px; font-family: var(--sans); font-stretch: 75%; font-weight: 700; font-size: .76rem;
   text-transform: uppercase; letter-spacing: .12em; color: var(--seal);
