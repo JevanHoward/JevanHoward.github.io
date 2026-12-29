@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="color-scheme: dark">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.className = "js"</script>
+  <script>document.documentElement.className = "js"; try { if (localStorage.getItem("motion") === "off") document.documentElement.className += " still"; } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Jevan Howard</title>
   <meta name="description" content="GIS, remote sensing, and disaster-risk projects by Jevan Howard.">
-  <meta name="theme-color" content="#f2ede1">
+  <meta name="theme-color" content="#0f1a1c">
   <link rel="icon" href="../favicon.ico" sizes="32x32">
   <link rel="icon" href="../assets/img/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png">
@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="../assets/css/style.css?v=1798570656">
-  <script src="../assets/js/site.js?v=1798570656" defer></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=1798585033">
+  <script src="../assets/js/site.js?v=1798585033" defer></script>
 </head>
 <body class="theme-projects">
   <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
       <a class="brand" href="../index.html">
         <svg class="brand-mark" viewBox="40 40 1852 1852" aria-hidden="true" focusable="false"><circle class="sg-line" cx="966" cy="966" r="880"/><circle class="sg-bead" cx="966" cy="966" r="800"/><circle class="sg-line" cx="966" cy="966" r="722"/><path class="sg-body" d="M470 640L1215 1510C1290 1600 1400 1680 1505 1750C1480 1650 1400 1540 1270 1385L570 560Z"/><path class="sg-body" d="M765 560C780 510 870 510 895 535L800 645C800 610 790 590 765 560Z"/><path class="sg-body" d="M800 1090C780 1260 820 1420 905 1580L935 1615L1015 1530C930 1420 880 1250 895 1010Z"/><path class="sg-fine" d="M1005 870V1500M1105 870V1385M1195 890V1235M1277 885V1100"/><path class="sg-body" d="M935 1615L1040 1640L1165 1610L1470 945L1370 915Z"/><path class="sg-body" d="M1050 815L1140 715C1190 780 1240 800 1310 780C1400 730 1490 750 1495 890L1470 945L1370 915C1420 850 1390 825 1340 850C1250 915 1140 910 1050 815Z"/><path class="sg-body" d="M905 1580L1040 1640L1175 1605L1185 1670L1020 1712L850 1665L855 1605Z"/><path class="sg-fine" d="M1040 1640L1425 935"/><path class="sg-body" d="M255 370L330 322L505 515L415 590Z"/><path class="sg-fine" d="M310 440L395 390M365 510L450 455"/><path class="sg-body" d="M640 402L705 470C610 510 550 560 525 635C455 645 385 690 345 790L275 710C360 690 420 640 455 575C530 555 590 500 640 402Z"/><circle class="sg-body" cx="238" cy="292" r="76"/><circle class="sg-dot" cx="238" cy="292" r="26"/><path class="sg-body" d="M410 1520C430 1410 480 1300 545 1205C520 1130 575 1100 590 1060C560 980 590 900 640 870C650 780 720 690 795 650C810 570 890 490 990 445C1040 390 1100 350 1155 322L1140 365C1210 290 1320 240 1425 235C1425 330 1380 430 1305 488L1338 480C1300 560 1240 600 1165 612L1230 610C1190 700 1130 760 1060 795C1020 870 960 940 900 990C880 1040 840 1070 790 1080L845 1095C780 1150 700 1170 625 1172C590 1290 540 1360 512 1430C480 1470 440 1495 410 1520Z"/><path class="sg-fine" d="M430 1480C540 1240 760 900 1390 275"/><path class="sg-fine" d="M740 990L930 930M905 785L1130 690M1060 625L1260 550M690 850L720 985M850 640L890 780M1040 470L1050 610"/></svg>
 
-        <span>Jevan Howard</span>
+        <span translate="no">Jevan Howard</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -107,12 +107,17 @@
     if (!hud || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     var lat = hud.querySelector(".hud-lat"), lon = hud.querySelector(".hud-lon");
     hud.classList.add("live");
+    var across = hud.querySelector(".hud-h"), down = hud.querySelector(".hud-v"), x, y, queued = false;
+    function draw() {  // once per frame, however fast the pointer moves
+      queued = false;
+      across.style.transform = "translateY(" + y + "px)";
+      down.style.transform = "translateX(" + x + "px)";
+      lat.textContent = (18.55 - (y / window.innerHeight) * 0.85).toFixed(4) + "° N";
+      lon.textContent = (78.4 - (x / window.innerWidth) * 2.2).toFixed(4) + "° W";
+    }
     window.addEventListener("pointermove", function (e) {
-      var w = window.innerWidth, h = window.innerHeight;
-      hud.style.setProperty("--x", e.clientX + "px");
-      hud.style.setProperty("--y", e.clientY + "px");
-      lat.textContent = (18.55 - (e.clientY / h) * 0.85).toFixed(4) + "° N";
-      lon.textContent = (78.4 - (e.clientX / w) * 2.2).toFixed(4) + "° W";
+      x = e.clientX; y = e.clientY;
+      if (!queued) { queued = true; requestAnimationFrame(draw); }
     }, { passive: true });
   })();
 </script>
@@ -122,6 +127,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>&copy; 2026 Jevan Howard</p>
+      <p><button class="motion-toggle" type="button" hidden>Pause motion</button></p>
       <p class="build num">Last built 2026-12-29</p>
       <p class="footer-links">
         <a href="https://www.linkedin.com/in/jevan-howard-57823a178/">LinkedIn</a>
