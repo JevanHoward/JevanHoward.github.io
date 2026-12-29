@@ -1,12 +1,25 @@
+{%- comment -%} The browser's own bars take each theme's page colour (--paper in style.css), and dark themes get dark scrollbars. {%- endcomment -%}
+{%- assign bar = "#f2ede1" -%}{%- assign dark = false -%}
+{%- case page.theme -%}
+  {%- when "projects" -%}{%- assign bar = "#0f1a1c" -%}{%- assign dark = true -%}
+  {%- when "builds" -%}{%- assign bar = "#0b0a12" -%}{%- assign dark = true -%}
+  {%- when "astro" -%}{%- assign bar = "#070b18" -%}{%- assign dark = true -%}
+  {%- when "fitness" -%}{%- assign bar = "#131416" -%}{%- assign dark = true -%}
+  {%- when "press" -%}{%- assign bar = "#eeeae0" -%}
+  {%- when "blog" -%}{%- assign bar = "#f7f2e7" -%}
+  {%- when "reading" -%}{%- assign bar = "#f5efe3" -%}
+  {%- when "nature" -%}{%- assign bar = "#f1eee0" -%}
+  {%- when "fauna" -%}{%- assign bar = "#ebe4cf" -%}
+{%- endcase -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"{% if dark %} style="color-scheme: dark"{% endif %}>
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.className = "js"</script>
+  <script>document.documentElement.className = "js"; try { if (localStorage.getItem("motion") === "off") document.documentElement.className += " still"; } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} · {{ site.tagline }}{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
-  <meta name="theme-color" content="#f2ede1">
+  <meta name="theme-color" content="{{ bar }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
   <link rel="icon" href="{{ '/assets/img/icons/icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ '/assets/img/icons/apple-touch-icon.png' | relative_url }}">
@@ -26,7 +39,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="{{ '/' | relative_url }}">
         {% include sigil.svg %}
-        <span>{{ site.title }}</span>
+        <span translate="no">{{ site.title }}</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -42,6 +55,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}</p>
+      <p><button class="motion-toggle" type="button" hidden>Pause motion</button></p>
       <p class="build num">Last built {{ site.time | date: '%Y-%m-%d' }}</p>
       <p class="footer-links">
         {% if site.social.linkedin and site.social.linkedin != "" %}<a href="{{ site.social.linkedin }}">LinkedIn</a>{% endif %}

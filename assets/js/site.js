@@ -1,13 +1,17 @@
-/* The site's one script. No libraries: about 4 KB, loaded after the page.
+/* The site's one script. No libraries: about 5 KB, loaded after the page.
    1. The menu button on phones.
    2. The home page's trail: a dotted route drawn down the page, with a
       leaf drifting down it that comes to rest under two young trees.
    3. The project's data layers, which lift apart when they come into view.
+   4. The footer's "Pause motion" switch, which the browser remembers.
    With JavaScript off, the menu is open, the route is a plain dotted line and
    the layers are already apart. With reduced motion on, nothing moves. */
 (function () {
   "use strict";
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var root = document.documentElement;
+  var asked = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // true when the device asks for less motion, or the footer's switch is off
+  function still() { return asked.matches || root.classList.contains("still"); }
 
   /* ---- 1. menu ---- */
   var toggle = document.querySelector(".nav-toggle");
@@ -22,6 +26,10 @@
     document.addEventListener("click", function (e) {
       if (toggle.getAttribute("aria-expanded") === "true" && !e.target.closest(".site-header")) setMenu(false);
     });
+    // tabbing on past the last link closes it, so it never covers what's in focus
+    document.querySelector(".site-header").addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setMenu(false); toggle.focus(); }
     });
@@ -30,7 +38,7 @@
   /* ---- 3. layers ---- */
   var stacks = document.querySelectorAll(".layers");
   if (stacks.length) {
-    if (!("IntersectionObserver" in window) || still.matches) {
+    if (!("IntersectionObserver" in window) || still()) {
       stacks.forEach(function (s) { s.classList.add("is-open"); });
     } else {
       var seen = new IntersectionObserver(function (entries) {
@@ -40,6 +48,23 @@
       }, { threshold: 0.3 });
       stacks.forEach(function (s) { seen.observe(s); });
     }
+  }
+
+  /* ---- 4. pause motion ---- */
+  var pause = document.querySelector(".motion-toggle");
+  if (pause) {
+    var label = function () {
+      pause.textContent = root.classList.contains("still") ? "Play motion" : "Pause motion";
+      pause.hidden = asked.matches;  // nothing is moving already
+    };
+    pause.addEventListener("click", function () {
+      var off = root.classList.toggle("still");
+      try { localStorage.setItem("motion", off ? "off" : "on"); } catch (e) {}
+      label();
+      root.dispatchEvent(new Event("motionchange"));
+    });
+    if (asked.addEventListener) asked.addEventListener("change", label);
+    label();
   }
 
   /* ---- 2. trail ---- */
@@ -96,10 +121,10 @@
 
   function march() {
     queued = false;
-    var goal = still.matches ? end : Math.max(0, Math.min(end, window.scrollY + window.innerHeight * 0.62 - top));
+    var goal = still() ? end : Math.max(0, Math.min(end, window.scrollY + window.innerHeight * 0.62 - top));
     if (Math.abs(goal - last) < 0.5) return;
     // glide after the scroll rather than sticking to it; the first time, just be there
-    var y = last < 0 || still.matches || Math.abs(goal - last) < 1 ? goal : last + (goal - last) * 0.14;
+    var y = last < 0 || still() || Math.abs(goal - last) < 1 ? goal : last + (goal - last) * 0.14;
     last = y;
     if (y !== goal) onScroll();
     ink.style.clipPath = "inset(0 -30px " + (height - y).toFixed(1) + "px -30px)";
@@ -127,5 +152,6 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   if ("ResizeObserver" in window) new ResizeObserver(function () { requestAnimationFrame(chart); }).observe(trail);
   else window.addEventListener("resize", chart);
-  if (still.addEventListener) still.addEventListener("change", chart);
+  if (asked.addEventListener) asked.addEventListener("change", chart);
+  root.addEventListener("motionchange", chart);
 })();

@@ -14,7 +14,7 @@ theme: builds
       <h1 class="glitch" data-text="Builds">Builds</h1>
     </div>
   </header>
-  <p class="intro">Hardware builds, mods, repairs and upgrades: what went in, what broke, and what I'd do differently.</p>
+  <p class="intro">Hardware builds, mods, repairs and upgrades: what went in, what broke, and what I’d do differently.</p>
 
   <!-- Each build is a Markdown file in the _builds folder.
        Copy _builds/2026-01-01-build-template.md to start a new one. -->
@@ -31,14 +31,14 @@ theme: builds
           {% if build.status %}<span class="chip chip-status">{{ build.status | escape }}</span>{% endif %}
         </p>
         <h2><a href="{{ build.url | relative_url }}">{{ build.title | escape }}</a></h2>
-        {% if build.summary %}<p class="excerpt">{{ build.summary | escape }}</p>{% else %}<p class="excerpt">{{ build.excerpt | strip_html | truncate: 180 }}</p>{% endif %}
+        {% if build.summary %}<p class="excerpt">{{ build.summary | escape }}</p>{% else %}<p class="excerpt">{{ build.excerpt | strip_html | normalize_whitespace | truncatewords: 30, "…" }}</p>{% endif %}
       </div>
     </li>
     {% endfor %}
   </ul>
   {% else %}
   <div class="build-empty">
-    <p class="num">&gt; scanning bench... 0 builds found<span class="cursor" aria-hidden="true"></span></p>
+    <p class="num">&gt; scanning bench… 0 builds found<span class="cursor" aria-hidden="true"></span></p>
     <p>The first build log goes up here soon.</p>
   </div>
   {% endif %}

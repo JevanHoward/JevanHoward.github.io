@@ -43,12 +43,17 @@ theme: projects
     if (!hud || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     var lat = hud.querySelector(".hud-lat"), lon = hud.querySelector(".hud-lon");
     hud.classList.add("live");
+    var across = hud.querySelector(".hud-h"), down = hud.querySelector(".hud-v"), x, y, queued = false;
+    function draw() {  // once per frame, however fast the pointer moves
+      queued = false;
+      across.style.transform = "translateY(" + y + "px)";
+      down.style.transform = "translateX(" + x + "px)";
+      lat.textContent = (18.55 - (y / window.innerHeight) * 0.85).toFixed(4) + "° N";
+      lon.textContent = (78.4 - (x / window.innerWidth) * 2.2).toFixed(4) + "° W";
+    }
     window.addEventListener("pointermove", function (e) {
-      var w = window.innerWidth, h = window.innerHeight;
-      hud.style.setProperty("--x", e.clientX + "px");
-      hud.style.setProperty("--y", e.clientY + "px");
-      lat.textContent = (18.55 - (e.clientY / h) * 0.85).toFixed(4) + "° N";
-      lon.textContent = (78.4 - (e.clientX / w) * 2.2).toFixed(4) + "° W";
+      x = e.clientX; y = e.clientY;
+      if (!queued) { queued = true; requestAnimationFrame(draw); }
     }, { passive: true });
   })();
 </script>

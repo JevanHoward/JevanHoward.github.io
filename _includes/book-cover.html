@@ -8,7 +8,7 @@
 {%- assign saved = site.data.book_covers[key] -%}
 {%- assign isbn = bk.isbn | default: "" | append: "" | remove: "-" | remove: " " -%}
 <div class="cover">
-  <span class="cover-fallback" aria-hidden="true"><span>{{ bk.title | escape }}</span><span>{{ bk.author | escape }}</span></span>
+  <span class="cover-fallback" aria-hidden="true"><span>{{ bk.title | escape | replace: "&#39;", "’" }}</span><span>{{ bk.author | escape }}</span></span>
   {%- if bk.cover and bk.cover != "" %}
   <img src="{{ bk.cover | escape }}" alt="Cover of {{ bk.title | escape }}" loading="lazy" decoding="async">
   {%- elsif saved and saved.cover %}

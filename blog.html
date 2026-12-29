@@ -31,8 +31,8 @@ theme: blog
     <li class="entry">
       <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
       <div class="entry-body">
-        <h3 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-        {% if post.excerpt %}<p class="entry-excerpt">{{ post.excerpt | strip_html | strip | truncate: 200 }}</p>{% endif %}
+        <h3 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title | replace: "'", "’" }}</a></h3>
+        {% if post.excerpt %}<p class="entry-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 34, "…" }}</p>{% endif %}
         <p class="entry-meta">{{ minutes }} min read</p>
       </div>
     </li>

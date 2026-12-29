@@ -19,10 +19,10 @@ layout: default
 
       <div class="sheet-body">
         <div class="title-row">
-          <h1 id="hero-title" class="title">Jevan Howard</h1>
+          <h1 id="hero-title" class="title" translate="no">Jevan Howard</h1>
           <span class="brain-by-name">{% include brain-small.svg %}</span>
         </div>
-        <p class="lead">GIS professional with 5+ years' experience, specializing in disaster risk and environmental monitoring across the Caribbean. Currently completing an MSc in Natural Resource Management (Disaster Risk Management).</p>
+        <p class="lead">GIS professional with 5+&nbsp;years’ experience, specializing in disaster risk and environmental monitoring across the Caribbean. Currently completing an MSc in Natural Resource Management (Disaster Risk Management).</p>
         <p class="actions">
           <a class="btn" href="{{ '/projects/' | relative_url }}">View projects</a>
           <a class="btn btn-quiet" href="{{ '/about/' | relative_url }}">About me</a>
@@ -79,7 +79,7 @@ layout: default
     <div class="bench-text">
       <p class="port-meta num"><time datetime="{{ build.date | date_to_xmlschema }}">{{ build.date | date: "%b %-d, %Y" }}</time>{% if build.kind %}<span>{{ build.kind | escape }}</span>{% endif %}{% if build.status %}<span>{{ build.status | escape }}</span>{% endif %}</p>
       <h3><a href="{{ build.url | relative_url }}">{{ build.title | escape }}</a></h3>
-      {% if build.summary %}<p>{{ build.summary | escape }}</p>{% else %}<p>{{ build.excerpt | strip_html | truncatewords: 30 }}</p>{% endif %}
+      {% if build.summary %}<p>{{ build.summary | escape }}</p>{% else %}<p>{{ build.excerpt | strip_html | normalize_whitespace | truncatewords: 30, "…" }}</p>{% endif %}
     </div>
   </article>
   {% else %}
@@ -107,9 +107,9 @@ layout: default
     {% if img != "" %}<figure class="cutting-img">{% if link != "" %}<a href="{{ link | escape }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% endif %}<img src="{{ img | escape }}" alt="" loading="lazy" decoding="async">{% if link != "" %}</a>{% endif %}</figure>{% endif %}
     <div class="cutting-text">
       <p class="port-meta"><time datetime="{{ clip.date | date: '%Y-%m-%d' }}">{{ clip.date | date: "%b %-d, %Y" }}</time>{% if clip.type %}<span>{{ clip.type | escape }}</span>{% endif %}{% if clip.role and clip.role != "" %}<span>{{ clip.role | escape }}</span>{% endif %}</p>
-      <h3>{% if link != "" %}<a href="{{ link | escape }}" target="_blank" rel="noopener">{{ clip.title | escape }}</a>{% else %}{{ clip.title | escape }}{% endif %}</h3>
+      <h3>{% if link != "" %}<a href="{{ link | escape }}" target="_blank" rel="noopener">{{ clip.title | escape | replace: "&#39;", "’" }}</a>{% else %}{{ clip.title | escape | replace: "&#39;", "’" }}{% endif %}</h3>
       <p class="cutting-outlet">{{ clip.outlet | escape }}</p>
-      {% if clip.summary and clip.summary != "" %}<p>{{ clip.summary | escape }}</p>{% endif %}
+      {% if clip.summary and clip.summary != "" %}<p>{{ clip.summary | escape | replace: "&#39;", "’" }}</p>{% endif %}
       {% if link != "" %}<p><a href="{{ link | escape }}" target="_blank" rel="noopener">{{ verb }} {{ clip.outlet | escape }}<span aria-hidden="true">&#160;↗</span></a></p>{% endif %}
     </div>
   </article>
@@ -125,7 +125,7 @@ layout: default
   {% if post %}
   <article class="leaf">
     <p class="port-meta num"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></p>
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape | replace: "&#39;", "’" }}</a></h3>
     <p class="leaf-opening">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 38, "…" }}</p>
   </article>
   {% else %}

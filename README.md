@@ -25,7 +25,7 @@ You only edit text files; GitHub turns them into a website.
 | `_posts/` | Your blog posts. One Markdown file per post. |
 | `_layouts/` | The shared page frame (header/footer). Rarely needs editing. |
 | `assets/css/style.css` | Colors and styling. The color variables are at the top. |
-| `assets/js/site.js` | The site's one script, with no libraries: the phone menu, the home page's route and leaf, and the data layers that lift apart. With "reduce motion" on, nothing moves; with JavaScript off, everything still shows. |
+| `assets/js/site.js` | The site's one script, with no libraries: the phone menu, the home page's route and leaf, the data layers that lift apart, and the footer's "Pause motion" switch. With "reduce motion" on, nothing moves; with JavaScript off, everything still shows. |
 | `_includes/` | The drawings: the home map's contours, trees, brain (circuits and branches) and compass, the Projects circuit board, the album and Builds banners, the About trees with the sword, the leaf on the home page's route (`leaf.svg`), and the project data layers (`layer-sheet.html`). |
 | `_includes/sigil.svg`, `favicon.ico`, `assets/img/icons/` | Your logo, the warrior poet sigil: the small drawing beside your name, the browser tab icon, and the pictures phones use on the home screen. |
 | `_data/reading.yml` | Your books, for the Reading tab. You edit this one. |

@@ -17,7 +17,7 @@ theme: reading
   <header class="reading-head">
     <p class="kicker kicker-plain">On the nightstand and on the shelf</p>
     <h1>Reading</h1>
-    <p class="intro">The books I'm reading now and the ones I've finished.</p>
+    <p class="intro">The books I’m reading now and the ones I’ve finished.</p>
   </header>
 
   {% if books == nil or books.size == 0 %}
@@ -32,7 +32,7 @@ theme: reading
       <li class="now-book">
         {% include book-cover.html book=book %}
         <div class="now-text">
-          <p class="book-title">{% if book.link and book.link != "" %}<a href="{{ book.link | escape }}">{{ book.title | escape }}</a>{% else %}{{ book.title | escape }}{% endif %}</p>
+          <p class="book-title">{% if book.link and book.link != "" %}<a href="{{ book.link | escape }}">{{ book.title | escape | replace: "&#39;", "’" }}</a>{% else %}{{ book.title | escape | replace: "&#39;", "’" }}{% endif %}</p>
           <p class="book-author">{{ book.author | escape }}</p>
           {% if book.note and book.note != "" %}<p class="book-note">{{ book.note | escape }}</p>{% endif %}
         </div>
@@ -50,7 +50,7 @@ theme: reading
       {% for book in finished %}{% assign st = book.status | default: "" | downcase %}{% unless st == "reading" %}
       <li class="book">
         {% include book-cover.html book=book %}
-        <p class="book-title">{% if book.link and book.link != "" %}<a href="{{ book.link | escape }}">{{ book.title | escape }}</a>{% else %}{{ book.title | escape }}{% endif %}</p>
+        <p class="book-title">{% if book.link and book.link != "" %}<a href="{{ book.link | escape }}">{{ book.title | escape | replace: "&#39;", "’" }}</a>{% else %}{{ book.title | escape | replace: "&#39;", "’" }}{% endif %}</p>
         <p class="book-author">{{ book.author | escape }}</p>
         {% if book.finished %}<p class="book-when num">Finished {{ book.finished | date: "%b %Y" }}</p>{% endif %}
         {% if book.note and book.note != "" %}<p class="book-note">{{ book.note | escape }}</p>{% endif %}
