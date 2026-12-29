@@ -458,33 +458,39 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
 .more { font-weight: 600; display: inline-block; margin-top: 16px; }
 
 /* ---------- Home: the trail ----------
-   Below the chart, the dotted route runs on down the page, led by the sword
-   from the About page. Each section is a stop on it, marked by a shield, and
-   wears a little of the look of the tab it leads to. */
+   Below the chart, the dotted route runs on down the page, and a leaf drifts
+   down it. Each section is a stop, pinned like the places on the map, and wears
+   a little of the look of the tab it leads to. The leaf comes to rest under two
+   young trees, one silver and one gold, like the pair behind the name. */
 .trail { --lane: 92px; position: relative; padding-left: calc(24px + var(--lane)); margin-top: 28px; }
 .trail-line { position: absolute; left: 24px; top: 0; bottom: 0; width: 60px; pointer-events: none; }
 .trail-line:not(.is-charted) { background: radial-gradient(circle, var(--seal) 1.4px, transparent 1.9px) center top / 60px 12px repeat-y; }
-.trail-line:not(.is-charted) .sword-mark { display: none; }
+.trail-line:not(.is-charted) .drift { display: none; }
 .course { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .course path { fill: none; stroke: var(--seal); stroke-width: 2.8; stroke-linecap: round; stroke-dasharray: .01 11; }
 .course-ahead path { stroke: var(--contour); stroke-width: 2.2; opacity: .55; }
-.trail-line .sword-mark { position: absolute; left: -19px; top: -152px; width: 38px; height: 152px; transform-origin: 50% 100%; z-index: 2; will-change: transform; }
-.trail-line .sword-shape { stroke: var(--paper); stroke-width: 9; paint-order: stroke; stroke-linejoin: round; }
+.drift { position: absolute; left: -15px; top: -30px; width: 30px; height: 60px; z-index: 2; will-change: transform; }
+.drift-halo { fill: none; stroke: var(--paper); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.drift-green { fill: var(--leaf); }
+.drift-silver { fill: color-mix(in srgb, var(--leaf) 45%, #dfe3df); }
+.drift-veins { fill: none; stroke: #eef0ea; stroke-width: .9; stroke-linecap: round; opacity: .75; }
+.drift-line { fill: none; stroke: color-mix(in srgb, var(--leaf) 55%, var(--ink)); stroke-width: 1.5; stroke-linecap: round; }
 
 .port { position: relative; padding-top: 88px; }
 .port-head { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; margin-bottom: 26px; }
 .port-head h2 { margin: 0; font-style: italic; font-size: 1.6rem; line-height: 1.2; position: relative; }
 .port-head .more { margin: 0; }
-.port h2::before {  /* a round shield marks each stop: bare rim ahead, painted once reached */
-  content: ""; position: absolute; top: 50%; left: calc(30px - var(--lane)); width: 30px; height: 30px; margin: -15px 0 0 -15px;
-  border-radius: 50%; box-shadow: 0 0 0 3px var(--paper);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='12.6' fill='%2394493f' stroke='%233a3127' stroke-width='2.2'/%3E%3Cg fill='%23f2ede1'%3E%3Ccircle cx='23.6' cy='18.5' r='1'/%3E%3Ccircle cx='18.6' cy='23.6' r='1'/%3E%3Ccircle cx='11.5' cy='23.6' r='1'/%3E%3Ccircle cx='6.4' cy='18.6' r='1'/%3E%3Ccircle cx='6.4' cy='11.5' r='1'/%3E%3Ccircle cx='11.4' cy='6.4' r='1'/%3E%3Ccircle cx='18.5' cy='6.4' r='1'/%3E%3Ccircle cx='23.6' cy='11.4' r='1'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='5.4' fill='%23e9e0cc' stroke='%233a3127' stroke-width='1.4'/%3E%3Ccircle cx='15' cy='15' r='1.9' fill='%233a3127'/%3E%3C/svg%3E") center / 100% no-repeat var(--paper);
+.port h2::before {  /* each stop's pin, like the two on the map */
+  content: ""; position: absolute; top: 50%; left: calc(30px - var(--lane)); width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px;
+  border-radius: 50%; background: var(--seal); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.2px var(--seal), 0 0 0 9px var(--paper);
+  transition: background-color .6s ease;
 }
-.js .port:not(.is-reached) h2::before { background: radial-gradient(circle, var(--contour) 0 9%, transparent 12%), var(--paper); border: 2px solid var(--contour); }
-.port:last-of-type h2::before, .js .port:last-of-type:not(.is-reached) h2::before {  /* the last is the cairn it is planted in */
-  border: 0; border-radius: 0; box-shadow: none; width: 48px; height: 19px; margin: -5px 0 0 -24px; background: var(--ink);
-  clip-path: polygon(0 100%, 6% 62%, 20% 56%, 27% 24%, 42% 18%, 50% 0, 60% 20%, 74% 22%, 80% 55%, 95% 60%, 100% 100%);
+.js .port:not(.is-reached) h2::before { background: var(--paper); }
+.port:last-of-type h2::before { display: none; }
+.port:last-of-type h2::after {  /* the two young trees, on a patch of clear paper */
+  content: ""; position: absolute; top: 50%; left: calc(30px - var(--lane)); width: 72px; height: 64px; margin: -52px 0 0 -36px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 50'%3E%3Cg stroke='%237d8a94' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M20 46Q21 30 17 13'/%3E%3Cpath d='M20 33Q14 28 12 19'/%3E%3Cpath d='M19.5 28Q25 24 26 16'/%3E%3C/g%3E%3Cg fill='%237d8a94' fill-opacity='.75'%3E%3Ccircle cx='17' cy='11' r='2.6'/%3E%3Ccircle cx='11.5' cy='17' r='2.3'/%3E%3Ccircle cx='26.5' cy='14' r='2.3'/%3E%3Ccircle cx='22' cy='8' r='2'/%3E%3Ccircle cx='13' cy='10' r='2'/%3E%3Ccircle cx='23' cy='18' r='1.6'/%3E%3Ccircle cx='15' cy='20' r='1.6'/%3E%3Ccircle cx='19' cy='4.5' r='1.6'/%3E%3C/g%3E%3Cg stroke='%23ad8733' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M36 46Q35 30 39 13'/%3E%3Cpath d='M36 33Q42 28 44 19'/%3E%3Cpath d='M36.5 28Q31 24 30 16'/%3E%3C/g%3E%3Cg fill='%23ad8733' fill-opacity='.75'%3E%3Ccircle cx='39' cy='11' r='2.6'/%3E%3Ccircle cx='44.5' cy='17' r='2.3'/%3E%3Ccircle cx='29.5' cy='14' r='2.3'/%3E%3Ccircle cx='34' cy='8' r='2'/%3E%3Ccircle cx='43' cy='10' r='2'/%3E%3Ccircle cx='33' cy='18' r='1.6'/%3E%3Ccircle cx='41' cy='20' r='1.6'/%3E%3Ccircle cx='37' cy='4.5' r='1.6'/%3E%3C/g%3E%3Cpath d='M4 47C16 45 40 45 52 47' stroke='%23a08867' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / 100% no-repeat, radial-gradient(ellipse at 50% 58%, var(--paper) 50%, transparent 72%);
 }
+@media (prefers-reduced-motion: reduce) { .port h2::before { transition: none; } }
 .port h3 { line-height: 1.12; text-wrap: balance; }
 .port h3 a { color: inherit; text-decoration: none; }
 .port h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -681,11 +687,10 @@ main { padding-bottom: 96px; }
   .trail-line { left: 2px; width: 20px; }
   .trail-line:not(.is-charted) { background-size: 20px 12px; }
   .course path { stroke-width: 2.4; stroke-dasharray: .01 9; }
-  .trail-line .sword-mark { width: 20px; height: 80px; left: -10px; top: -80px; }
+  .drift { width: 17px; height: 34px; left: -8.5px; top: -17px; }
   .port { padding-top: 64px; }
-  .port h2::before { left: -13px; width: 18px; height: 18px; margin: -9px 0 0 -9px; box-shadow: 0 0 0 2px var(--paper); }
-  .js .port:not(.is-reached) h2::before { border-width: 1.5px; }
-  .port:last-of-type h2::before, .js .port:last-of-type:not(.is-reached) h2::before { width: 22px; height: 11px; margin: -3px 0 0 -11px; }
+  .port h2::before { left: -12px; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--seal), 0 0 0 6px var(--paper); }
+  .port:last-of-type h2::after { left: -12px; width: 30px; height: 27px; margin: -21px 0 0 -15px; }
   .port-head { margin-bottom: 18px; }
   .layers { --gap: 56px; }
   .bench.has-img, .cutting.has-img { grid-template-columns: minmax(0, 1fr); }
