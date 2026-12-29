@@ -51,10 +51,10 @@ layout: default
 {%- assign feature = projects | where: "featured", true | first -%}
 {%- unless feature -%}{%- for p in projects -%}{%- assign st = p.status | default: "" | downcase -%}{%- if st == "in progress" -%}{%- assign feature = p -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
 {%- unless feature -%}{%- assign feature = projects | first -%}{%- endunless -%}
-<div class="wrap voyage">
+<div class="wrap trail">
   <!-- The dotted route sails on from the chart, down the page and past each
        section, to the X at the end. assets/js/site.js draws it. -->
-  <div class="voyage-line" aria-hidden="true">{% include ship.svg %}</div>
+  <div class="trail-line" aria-hidden="true">{% include sword-mark.svg %}</div>
 
 {% if feature %}
 <section class="port port-project" aria-labelledby="featured-title">

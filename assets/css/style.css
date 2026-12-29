@@ -52,12 +52,31 @@ a:hover { color: var(--accent-dark); text-decoration-thickness: 2px; }
 .skip {
   position: absolute; left: 12px; top: -60px;
   background: var(--ink); color: var(--paper);
-  padding: 8px 14px; z-index: 10;
+  padding: 8px 14px; z-index: 30;
 }
 .skip:focus { top: 12px; }
 
 /* ---------- Header ---------- */
-.site-header { border-bottom: 3px double var(--rule); }
+/* The bar stays in view, so every tab is one press away from anywhere on a page.
+   It is frosted: the page passes under it, blurred. The tint is strong enough
+   that the links stay readable over the darkest or lightest thing beneath. */
+html { scroll-padding-top: 88px; }
+.site-header { position: sticky; top: 0; z-index: 8; border-bottom: 3px double var(--rule); }
+.site-header::before, .js .site-nav::before {
+  content: ""; position: absolute; inset: 0 0 calc(var(--edge, 3px) * -1); z-index: -1; pointer-events: none;
+  background: var(--paper); border-bottom: inherit;
+}
+.js .site-nav::before { content: none; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header::before, .js .site-nav::before {
+    background: linear-gradient(color-mix(in srgb, var(--paper) var(--glass-top, 74%), transparent), color-mix(in srgb, var(--paper) var(--glass, 82%), transparent));
+    -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--glass-edge, .6)), 0 8px 24px -14px rgba(30, 22, 10, .45);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header::before, .js .site-nav::before { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 .header-inner {
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 8px 24px; min-height: 68px;
@@ -70,14 +89,20 @@ a:hover { color: var(--accent-dark); text-decoration-thickness: 2px; }
 .brand:hover { color: var(--ink); }
 .brand-mark { width: 28px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 1.2; }
 .brand-mark .bm-star { fill: var(--ink); stroke: none; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 2px; margin-right: -10px; }
 .site-nav a {
-  color: var(--muted); text-decoration: none;
-  font-size: 0.95rem; padding: 6px 0;
-  border-bottom: 2px solid transparent;
+  color: var(--nav, var(--ink)); text-decoration: none;
+  font-size: 0.95rem; padding: 6px 10px;
+  border-bottom: 2px solid transparent; border-radius: 7px 7px 0 0;
 }
 .site-nav a:hover { color: var(--ink); border-bottom-color: var(--rule); }
-.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--seal); }
+/* the open tab is a lighter pane of the same glass */
+.site-nav a[aria-current="page"] {
+  color: var(--ink); border-bottom-color: var(--seal);
+  background: linear-gradient(rgba(255, 255, 255, var(--pane, .62)), rgba(255, 255, 255, calc(var(--pane, .62) * .35)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--glass-edge, .6));
+}
+.theme-projects, .theme-builds, .theme-astro, .theme-fitness { --pane: .14; --glass-edge: .14; --edge: 1px; }
 .nav-toggle { display: none; }
 
 /* moving between tabs fades one theme into the next (browsers that can't just switch) */
@@ -432,38 +457,34 @@ h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
 .excerpt { color: var(--muted); margin: 4px 0 0; }
 .more { font-weight: 600; display: inline-block; margin-top: 16px; }
 
-/* ---------- Home: the voyage ----------
-   Below the chart, the dotted route runs on down the page. Each section is a
-   port on it, and wears a little of the look of the tab it leads to. */
-.voyage { --lane: 92px; position: relative; padding-left: calc(24px + var(--lane)); margin-top: 28px; }
-.voyage-line { position: absolute; left: 24px; top: 0; bottom: 0; width: 60px; pointer-events: none; }
-.voyage-line:not(.is-charted) { background: radial-gradient(circle, var(--seal) 1.4px, transparent 1.9px) center top / 60px 12px repeat-y; }
-.voyage-line:not(.is-charted) .ship { display: none; }
+/* ---------- Home: the trail ----------
+   Below the chart, the dotted route runs on down the page, led by the sword
+   from the About page. Each section is a stop on it, marked by a shield, and
+   wears a little of the look of the tab it leads to. */
+.trail { --lane: 92px; position: relative; padding-left: calc(24px + var(--lane)); margin-top: 28px; }
+.trail-line { position: absolute; left: 24px; top: 0; bottom: 0; width: 60px; pointer-events: none; }
+.trail-line:not(.is-charted) { background: radial-gradient(circle, var(--seal) 1.4px, transparent 1.9px) center top / 60px 12px repeat-y; }
+.trail-line:not(.is-charted) .sword-mark { display: none; }
 .course { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .course path { fill: none; stroke: var(--seal); stroke-width: 2.8; stroke-linecap: round; stroke-dasharray: .01 11; }
 .course-ahead path { stroke: var(--contour); stroke-width: 2.2; opacity: .55; }
-.ship { position: absolute; left: -21px; top: -36px; width: 42px; height: 47px; transform-origin: 50% 76%; z-index: 2; will-change: transform; }
-.ship-mast { fill: none; stroke: var(--ink); stroke-width: 1.2; }
-.ship-sail { fill: #fbf7ec; stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
-.ship-hull { fill: var(--ink); }
-.ship-flag { fill: var(--seal); }
-@media (prefers-reduced-motion: reduce) { .ship { display: none; } }
+.trail-line .sword-mark { position: absolute; left: -19px; top: -152px; width: 38px; height: 152px; transform-origin: 50% 100%; z-index: 2; will-change: transform; }
+.trail-line .sword-shape { stroke: var(--paper); stroke-width: 9; paint-order: stroke; stroke-linejoin: round; }
 
 .port { position: relative; padding-top: 88px; }
 .port-head { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; margin-bottom: 26px; }
 .port-head h2 { margin: 0; font-style: italic; font-size: 1.6rem; line-height: 1.2; position: relative; }
 .port-head .more { margin: 0; }
-.port h2::before {  /* the port's mark on the route */
-  content: ""; position: absolute; top: 50%; left: calc(30px - var(--lane)); width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px;
-  border-radius: 50%; background: var(--seal); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.2px var(--seal), 0 0 0 9px var(--paper);
-  transition: background-color .3s ease;
+.port h2::before {  /* a round shield marks each stop: bare rim ahead, painted once reached */
+  content: ""; position: absolute; top: 50%; left: calc(30px - var(--lane)); width: 30px; height: 30px; margin: -15px 0 0 -15px;
+  border-radius: 50%; box-shadow: 0 0 0 3px var(--paper);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='12.6' fill='%2394493f' stroke='%233a3127' stroke-width='2.2'/%3E%3Cg fill='%23f2ede1'%3E%3Ccircle cx='23.6' cy='18.5' r='1'/%3E%3Ccircle cx='18.6' cy='23.6' r='1'/%3E%3Ccircle cx='11.5' cy='23.6' r='1'/%3E%3Ccircle cx='6.4' cy='18.6' r='1'/%3E%3Ccircle cx='6.4' cy='11.5' r='1'/%3E%3Ccircle cx='11.4' cy='6.4' r='1'/%3E%3Ccircle cx='18.5' cy='6.4' r='1'/%3E%3Ccircle cx='23.6' cy='11.4' r='1'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='5.4' fill='%23e9e0cc' stroke='%233a3127' stroke-width='1.4'/%3E%3Ccircle cx='15' cy='15' r='1.9' fill='%233a3127'/%3E%3C/svg%3E") center / 100% no-repeat var(--paper);
 }
-.js .port:not(.is-reached) h2::before { background: var(--paper); }
-.port:last-of-type h2::before {  /* X marks the spot */
-  border-radius: 0; box-shadow: none; width: 26px; height: 26px; margin: -13px 0 0 -13px; background: var(--seal);
-  clip-path: polygon(14% 4%, 50% 38%, 84% 0, 100% 15%, 63% 51%, 97% 88%, 82% 100%, 49% 64%, 13% 98%, 0 83%, 36% 49%, 2% 17%);
+.js .port:not(.is-reached) h2::before { background: radial-gradient(circle, var(--contour) 0 9%, transparent 12%), var(--paper); border: 2px solid var(--contour); }
+.port:last-of-type h2::before, .js .port:last-of-type:not(.is-reached) h2::before {  /* the last is the cairn it is planted in */
+  border: 0; border-radius: 0; box-shadow: none; width: 48px; height: 19px; margin: -5px 0 0 -24px; background: var(--ink);
+  clip-path: polygon(0 100%, 6% 62%, 20% 56%, 27% 24%, 42% 18%, 50% 0, 60% 20%, 74% 22%, 80% 55%, 95% 60%, 100% 100%);
 }
-.js .port:last-of-type:not(.is-reached) h2::before { background: var(--contour); }
 .port h3 { line-height: 1.12; text-wrap: balance; }
 .port h3 a { color: inherit; text-decoration: none; }
 .port h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -634,6 +655,11 @@ main { padding-bottom: 96px; }
 .site-footer a:hover { color: var(--accent); }
 
 /* ---------- Small screens ---------- */
+@media (min-width: 721px) and (max-width: 960px) {  /* the links may need a second row here */
+  .header-inner { padding-top: 6px; padding-bottom: 2px; gap: 0 16px; }
+  .site-nav { margin-left: -10px; }
+  html { scroll-padding-top: 104px; }
+}
 @media (max-width: 720px) {
   body { font-size: 16px; }
   .js .nav-toggle {
@@ -642,17 +668,24 @@ main { padding-bottom: 96px; }
   }
   .js .nav-toggle::after { content: ""; display: inline-block; width: .5em; height: .5em; margin-left: .5em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.18em) rotate(45deg); }
   .js .nav-toggle[aria-expanded="true"]::after { transform: translateY(.08em) rotate(225deg); }
+  html:not(.js) .site-header { position: static; }
+  .header-inner { min-height: 60px; }
   .js .site-nav { display: none; }
-  .js.nav-open .site-nav { display: grid; width: 100%; grid-template-columns: repeat(3, 1fr); gap: 0 12px; padding: 0 0 14px; }
-  .js.nav-open .site-nav a { min-height: 44px; display: flex; align-items: center; justify-self: start; }
-  .voyage { padding-left: 24px; }
-  .voyage-line { left: 2px; width: 20px; }
-  .voyage-line:not(.is-charted) { background-size: 20px 12px; }
+  .js.nav-open .site-nav {  /* a second pane, over the page, so nothing below it jumps */
+    display: grid; position: absolute; z-index: 1; top: 100%; left: 0; right: 0; margin: var(--edge, 3px) 0 0;
+    grid-template-columns: repeat(3, 1fr); gap: 0 4px; padding: 6px 14px 12px; border-bottom: 1px solid var(--rule); --glass: 90%; --glass-top: 88%;
+  }
+  .js .site-nav::before { content: ""; bottom: 0; border: 0; }
+  .js.nav-open .site-nav a { min-height: 46px; display: flex; align-items: center; }
+  .trail { padding-left: 24px; }
+  .trail-line { left: 2px; width: 20px; }
+  .trail-line:not(.is-charted) { background-size: 20px 12px; }
   .course path { stroke-width: 2.4; stroke-dasharray: .01 9; }
-  .ship { width: 30px; height: 33px; left: -15px; top: -25px; }
+  .trail-line .sword-mark { width: 20px; height: 80px; left: -10px; top: -80px; }
   .port { padding-top: 64px; }
-  .port h2::before { left: -12px; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--seal), 0 0 0 6px var(--paper); }
-  .port:last-of-type h2::before { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  .port h2::before { left: -13px; width: 18px; height: 18px; margin: -9px 0 0 -9px; box-shadow: 0 0 0 2px var(--paper); }
+  .js .port:not(.is-reached) h2::before { border-width: 1.5px; }
+  .port:last-of-type h2::before, .js .port:last-of-type:not(.is-reached) h2::before { width: 22px; height: 11px; margin: -3px 0 0 -11px; }
   .port-head { margin-bottom: 18px; }
   .layers { --gap: 56px; }
   .bench.has-img, .cutting.has-img { grid-template-columns: minmax(0, 1fr); }
@@ -715,8 +748,8 @@ body.theme-projects {
     linear-gradient(to bottom, rgba(95, 198, 184, .05) 1px, transparent 1px) 0 0 / 96px 96px,
     url("../img/projects-map.svg") center / cover no-repeat;
 }
-.theme-projects .site-header, .theme-projects main, .theme-projects .site-footer { position: relative; z-index: 1; }
-.theme-projects .site-header { background: rgba(15, 26, 28, .82); border-bottom: 1px solid var(--rule); }
+.theme-projects main, .theme-projects .site-footer { position: relative; z-index: 1; }
+.theme-projects .site-header { border-bottom: 1px solid var(--rule); }
 .theme-projects .site-footer { background: rgba(15, 26, 28, .82); border-top: 1px solid var(--rule); }
 .theme-projects h1, .theme-projects h2 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.01em; }
 .theme-projects .intro { color: var(--muted); }
@@ -1160,7 +1193,7 @@ body.theme-press {
 .theme-press .site-header { border-bottom: 3px double var(--heavy); }
 .theme-press .site-footer { border-top: 3px double var(--heavy); }
 .theme-press .brand-mark { stroke: var(--ink); }
-.theme-press .site-nav a { font-stretch: 75%; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; color: var(--muted); }
+.theme-press .site-nav a { font-stretch: 75%; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; }
 .theme-press .site-nav a:hover { color: var(--ink); }
 .theme-press .site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--seal); }
 .theme-press a { color: var(--ink); text-decoration-color: var(--seal); }

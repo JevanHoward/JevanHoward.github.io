@@ -8,7 +8,7 @@ You only edit text files; GitHub turns them into a website.
 | File / folder | What it is |
 |---|---|
 | `_config.yml` | Site settings: your name, tagline, nav, social links. **Start here.** |
-| `index.html` | The home page: the map, then your featured project, latest build, latest press appearance, latest writing and latest photos, strung along a dotted route with a small ship that sails it as you scroll. Each fills itself in from its tab's files. |
+| `index.html` | The home page: the map, then your featured project, latest build, latest press appearance, latest writing and latest photos, strung along a dotted route that the sword from the About page follows as you scroll. Each fills itself in from its tab's files. |
 | `projects.html` | Your projects page (map theme). The projects themselves are in `_data/projects.yml`. |
 | `_data/projects.yml` | Your projects, for the Projects tab and the home page's Featured project. You edit this one. |
 | `builds.html` | Lists every hardware build in `_builds/` (cyberpunk theme). |
@@ -25,8 +25,8 @@ You only edit text files; GitHub turns them into a website.
 | `_posts/` | Your blog posts. One Markdown file per post. |
 | `_layouts/` | The shared page frame (header/footer). Rarely needs editing. |
 | `assets/css/style.css` | Colors and styling. The color variables are at the top. |
-| `assets/js/site.js` | The site's one script, with no libraries: the phone menu, the home page's route and ship, and the data layers that lift apart. With "reduce motion" on, nothing moves; with JavaScript off, everything still shows. |
-| `_includes/` | The drawings: the home map's contours, trees, brain (circuits and branches) and compass, the Projects circuit board, the album and Builds banners, the About trees with the sword, the ship (`ship.svg`) and the project data layers (`layer-sheet.html`). |
+| `assets/js/site.js` | The site's one script, with no libraries: the phone menu, the home page's route and sword, and the data layers that lift apart. With "reduce motion" on, nothing moves; with JavaScript off, everything still shows. |
+| `_includes/` | The drawings: the home map's contours, trees, brain (circuits and branches) and compass, the Projects circuit board, the album and Builds banners, the About trees with the sword, and the project data layers (`layer-sheet.html`). |
 | `_data/reading.yml` | Your books, for the Reading tab. You edit this one. |
 | `_data/press.yml` | Your public appearances for the Press tab, one block each. You edit this one; the notes at the top say what each entry needs. |
 | `assets/img/press/` | Optional pictures for Press entries. |
@@ -35,7 +35,7 @@ You only edit text files; GitHub turns them into a website.
 | `_data/photo_albums.yml` | Optional: put a photo in an album by hand, without a hashtag. |
 | `.github/workflows/pixelfed.yml` | The scheduled job that refreshes those photos. |
 | `.github/workflows/books.yml` | Finds book covers whenever you change `_data/reading.yml`. |
-| `scripts/` | The small Python scripts that drew the art (`art.py` for the album and Builds banners and the Projects map, `emblem.py` for the About sword, `sword_mark.py` for the same sword on the Fitness tab, `layers.py` for the project data layers), read your chosen Strava activities (`strava.py`), read the Pixelfed feed, and find book covers (`books.rb`). Not part of the site. |
+| `scripts/` | The small Python scripts that drew the art (`art.py` for the album and Builds banners and the Projects map, `emblem.py` for the About sword, `sword_mark.py` for the same sword on the Fitness tab and the home page's route, `layers.py` for the project data layers), read your chosen Strava activities (`strava.py`), read the Pixelfed feed, and find book covers (`books.rb`). Not part of the site. |
 | `CNAME` | Your custom domain. **Delete this file if you are NOT using jevanhoward.com.** |
 | `Gemfile` | Only for previewing locally. Ignore unless you install Ruby. |
 
