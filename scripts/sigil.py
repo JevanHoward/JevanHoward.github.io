@@ -76,12 +76,12 @@ def small():
 
 def tiny():
     return (f'<circle cx="966" cy="966" r="900" fill="none" stroke="{INK}" stroke-width="124"/>'
-            f'<g fill="none" stroke="{INK}" stroke-linecap="round" stroke-linejoin="round" '
-            'transform="translate(966 966) scale(1.12) translate(-966 -966)">'
-            f'<path stroke-width="140" d="M430 430L1440 1560"/><path stroke-width="130" d="M700 420L400 720"/>'
-            f'<path stroke-width="124" fill="{PAPER}" d="M960 900V1500H1100L1450 880C1420 700 1180 860 960 780"/></g>'
-            f'<path fill="{INK}" stroke="{PAPER}" stroke-width="130" stroke-linejoin="round" paint-order="stroke" '
-            'transform="translate(966 966) scale(1.12) translate(-966 -966)" d="M430 1530C500 1300 560 1080 640 930C780 660 1080 400 1430 330C1420 660 1180 940 840 1090C720 1140 560 1340 430 1530Z"/>')
+            f'<g fill="none" stroke="{INK}" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path stroke-width="140" d="M400 400L1540 1640"/><path stroke-width="124" d="M700 390L380 700"/>'
+            f'<path stroke-width="124" fill="{PAPER}" d="M850 960C840 1200 880 1400 960 1560H1120L1560 860C1540 700 1400 700 1300 780C1160 860 1000 880 850 960Z"/>'
+            f'<path stroke-width="84" d="M1120 1010V1330"/></g>'
+            f'<path fill="{INK}" stroke="{PAPER}" stroke-width="120" stroke-linejoin="round" paint-order="stroke" '
+            'd="M350 1590C420 1340 480 1120 580 970C740 710 1060 400 1430 280C1400 580 1140 850 800 1030C660 1120 500 1370 350 1590Z"/>')
 
 
 if __name__ == "__main__":
