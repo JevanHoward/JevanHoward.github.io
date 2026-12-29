@@ -933,7 +933,8 @@ body.theme-builds {
 /* glitch: two coloured copies of the heading, offset */
 .glitch { position: relative; }
 .glitch::before, .glitch::after {
-  content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%;
+  content: attr(data-text); content: attr(data-text) / "";  /* the copies are for the eye only, not read aloud */
+  position: absolute; left: 0; top: 0; width: 100%;
   pointer-events: none; overflow: hidden;
 }
 .glitch::before { color: var(--seal); transform: translate(-2px, 0); mix-blend-mode: screen; opacity: .8; clip-path: inset(0 0 55% 0); }
