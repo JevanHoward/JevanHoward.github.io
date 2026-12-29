@@ -27,6 +27,7 @@ You only edit text files; GitHub turns them into a website.
 | `assets/css/style.css` | Colors and styling. The color variables are at the top. |
 | `assets/js/site.js` | The site's one script, with no libraries: the phone menu, the home page's route and leaf, and the data layers that lift apart. With "reduce motion" on, nothing moves; with JavaScript off, everything still shows. |
 | `_includes/` | The drawings: the home map's contours, trees, brain (circuits and branches) and compass, the Projects circuit board, the album and Builds banners, the About trees with the sword, the leaf on the home page's route (`leaf.svg`), and the project data layers (`layer-sheet.html`). |
+| `_includes/sigil.svg`, `favicon.ico`, `assets/img/icons/` | Your logo, the warrior poet sigil: the small drawing beside your name, the browser tab icon, and the pictures phones use on the home screen. |
 | `_data/reading.yml` | Your books, for the Reading tab. You edit this one. |
 | `_data/press.yml` | Your public appearances for the Press tab, one block each. You edit this one; the notes at the top say what each entry needs. |
 | `assets/img/press/` | Optional pictures for Press entries. |
@@ -35,7 +36,7 @@ You only edit text files; GitHub turns them into a website.
 | `_data/photo_albums.yml` | Optional: put a photo in an album by hand, without a hashtag. |
 | `.github/workflows/pixelfed.yml` | The scheduled job that refreshes those photos. |
 | `.github/workflows/books.yml` | Finds book covers whenever you change `_data/reading.yml`. |
-| `scripts/` | The small Python scripts that drew the art (`art.py` for the album and Builds banners and the Projects map, `emblem.py` for the About sword, `sword_mark.py` for the same sword on the Fitness tab, `layers.py` for the project data layers), read your chosen Strava activities (`strava.py`), read the Pixelfed feed, and find book covers (`books.rb`). Not part of the site. |
+| `scripts/` | The small Python scripts that drew the art (`art.py` for the album and Builds banners and the Projects map, `emblem.py` for the About sword, `sword_mark.py` for the same sword on the Fitness tab, `layers.py` for the project data layers, `sigil.py` for the logo beside your name and in the browser tab), read your chosen Strava activities (`strava.py`), read the Pixelfed feed, and find book covers (`books.rb`). Not part of the site. |
 | `CNAME` | Your custom domain. **Delete this file if you are NOT using jevanhoward.com.** |
 | `Gemfile` | Only for previewing locally. Ignore unless you install Ruby. |
 

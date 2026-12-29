@@ -87,8 +87,14 @@ html { scroll-padding-top: 88px; }
   font-family: var(--display-sc); font-size: 1.3rem; letter-spacing: 0.02em;
 }
 .brand:hover { color: var(--ink); }
-.brand-mark { width: 28px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 1.2; }
-.brand-mark .bm-star { fill: var(--ink); stroke: none; }
+/* The warrior poet sigil: lines take the page's ink, shapes are filled with its
+   paper so the quill sits in front of the harp and the harp in front of the sword. */
+.brand-mark { --mark: var(--ink); flex: none; width: 44px; height: 44px; fill: none; stroke: var(--mark); stroke-linejoin: round; stroke-linecap: round; }
+.sg-line { stroke-width: 40; }
+.sg-bead { stroke-width: 60; stroke-dasharray: .1 139.6; }
+.sg-body { fill: var(--paper); stroke-width: 44; }
+.sg-fine { stroke-width: 25; }
+.sg-dot { fill: var(--mark); stroke: none; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 4px 2px; margin-right: -10px; }
 .site-nav a {
   color: var(--nav, var(--ink)); text-decoration: none;
@@ -1197,7 +1203,6 @@ body.theme-press {
 }
 .theme-press .site-header { border-bottom: 3px double var(--heavy); }
 .theme-press .site-footer { border-top: 3px double var(--heavy); }
-.theme-press .brand-mark { stroke: var(--ink); }
 .theme-press .site-nav a { font-stretch: 75%; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; }
 .theme-press .site-nav a:hover { color: var(--ink); }
 .theme-press .site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--seal); }
@@ -1339,8 +1344,7 @@ body.theme-fitness {
 .theme-fitness .site-header { border-bottom: 1px solid var(--rule); box-shadow: 0 1px 0 rgba(208, 161, 94, .18); }
 .theme-fitness .site-footer { border-top: 1px solid var(--rule); }
 .theme-fitness .brand { font-family: var(--display); font-weight: 600; letter-spacing: .06em; font-size: 1.15rem; }
-.theme-fitness .brand-mark { stroke: var(--bronze); }
-.theme-fitness .brand-mark .bm-star { fill: var(--bronze); }
+.theme-fitness .brand-mark { --mark: var(--bronze); }
 .theme-fitness .site-nav a { font-family: var(--display); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; }
 .theme-fitness .site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--bronze); }
 .theme-fitness h1, .theme-fitness h2, .theme-fitness h3 { font-family: var(--display); font-weight: 600; letter-spacing: .02em; }
