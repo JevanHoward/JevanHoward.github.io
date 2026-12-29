@@ -51,31 +51,43 @@ layout: default
 {%- assign feature = projects | where: "featured", true | first -%}
 {%- unless feature -%}{%- for p in projects -%}{%- assign st = p.status | default: "" | downcase -%}{%- if st == "in progress" -%}{%- assign feature = p -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
 {%- unless feature -%}{%- assign feature = projects | first -%}{%- endunless -%}
+<div class="wrap voyage">
+  <!-- The dotted route sails on from the chart, down the page and past each
+       section, to the X at the end. assets/js/site.js draws it. -->
+  <div class="voyage-line" aria-hidden="true">{% include ship.svg %}</div>
+
 {% if feature %}
-<section class="wrap band" aria-labelledby="featured-title">
-  <h2 id="featured-title">Featured project</h2>
+<section class="port port-project" aria-labelledby="featured-title">
+  <div class="port-head">
+    <h2 id="featured-title">Featured project</h2>
+    <a class="more" href="{{ '/projects/' | relative_url }}">All projects</a>
+  </div>
   {% include project-card.html project=feature heading="h3" short=true %}
-  <p><a class="more" href="{{ '/projects/' | relative_url }}">All projects</a></p>
 </section>
 {% endif %}
 
 {%- assign builds = site.builds | where_exp: "b", "b.published != false" | sort: "date" | reverse -%}
 {%- assign build = builds | first %}
-<section class="wrap band" aria-labelledby="build-title">
-  <h2 id="build-title">Latest build</h2>
+<section class="port port-build" aria-labelledby="build-title">
+  <div class="port-head">
+    <h2 id="build-title">Latest build</h2>
+    <a class="more" href="{{ '/builds/' | relative_url }}">All builds</a>
+  </div>
   {% if build %}
-  <article class="latest{% if build.cover and build.cover != "" %} has-img{% endif %}">
-    {% if build.cover and build.cover != "" %}<a class="latest-img" href="{{ build.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ build.cover | relative_url | escape }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
-    <div class="latest-text">
-      <p class="latest-meta num"><time datetime="{{ build.date | date_to_xmlschema }}">{{ build.date | date: "%b %-d, %Y" }}</time>{% if build.kind %}<span>{{ build.kind | escape }}</span>{% endif %}{% if build.status %}<span>{{ build.status | escape }}</span>{% endif %}</p>
+  <article class="bench{% if build.cover and build.cover != "" %} has-img{% endif %}">
+    {% if build.cover and build.cover != "" %}<a class="bench-img" href="{{ build.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ build.cover | relative_url | escape }}" alt="" loading="lazy" decoding="async"></a>{% else %}{% include skyline.svg %}{% endif %}
+    <div class="bench-text">
+      <p class="port-meta num"><time datetime="{{ build.date | date_to_xmlschema }}">{{ build.date | date: "%b %-d, %Y" }}</time>{% if build.kind %}<span>{{ build.kind | escape }}</span>{% endif %}{% if build.status %}<span>{{ build.status | escape }}</span>{% endif %}</p>
       <h3><a href="{{ build.url | relative_url }}">{{ build.title | escape }}</a></h3>
-      {% if build.summary %}<p class="excerpt">{{ build.summary | escape }}</p>{% else %}<p class="excerpt">{{ build.excerpt | strip_html | truncate: 180 }}</p>{% endif %}
+      {% if build.summary %}<p>{{ build.summary | escape }}</p>{% else %}<p>{{ build.excerpt | strip_html | truncatewords: 30 }}</p>{% endif %}
     </div>
   </article>
   {% else %}
-  <p class="latest-empty">The first build log goes up here soon.</p>
+  <div class="bench bench-empty">
+    {% include skyline.svg %}
+    <div class="bench-text"><p>The first build log goes up here soon.</p></div>
+  </div>
   {% endif %}
-  <p><a class="more" href="{{ '/builds/' | relative_url }}">All builds</a></p>
 </section>
 
 {%- assign clips = site.data.press | sort: "date" | reverse -%}
@@ -86,42 +98,49 @@ layout: default
 {%- assign link = clip.link | default: "" -%}
 {%- assign kind = clip.type | default: "" | downcase -%}
 {%- if kind == "video" or kind == "tv" -%}{%- assign verb = "Watch it at" -%}{%- elsif kind == "podcast" or kind == "radio" -%}{%- assign verb = "Listen at" -%}{%- else -%}{%- assign verb = "Read it at" -%}{%- endif %}
-<section class="wrap band" aria-labelledby="press-title">
-  <h2 id="press-title">Latest press appearance</h2>
-  <article class="latest{% if img != "" %} has-img{% endif %}">
-    {% if img != "" %}<figure class="latest-img">{% if link != "" %}<a href="{{ link | escape }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% endif %}<img src="{{ img | escape }}" alt="" loading="lazy" decoding="async">{% if link != "" %}</a>{% endif %}</figure>{% endif %}
-    <div class="latest-text">
-      <p class="latest-meta num"><time datetime="{{ clip.date | date: '%Y-%m-%d' }}">{{ clip.date | date: "%b %-d, %Y" }}</time>{% if clip.type %}<span>{{ clip.type | escape }}</span>{% endif %}{% if clip.role and clip.role != "" %}<span>{{ clip.role | escape }}</span>{% endif %}</p>
+<section class="port port-press" aria-labelledby="press-title">
+  <div class="port-head">
+    <h2 id="press-title">Latest press appearance</h2>
+    <a class="more" href="{{ '/press/' | relative_url }}">All press</a>
+  </div>
+  <article class="cutting{% if img != "" %} has-img{% endif %}">
+    {% if img != "" %}<figure class="cutting-img">{% if link != "" %}<a href="{{ link | escape }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% endif %}<img src="{{ img | escape }}" alt="" loading="lazy" decoding="async">{% if link != "" %}</a>{% endif %}</figure>{% endif %}
+    <div class="cutting-text">
+      <p class="port-meta"><time datetime="{{ clip.date | date: '%Y-%m-%d' }}">{{ clip.date | date: "%b %-d, %Y" }}</time>{% if clip.type %}<span>{{ clip.type | escape }}</span>{% endif %}{% if clip.role and clip.role != "" %}<span>{{ clip.role | escape }}</span>{% endif %}</p>
       <h3>{% if link != "" %}<a href="{{ link | escape }}" target="_blank" rel="noopener">{{ clip.title | escape }}</a>{% else %}{{ clip.title | escape }}{% endif %}</h3>
-      <p class="latest-outlet">{{ clip.outlet | escape }}</p>
-      {% if clip.summary and clip.summary != "" %}<p class="excerpt">{{ clip.summary | escape }}</p>{% endif %}
+      <p class="cutting-outlet">{{ clip.outlet | escape }}</p>
+      {% if clip.summary and clip.summary != "" %}<p>{{ clip.summary | escape }}</p>{% endif %}
+      {% if link != "" %}<p><a href="{{ link | escape }}" target="_blank" rel="noopener">{{ verb }} {{ clip.outlet | escape }}<span aria-hidden="true">&#160;↗</span></a></p>{% endif %}
     </div>
   </article>
-  <p class="more-row">{% if link != "" %}<a class="more" href="{{ link | escape }}" target="_blank" rel="noopener">{{ verb }} {{ clip.outlet | escape }}<span aria-hidden="true"> ↗</span></a> {% endif %}<a class="more{% if link != "" %} more-quiet{% endif %}" href="{{ '/press/' | relative_url }}">All press</a></p>
 </section>
 {% endif %}
 
 {%- assign post = site.posts | first %}
-<section class="wrap band" aria-labelledby="writing-title">
-  <h2 id="writing-title">Latest writing</h2>
+<section class="port port-writing" aria-labelledby="writing-title">
+  <div class="port-head">
+    <h2 id="writing-title">Latest writing</h2>
+    <a class="more" href="{{ '/blog/' | relative_url }}">All posts</a>
+  </div>
   {% if post %}
-  <article class="latest">
-    <div class="latest-text">
-      <p class="latest-meta num"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></p>
-      <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-      <p class="excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 220 }}</p>
-    </div>
+  <article class="leaf">
+    <p class="port-meta num"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></p>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    <p class="leaf-opening">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 38, "…" }}</p>
   </article>
   {% else %}
-  <p class="latest-empty">The first post goes up here soon.</p>
+  <p class="leaf">The first post goes up here soon.</p>
   {% endif %}
-  <p><a class="more" href="{{ '/blog/' | relative_url }}">All posts</a></p>
 </section>
 
-<section class="wrap band" aria-labelledby="photos-title">
-  <h2 id="photos-title">Latest photos</h2>
+<section class="port port-photos" aria-labelledby="photos-title">
+  <div class="port-head">
+    <h2 id="photos-title">Latest photos</h2>
+    <a class="more" href="{{ '/photos/' | relative_url }}">Open the gallery</a>
+  </div>
   <!-- The newest photos from the Photos gallery (_data/pixelfed.json, which
        a GitHub Action refreshes from Pixelfed every hour). See README.md. -->
   {% include photo-grid.html limit=6 %}
-  <p class="more-row"><a class="more" href="{{ '/photos/' | relative_url }}">Open the gallery</a> <a class="more more-quiet" href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Follow on Pixelfed</a></p>
+  <p><a class="more" href="https://{{ site.pixelfed.instance }}/{{ site.pixelfed.username }}">Follow on Pixelfed</a></p>
 </section>
+</div>

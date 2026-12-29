@@ -23,7 +23,8 @@ theme: projects
       <h1>Projects</h1>
     </div>
   </header>
-  <p class="intro">A selection of GIS, remote sensing, and disaster-risk work. Each links to a live map and the code.</p>
+  {%- assign linked = false -%}{%- for p in site.data.projects -%}{%- assign l = p.live | default: "" -%}{%- assign c = p.code | default: "" -%}{%- if l != "" or c != "" -%}{%- assign linked = true -%}{%- endif -%}{%- endfor %}
+  <p class="intro">A selection of GIS, remote sensing, and disaster-risk work.{% if linked %} Follow the links to a live map or the code.{% endif %}</p>
 
   <!-- Each project is a block in _data/projects.yml, listed newest first.
        Add a block there to add a project. -->

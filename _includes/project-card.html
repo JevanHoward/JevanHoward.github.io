@@ -3,7 +3,9 @@
     project= the entry
     heading= h2 (Projects tab) or h3 (home page)
     short=true uses the short summary (home page)
-  Links show only when filled in.
+  Links show only when filled in. The data list is drawn as a stack of map
+  sheets, one per dataset (_includes/layer-sheet.html); the words in a
+  dataset's name pick its sheet, and any other dataset gets a survey grid.
 {%- endcomment -%}
 {%- assign p = include.project -%}
 {%- assign tag = include.heading | default: "h2" -%}
@@ -15,15 +17,15 @@
     <{{ tag }}>{{ p.title | escape }}</{{ tag }}>
     <p>{{ text | escape }}</p>
     {% if live != "" or code != "" %}<p class="project-links">{% if live != "" %}<a href="{{ live | escape }}">Live map</a>{% endif %} {% if code != "" %}<a href="{{ code | escape }}">Code</a>{% endif %}</p>{% endif %}
+    {% if p.tools %}<dl class="project-tools"><dt>Tools</dt>{% for t in p.tools %}<dd>{{ t | escape }}</dd>{% endfor %}</dl>{% endif %}
   </div>
-  {% if p.data or p.tools %}
-  <dl class="project-meta">
-    {% if p.data %}<dt>Data</dt>
-    {% for d in p.data %}<dd>{{ d | escape }}</dd>
-    {% endfor %}{% endif %}
-    {% if p.tools %}<dt>Tools</dt>
-    {% for t in p.tools %}<dd>{{ t | escape }}</dd>
-    {% endfor %}{% endif %}
-  </dl>
+  {% if p.data %}
+  <figure class="layers" style="--n:{{ p.data.size }}">
+    <figcaption>Data layers</figcaption>
+    <ol>
+      {% for d in p.data %}{% assign k = d | downcase %}{% assign kind = "grid" %}{% if k contains "sar" %}{% assign kind = "sar" %}{% elsif k contains "dem" or k contains "elevation" or k contains "terrain" %}{% assign kind = "dem" %}{% elsif k contains "water" or k contains "river" or k contains "coast" %}{% assign kind = "water" %}{% elsif k contains "street" or k contains "osm" or k contains "road" %}{% assign kind = "osm" %}{% endif %}<li class="layer" style="--i:{{ forloop.index0 }}">{% include layer-sheet.html kind=kind %}<span class="layer-name">{{ d | escape }}</span></li>
+      {% endfor %}
+    </ol>
+  </figure>
   {% endif %}
 </article>

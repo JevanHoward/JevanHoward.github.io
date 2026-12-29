@@ -17,6 +17,6 @@
     <p class="clip-dateline"><span class="clip-outlet">{{ it.outlet | escape }}</span>{% if it.date %}<time datetime="{{ it.date | date: '%Y-%m-%d' }}">{{ it.date | date: "%-d %b %Y" }}</time>{% endif %}</p>
     {% if it.quote and it.quote != "" %}<blockquote class="clip-quote"><p>“{{ it.quote | escape }}”</p></blockquote>{% endif %}
     {% if it.summary and it.summary != "" %}<p class="clip-sum">{{ it.summary | escape }}</p>{% endif %}
-    {% if link != "" %}<p class="clip-link"><a href="{{ link | escape }}" target="_blank" rel="noopener">{{ verb }} {{ it.outlet | escape }}<span aria-hidden="true"> ↗</span></a></p>{% endif %}
+    {% if link != "" %}<p class="clip-link"><a href="{{ link | escape }}" target="_blank" rel="noopener">{{ verb }} {{ it.outlet | escape }}<span aria-hidden="true">&#160;↗</span></a></p>{% endif %}
   </div>
 </article>
